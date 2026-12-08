@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "deployed": false,
+  "scope": "preserve Usage Report Sequence Number for later replay identification; no dedup or dirty recovery yet",
+  "source_sha256": {
+    "internal/context/sm_context.go": "ab698f62a409656c8871a25a226d11f4715a66498db73975c514a066afb8622e",
+    "internal/context/pfcp_reports.go": "fa60ee1349c7e9441033795609489b03bc82d0ac33303561984c330b093e95f1",
+    "internal/context/pfcp_reports_test.go": "4d12a95305e465a2a4da68e38db84a51aa49879ea8bc6ae34e4f2585615bb352",
+    "internal/context/ha_session_test.go": "5ad98c344711e4385befa73f4c6247b3800705f47e6b0e32229c255a9dabad32"
+  },
+  "test_logs": {
+    "cndifp-ursequence-before.log": "0b3a248f1d1e0798fc9e407530d6143f4ae08d855f939cea1b943890f4e0fb8c",
+    "cndifp-ursequence-final.log": "6499f84a779f998110a39dc4c9ba77e14d6a287336a30958ac9060f695664595"
+  },
+  "validation": [
+    "sequence absent from old serializer: regression failed before fix",
+    "sequence 0, 7 and maximum uint32 preserved",
+    "legacy absence remains nil; checkpoint round trip retains distinction",
+    "malformed or duplicate sequence IE rejects entire atomic batch",
+    "reordered 8 then 7 retained rather than discarded",
+    "context/processor/PFCP race suites passed"
+  ],
+  "limits": [
+    "URSEQN is not globally unique; replay must bind it to Session/UPF/URR and recovery generation.",
+    "No persistent PFCP response cache, input transaction journal, or usage deduplication added by this change.",
+    "Live VM still runs previous binary."
+  ]
+}

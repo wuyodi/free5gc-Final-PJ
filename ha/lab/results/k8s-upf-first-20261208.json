@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "scope": "single Kubernetes node; UPF container SIGKILL and kubelet restart; Pod and SMF survive; offline usage gap not restored",
+  "traffic": {
+    "reply_window_bounded": false,
+    "max_observed_reply_gap_ms": 109.083,
+    "max_consecutive_missing_replies": 290,
+    "rtt_avg_ms": 0.964,
+    "rtt_max_ms": 2.579
+  },
+  "same_pod": true,
+  "upf_restarted": false,
+  "error": "Command '['/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/tools/kubectl', '--kubeconfig', '/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/runtime/kubeconfig', '-n', 'free5gc-ha', 'exec', 'smf-0', '-c', 'backup', '--', 'sh', '-c', 'test ! -e /ha-smf/dirty']' returned non-zero exit status 1.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 33.3,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

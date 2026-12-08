@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "intentional UE2 Session replacement to obtain a stable upgrade baseline after aborted timer test and periodic registration; not fault recovery",
+  "original_amf_ready": false,
+  "original_reason": "UE has not reached a supported settled session boundary",
+  "ue1_preserved": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

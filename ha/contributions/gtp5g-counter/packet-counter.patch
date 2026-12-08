@@ -1,0 +1,65 @@
+--- a/include/genl_report.h
++++ b/include/genl_report.h
+@@ -62,5 +62,5 @@
+ int gtp5g_genl_fill_usage_report(struct sk_buff *, u32, u32, u32, struct usage_report *);
+ int gtp5g_genl_fill_multi_usage_reports(struct sk_buff *, u32, u32, u32, struct usage_report **, u32);
+ 
+-void convert_urr_to_report(struct urr *, struct usage_report *);
++void convert_urr_to_report(struct urr *, struct usage_report *, bool previous_counter);
+ #endif // __GENL_URR_H__
+--- a/src/genl/genl_report.c
++++ b/src/genl/genl_report.c
+@@ -164,7 +164,7 @@
+         goto fail;
+     }
+ 
+-    convert_urr_to_report(urr, report);
++    convert_urr_to_report(urr, report, true);
+ 
+     err = gtp5g_genl_fill_usage_report(skb_ack,
+             NETLINK_CB(skb).portid,
+@@ -256,7 +256,7 @@
+             goto fail;
+         }
+ 
+-        convert_urr_to_report(urr, reports[report_num++]);
++        convert_urr_to_report(urr, reports[report_num++], true);
+     }
+ 
+     skb_ack = genlmsg_new(NLMSG_GOODSIZE, GFP_ATOMIC);
+@@ -423,10 +423,10 @@
+     return -EMSGSIZE;
+ }
+ 
+-void convert_urr_to_report(struct urr *urr, struct usage_report *report)
++void convert_urr_to_report(struct urr *urr, struct usage_report *report, bool previous_counter)
+ {
+     struct VolumeMeasurement *urr_counter 
+-        = get_usage_report_counter(urr, true);
++        = get_usage_report_counter(urr, previous_counter);
+     
+     urr->end_time = ktime_get_real();
+     *report = (struct usage_report ) {
+--- a/src/genl/genl_urr.c
++++ b/src/genl/genl_urr.c
+@@ -169,7 +169,7 @@
+         goto fail;
+     }
+ 
+-    convert_urr_to_report(urr, report);
++    convert_urr_to_report(urr, report, true);
+ 
+     err = gtp5g_genl_fill_usage_report(skb_ack,
+             NETLINK_CB(skb).portid,
+--- a/src/gtpu/encap.c
++++ b/src/gtpu/encap.c
+@@ -684,7 +684,8 @@
+             if (triggers[i] == USAR_TRIGGER_START){
+                 ret = DONT_SEND_UL_PACKET;
+             }                 
+-            convert_urr_to_report(urrs[i], &report[i]);
++            /* A packet trigger reports the counter just incremented, not the prior period. */
++            convert_urr_to_report(urrs[i], &report[i], false);
+ 
+             report[i].trigger = triggers[i];
+         }

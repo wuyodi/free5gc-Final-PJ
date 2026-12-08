@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "isolated namespace and network, pristine SMF target plus compatible pristine AMF peer; other peers remain project versions",
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

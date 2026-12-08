@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "read-only N4 fault-injection preflight; no packet filter installed",
+  "upf": "upf2",
+  "owner": "active",
+  "pod_ip_confirmed": [
+    "10.204.0.9"
+  ],
+  "iptables": "iptables v1.8.9 (nf_tables)"
+}

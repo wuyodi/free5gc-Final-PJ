@@ -1,0 +1,324 @@
+--- a/include/urr.h
++++ b/include/urr.h
+@@ -4,6 +4,7 @@
+ #include <linux/kernel.h>
+ #include <linux/rculist.h>
+ #include <linux/net.h>
++#include <linux/spinlock.h>
+ 
+ #include "dev.h"
+ #include "report.h"
+@@ -67,6 +68,7 @@
+ }; 
+ 
+ struct urr {
++    spinlock_t accounting_lock;
+     struct hlist_node hlist_id;
+     u64 seid;
+     u32 id;
+--- a/include/genl_report.h
++++ b/include/genl_report.h
+@@ -62,5 +62,5 @@
+ int gtp5g_genl_fill_usage_report(struct sk_buff *, u32, u32, u32, struct usage_report *);
+ int gtp5g_genl_fill_multi_usage_reports(struct sk_buff *, u32, u32, u32, struct usage_report **, u32);
+ 
+-void convert_urr_to_report(struct urr *, struct usage_report *);
++void convert_urr_to_report(struct urr *, struct usage_report *, struct VolumeMeasurement *counter);
+ #endif // __GENL_URR_H__
+--- a/src/genl/genl_report.c
++++ b/src/genl/genl_report.c
+@@ -164,7 +164,9 @@
+         goto fail;
+     }
+ 
+-    convert_urr_to_report(urr, report);
++    spin_lock_bh(&urr->accounting_lock);
++    convert_urr_to_report(urr, report, get_usage_report_counter(urr, true));
++    spin_unlock_bh(&urr->accounting_lock);
+ 
+     err = gtp5g_genl_fill_usage_report(skb_ack,
+             NETLINK_CB(skb).portid,
+@@ -256,7 +258,9 @@
+             goto fail;
+         }
+ 
+-        convert_urr_to_report(urr, reports[report_num++]);
++        spin_lock_bh(&urr->accounting_lock);
++    convert_urr_to_report(urr, reports[report_num++], get_usage_report_counter(urr, true));
++    spin_unlock_bh(&urr->accounting_lock);
+     }
+ 
+     skb_ack = genlmsg_new(NLMSG_GOODSIZE, GFP_ATOMIC);
+@@ -423,10 +427,8 @@
+     return -EMSGSIZE;
+ }
+ 
+-void convert_urr_to_report(struct urr *urr, struct usage_report *report)
+-{
+-    struct VolumeMeasurement *urr_counter 
+-        = get_usage_report_counter(urr, true);
++void convert_urr_to_report(struct urr *urr, struct usage_report *report, struct VolumeMeasurement *urr_counter)
++{
+     
+     urr->end_time = ktime_get_real();
+     *report = (struct usage_report ) {
+--- a/src/genl/genl_urr.c
++++ b/src/genl/genl_urr.c
+@@ -93,6 +93,7 @@
+         goto end;
+     }
+ 
++    spin_lock_init(&urr->accounting_lock);
+     urr->dev = gtp->dev;
+     urr->start_time = ktime_get_real();
+ 
+@@ -169,7 +170,9 @@
+         goto fail;
+     }
+ 
+-    convert_urr_to_report(urr, report);
++    spin_lock_bh(&urr->accounting_lock);
++    convert_urr_to_report(urr, report, get_usage_report_counter(urr, true));
++    spin_unlock_bh(&urr->accounting_lock);
+ 
+     err = gtp5g_genl_fill_usage_report(skb_ack,
+             NETLINK_CB(skb).portid,
+@@ -319,6 +322,7 @@
+ 
+ static int urr_fill(struct urr *urr, struct gtp5g_dev *gtp, struct genl_info *info)
+ {
++    spin_lock_bh(&urr->accounting_lock);
+     urr->id = nla_get_u32(info->attrs[GTP5G_URR_ID]);
+ 
+     if (info->attrs[GTP5G_URR_SEID])
+@@ -361,6 +365,8 @@
+         }
+     }
+ 
++    spin_unlock_bh(&urr->accounting_lock);
++
+     /* Update PDRs which has not linked to this URR */
+     urr_update(urr, gtp);
+ 
+--- a/src/gtpu/encap.c
++++ b/src/gtpu/encap.c
+@@ -590,130 +590,71 @@
+ 
+ int update_urr_counter_and_send_report(struct pdr *pdr, struct far *far, u64 vol, u64 vol_mbqe, bool uplink) {
+     struct gtp5g_dev *gtp = netdev_priv(pdr->dev);
+-    int i;
+-    int ret = 1;
++    struct usage_report *reports;
++    struct urr *urr;
++    struct VolumeMeasurement *counter;
++    u32 count = 0, trigger;
+     u64 volume;
+-    u64 len;
+-    u32 report_num = 0;
+-    u32 *triggers = NULL;
+-    struct urr *urr, **urrs = NULL;
+-    struct usage_report *report = NULL;
+-    struct VolumeMeasurement *urr_counter = NULL;
+     bool mnop;
+-    struct sk_buff *skb;
+-    
+-    // vol_mbqe(volume of measurement before QoS enforcement) is zero(payload is zero), 
+-    // no need to add volume and packet count
+-    if (vol_mbqe == 0) {
++    int i, ret = 1;
++
++    if (vol_mbqe == 0 || pdr->urr_num == 0)
+         return ret;
+-    }
+-
+-    urrs = kzalloc(sizeof(struct urr *) * pdr->urr_num , GFP_ATOMIC);
+-    triggers = kzalloc(sizeof(u32) * pdr->urr_num , GFP_ATOMIC);
+-    if (!urrs || !triggers) {
+-        ret = -1;
+-        goto err1;
+-    }
++    reports = kcalloc(pdr->urr_num, sizeof(*reports), GFP_ATOMIC);
++    if (!reports)
++        return -1;
+ 
+     for (i = 0; i < pdr->urr_num; i++) {
+-        urr = find_urr_by_id(gtp, pdr->seid,  pdr->urr_ids[i]);
++        urr = find_urr_by_id(gtp, pdr->seid, pdr->urr_ids[i]);
+         if (!urr)
+-           continue;
+-
+-        mnop = false;
+-        if (urr->info & URR_INFO_MNOP)
+-            mnop = true;
+-
+-        if (!(urr->info & URR_INFO_INAM)) {
+-            if (urr->method & URR_METHOD_VOLUM) {
+-                if (urr->trigger == 0) {
+-                    GTP5G_ERR(pdr->dev, "no supported trigger(%u) in URR(%u) and related to PDR(%u)",
+-                        urr->trigger, urr->id, pdr->id);
+-                    ret = 0;
+-                    goto err1;
+-                }
+-
+-                if (urr->trigger & URR_RPT_TRIGGER_START && uplink) {
+-                    triggers[report_num] = USAR_TRIGGER_START;
+-                    urrs[report_num++] = urr;
+-                    urr_quota_exhaust_action(urr, gtp);
+-                    GTP5G_TRC(NULL, "URR (%u) Start of Service Data Flow, stop measure until recieve quota", urr->id);
+-                    continue;
+-                }
+-
+-                if (urr->info & URR_INFO_MBQE) {
+-                    volume = vol_mbqe;
+-                } else {
+-                    volume = vol;
+-                }
+-                // Caculate Volume measurement for each trigger
+-                urr_counter = get_usage_report_counter(urr, false);
+-                if (urr->trigger & URR_RPT_TRIGGER_VOLTH) {
+-                    if (increment_and_check_counter(urr_counter, &urr->volumethreshold, volume, uplink, mnop)) {
+-                        triggers[report_num] = USAR_TRIGGER_VOLTH;
+-                        urrs[report_num++] = urr;
+-                    }
+-                } else {
+-                    // For other triggers, only increment bytes
+-                    increment_and_check_counter(urr_counter, NULL, volume, uplink, mnop);
+-                }
+-                if (urr->trigger & URR_RPT_TRIGGER_VOLQU) {
+-                    if (increment_and_check_counter(&urr->consumed, &urr->volumequota, volume, uplink, mnop)) {
+-                        triggers[report_num] = USAR_TRIGGER_VOLQU;
+-                        urrs[report_num++] = urr;
+-                        urr_quota_exhaust_action(urr, gtp);
+-                        GTP5G_INF(NULL, "URR (%u) Quota Exhaust, stop measure", urr->id);
+-                    }
+-                }
+-            }
++            continue;
++        spin_lock_bh(&urr->accounting_lock);
++        if ((urr->info & URR_INFO_INAM) || !(urr->method & URR_METHOD_VOLUM)) {
++            spin_unlock_bh(&urr->accounting_lock);
++            continue;
++        }
++        if (!urr->trigger) {
++            spin_unlock_bh(&urr->accounting_lock);
++            ret = 0;
++            goto out;
++        }
++        trigger = 0;
++        counter = get_usage_report_counter(urr, false);
++        if ((urr->trigger & URR_RPT_TRIGGER_START) && uplink) {
++            trigger = USAR_TRIGGER_START;
++            urr_quota_exhaust_action(urr, gtp);
++            ret = DONT_SEND_UL_PACKET;
+         } else {
+-            GTP5G_TRC(pdr->dev, "URR stop measurement");
+-        }
+-    }
+-    if (report_num > 0) {
+-        len = sizeof(*report) * report_num;
+-
+-        report = kzalloc(len, GFP_ATOMIC);
+-        if (!report) {
++            mnop = (urr->info & URR_INFO_MNOP) != 0;
++            volume = (urr->info & URR_INFO_MBQE) ? vol_mbqe : vol;
++            if (increment_and_check_counter(counter,
++                    (urr->trigger & URR_RPT_TRIGGER_VOLTH) ? &urr->volumethreshold : NULL,
++                    volume, uplink, mnop))
++                trigger |= USAR_TRIGGER_VOLTH;
++            if ((urr->trigger & URR_RPT_TRIGGER_VOLQU) &&
++                    increment_and_check_counter(&urr->consumed, &urr->volumequota, volume, uplink, mnop)) {
++                trigger |= USAR_TRIGGER_VOLQU;
++                urr_quota_exhaust_action(urr, gtp);
++            }
++        }
++        if (trigger) {
++            /* Increment, snapshot and clear are one accounting transaction. */
++            convert_urr_to_report(urr, &reports[count], counter);
++            reports[count++].trigger = trigger;
++        }
++        spin_unlock_bh(&urr->accounting_lock);
++    }
++    if (count) {
++        /* Never send netlink/socket messages while holding the accounting lock. */
++        if (pdr_addr_is_netlink(pdr)) {
++            if (netlink_send(pdr, far, NULL, dev_net(pdr->dev), reports, count) < 0)
++                ret = -1;
++        } else if (unix_sock_send(pdr, far, reports, sizeof(*reports) * count, count) < 0) {
+             ret = -1;
+-            goto err1;
+-        }
+-
+-        for (i = 0; i < report_num; i++) {
+-            // TODO: FAR ID for Quota Action IE for indicating the action while no quota is granted
+-            if (triggers[i] == USAR_TRIGGER_START){
+-                ret = DONT_SEND_UL_PACKET;
+-            }                 
+-            convert_urr_to_report(urrs[i], &report[i]);
+-
+-            report[i].trigger = triggers[i];
+-        }
+-
+-        if (pdr_addr_is_netlink(pdr)) {
+-            if (netlink_send(pdr, far, skb, dev_net(pdr->dev), report, report_num) < 0) {
+-                GTP5G_ERR(pdr->dev, "Failed to send report to netlink socket PDR(%u)", pdr->id);
+-                ret = -1;
+-                goto err1;
+-            }
+-        } else {
+-            if (unix_sock_send(pdr, far, report, len, report_num) < 0) {
+-                GTP5G_ERR(pdr->dev, "Failed to send report to unix domain socket PDR(%u)", pdr->id);
+-                ret = -1;
+-                goto err1;
+-            }
+-        }
+-    }
+-
+-err1:
+-    if (report) {
+-        kfree(report);
+-    }
+-    if (urrs) {
+-        kfree(urrs);
+-    }
+-    if (triggers) {
+-        kfree(triggers);
+-    }
++        }
++    }
++out:
++    kfree(reports);
+     return ret;
+ }
+ 
+--- a/src/pfcp/urr.c
++++ b/src/pfcp/urr.c
+@@ -96,8 +96,8 @@
+     // urr stop measurement
+     urr->pdr_num = 0;
+ 
+-    pdrids = kzalloc(MAX_PDR_PER_SESSION * sizeof(u16), GFP_KERNEL);
+-    actions = kzalloc(MAX_PDR_PER_SESSION * sizeof(u16), GFP_KERNEL);
++    pdrids = kzalloc(MAX_PDR_PER_SESSION * sizeof(u16), GFP_ATOMIC);
++    actions = kzalloc(MAX_PDR_PER_SESSION * sizeof(u16), GFP_ATOMIC);
+     if (!pdrids || !actions)
+         goto fail;
+ 
+@@ -116,13 +116,11 @@
+         }
+     }
+ 
+-    if (urr->pdr_num > 0) {
+-        urr->pdrids = kzalloc(urr->pdr_num * sizeof(u16), GFP_KERNEL);
+-        urr->actions = kzalloc(urr->pdr_num * sizeof(u16), GFP_KERNEL);
+-
+-        memcpy(urr->pdrids, pdrids, urr->pdr_num * sizeof(u16));
+-        memcpy(urr->actions, actions, urr->pdr_num * sizeof(u16));
+-    }
++    /* Keep the preallocated buffers; no allocation may fail after FAR changes. */
++    urr->pdrids = pdrids;
++    urr->actions = actions;
++    pdrids = NULL;
++    actions = NULL;
+ 
+     urr->info |= URR_INFO_INAM;
+     urr->quota_exhausted = true;

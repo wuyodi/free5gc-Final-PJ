@@ -1,0 +1,5 @@
+{
+  "scope": "diagnosis after HA-disabled SMF SIGKILL, no additional fault",
+  "smcontext_not_found": true,
+  "ha_restore_log_present": false
+}

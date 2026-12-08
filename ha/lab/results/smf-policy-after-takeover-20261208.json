@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "single VM; synthetic PCF callback changing existing PCC precedence after takeover; N4 modification, not UE-initiated QoS negotiation",
+  "callback_status": 204,
+  "original_identifiers_preserved": true,
+  "policy_committed": true,
+  "path_replaced": true,
+  "pdr_rules_changed": true,
+  "ping_after_update": true,
+  "new_registration_attempts": 0,
+  "new_session_establishment_requests": 0
+}

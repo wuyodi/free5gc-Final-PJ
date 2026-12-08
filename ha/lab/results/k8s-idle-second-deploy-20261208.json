@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "scope": "fresh baseline after archiving failed idle first run; not recovery proof",
+  "archived_state": "/opt/cndifp/archive/idle-first-failed",
+  "error": "startup gate timed out: amf containers"
+}

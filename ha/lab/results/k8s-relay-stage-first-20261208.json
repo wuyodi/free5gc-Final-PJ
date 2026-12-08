@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "read-only live preflight plus immutable staged Helm render; not deployed",
+  "amf_ready": true,
+  "sessions": 2,
+  "upfs": [
+    "UPF2"
+  ],
+  "only_relay_changed": true,
+  "slots": [
+    "a",
+    "b"
+  ],
+  "binary_sha256": "bd870cd89fceec12fa86eac0f9553219868541172152ee3aac7b33a39e13b9ae",
+  "payload": "ha/k8s/runtime/relay-ha-stage-first",
+  "unit_test_output": ".................Starting upf\n......................Replacing amf Pod\n..............................\n----------------------------------------------------------------------\nRan 69 tests in 0.169s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmppsfcdmk6/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmps2b9cb2y/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmp5f81kup3/payload; live state excluded\n"
+}

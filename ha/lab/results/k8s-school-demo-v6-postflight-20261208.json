@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "independent postflight after school demo on v6",
+  "amf_ready": true,
+  "smf_version": 6,
+  "sessions": 2,
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "pending_invocations": 0,
+  "release_outbox_remaining": 0,
+  "report_reply_records": 4,
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "backup"
+  },
+  "values_match": true,
+  "binary_verified": true,
+  "journal_records": 0,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "commit_token_present": true,
+  "leftover_chf_rules": 0,
+  "startup_wait_observed": 0,
+  "startup_failures": 0,
+  "unconfigured_report_rejections": 0
+}

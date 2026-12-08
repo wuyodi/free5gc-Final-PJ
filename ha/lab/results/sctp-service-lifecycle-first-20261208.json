@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "scope": "two independent local relay processes exercising production ServeRetained; real 5GC deployment not yet updated",
+  "source_sha256": {
+    "cmd/n2relay/main.go": "73e95719dcec40fe0e1d666944bbe6b8416e2b44c010fff69c21de3a1cd2e401",
+    "internal/n2relay/service_linux.go": "e8178d301a90131acab4127fd258535e4a87cf3383c0baf3cedc1d346d85bef4",
+    "internal/n2relay/service_linux_test.go": "08c2f8ec41c6824f1d6522b0f9fad7fcb41b5869eafd8084569e9ea6ef2f8a47",
+    "internal/n2relay/replicate_linux.go": "0174480faf6daa3782a808395f7e99e7758eda6ce05cbc7a7d400849fed1d179",
+    "internal/n2relay/handoff_linux.go": "41e5da0425e09bca7d65e119d53a580071b56b092bec8fc9093a93b390e6939e",
+    "internal/n2relay/handoff_linux_test.go": "0581b7f8217ce9ac194d684e4ae7daac2500a781ff50c6416e54a523322ab9dd"
+  },
+  "command": "go test -race ./internal/n2relay ./cmd/n2relay -count=3",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t8.612s\n?   \tgithub.com/free5gc/amf/cmd/n2relay\t[no test files]\n",
+  "binary": "ha/k8s/runtime/relay-retained-first/n2relay",
+  "binary_sha256": "bd870cd89fceec12fa86eac0f9553219868541172152ee3aac7b33a39e13b9ae",
+  "checks": [
+    "slot a/b process locks and shared service ownership",
+    "initial real NG Setup and two-process descriptor retention",
+    "standby SIGKILL keeps original association forwarding",
+    "restarted standby automatically receives and ACKs original sockets",
+    "owner SIGKILL and reverse owner SIGKILL retain original association and streams",
+    "new standby reconstructed after each takeover",
+    "backend reconnect after repeated role changes",
+    "standby endpoint mismatch rejected before ACK"
+  ],
+  "limits": [
+    "HA mode currently supports one gNB association, matching current single-VM topology",
+    "all holders lost or Pod network namespace destroyed cannot preserve SCTP association",
+    "while standby absent, existing traffic forwards but backend disconnect fails closed; combined fault not recovered",
+    "ambiguous in-flight message failures retain dirty state",
+    "live two-UE container failure and deployment still pending"
+  ],
+  "build_exit_code": 0,
+  "build_note": "Go emitted read-only module stat-cache warning; standalone build exited 0 and CLI help verified"
+}

@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "scope": "planned UDM Pod restart followed by two UE2 release/recreate operations; fresh two-UE baseline",
+  "error": "UDM SBI did not start"
+}

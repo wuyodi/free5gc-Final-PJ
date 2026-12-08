@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-08T09:51:38.343088+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "local HA association cancellation while a tracked stable Session activity finishes checkpoint commit",
+  "before": {
+    "log": "/tmp/cndifp-ha-shutdown-before.log",
+    "exit_code": 1,
+    "failure": "parent cancellation immediately moved live peer association metadata to Down"
+  },
+  "after": {
+    "log": "/tmp/cndifp-ha-shutdown-final.log",
+    "exit_code": 0,
+    "output": "ok  \tgithub.com/free5gc/smf/internal/context\t10.279s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t(cached)\nok  \tgithub.com/free5gc/smf/internal/pfcp\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t(cached)\n"
+  },
+  "changes": [
+    "Capture HA mode when association is established; parent-local cancellation preserves known peer state",
+    "Four local shutdown paths preserve HA peer metadata rather than invoking peer invalidation",
+    "Explicit peer failure, retirement and generation invalidation still use CancelAssociation"
+  ],
+  "checks": [
+    "tracked Session activity commits cleanly after local parent cancellation",
+    "peer epoch preserved on HA local shutdown",
+    "explicit peer cancellation still clears epoch and blocks clean checkpoint",
+    "local shutdown cannot revive explicitly failed peer",
+    "non-HA local shutdown still cancels context and clears metadata",
+    "existing association generation and PFCP tests pass"
+  ],
+  "source_sha256": {
+    "internal/context/upf.go": "4a7dc4ddfb122349835e584f4a283766737b2b21355c6926a9c8f0f84f6145c1",
+    "internal/context/ha_shutdown_test.go": "c877aa0c9ecc2ea32affb98ad99205c8451a633be31df1a9e099308e9d6ae41e",
+    "internal/sbi/processor/association.go": "1a3ec3b218250bec54f119f41da1b90f320d60f954181c0d5f7de4d434b41faa"
+  },
+  "limits": [
+    "Not proven as sole cause of previous live update failure; old Pod logs unavailable",
+    "No live deployment or shutdown-under-load validation of this fix",
+    "Does not add drain of all inbound SBI/PFCP work before socket closure",
+    "Does not recover arbitrary in-flight dirty transactions"
+  ],
+  "live_binary_unchanged": "53bedd732df553e0571ec4969e5fcec10ebf8100004780e01e947d51306fe4c3"
+}

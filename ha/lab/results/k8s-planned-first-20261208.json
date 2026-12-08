@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "scope": "normal owner container termination; two UEs; same Pod and live relay; not permanent scale-in",
+  "error": "Command '['/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/tools/kubectl', '--kubeconfig', '/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/runtime/kubeconfig', '-n', 'free5gc-ha', 'exec', 'amf-0', '-c', 'backup', '--', 'sh', '-c', 'test ! -e /ha/dirty']' returned non-zero exit status 1.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 33.588,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

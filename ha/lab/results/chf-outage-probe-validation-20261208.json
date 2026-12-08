@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-08T10:29:38.880459+00:00",
+  "passed": true,
+  "scope": "CHF endpoint fault guard, outbox metadata validation, preflight rejection; live run recorded separately",
+  "tests": 108,
+  "log": "/tmp/cndifp-chf-outage-tools.log",
+  "source_sha256": {
+    "ha/k8s/chf_outage.py": "28986b638759f52b0b5de75346aa91390485b973f69bac6afa23040e2d5bbd87",
+    "ha/test_k8s_chf_outage.py": "673cb556db7261a9d1e39fba142c1d2f732811e0fc40b5acafab9439cbb17754"
+  },
+  "limits": [
+    "Node-side watchdog not separately tested by killing its client",
+    "CHF temporary network rejection is not CHF process restart or accounting balance verification"
+  ]
+}

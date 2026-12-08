@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "scope": "independent postflight after two AMF stable-idle takeovers",
+  "version": 4,
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 2,
+  "sessions": 2,
+  "both_connected": true,
+  "owners": {
+    "amf": "active",
+    "smf": "active"
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "relay_association_errors": 0,
+  "binary_sha256": {
+    "amf-ha": "c9bf2521bfcdc2e4a655f4ef1aa94ee8cdc55810d8b2dffcec2e447ae0f348b1",
+    "smf": "f62cbd03618013cee97d0b05a20adf7e38e9a010504857786dad466cea49e5fb",
+    "n2relay": "14ec3ac28e1da6eb49eacad3eef5a96501f77fb99d55a130cd581b6393c7faad"
+  }
+}

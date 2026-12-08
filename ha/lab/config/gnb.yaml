@@ -1,0 +1,15 @@
+mcc: '208'
+mnc: '93'
+nci: '0x000000010'
+idLength: 32
+tac: 1
+linkIp: 10.203.0.50
+ngapIp: 10.203.0.50
+gtpIp: 10.203.0.50
+amfConfigs:
+- address: 10.203.0.18
+  port: 38412
+slices:
+- sst: 1
+  sd: 66051
+ignoreStreamIds: true

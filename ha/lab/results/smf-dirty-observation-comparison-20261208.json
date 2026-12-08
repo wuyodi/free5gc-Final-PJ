@@ -1,0 +1,39 @@
+{
+  "scope": "one sequential traffic/idle pair; sampled marker prevalence, not exact transaction duration or failure probability",
+  "conditions": [
+    {
+      "condition": "traffic",
+      "source": "k8s-smf-dirty-observe-first-20261208.json",
+      "source_sha256": "4b130ef90c7e660aa9fcab9d6758f3ea6bb975e6de54f45a01d423bef85e4e41",
+      "passed": true,
+      "samples": 600,
+      "dirty_samples": 65,
+      "dirty_sample_fraction": 0.10833333333333334,
+      "duration_seconds": 31.213,
+      "max_sample_gap_ms": 61.238,
+      "usage_builder_calls": 1168,
+      "no_charge_messages": 1130,
+      "charging_updates_succeeded": 38
+    },
+    {
+      "condition": "idle",
+      "source": "k8s-smf-dirty-observe-idle-20261208.json",
+      "source_sha256": "577241ad02d1311f337eb5ffa68d6a82a18d1a481ecc6962a2df523e8c911a89",
+      "passed": true,
+      "samples": 600,
+      "dirty_samples": 1,
+      "dirty_sample_fraction": 0.0016666666666666668,
+      "duration_seconds": 31.406,
+      "max_sample_gap_ms": 68.076,
+      "usage_builder_calls": 6,
+      "no_charge_messages": 6,
+      "charging_updates_succeeded": 0
+    }
+  ],
+  "source_path": "SMF Session Report handler holds SessionMutex through HandleReportsAtomically and ReportUsageAndUpdateQuota; SessionMutex participates in SMFHAActivity. Dirty spans overlapping activities until graph checkpoint commits.",
+  "limits": [
+    "First failed 16 UE transaction remains unidentified.",
+    "Sampling misses short transitions; periodic aliasing and shell overhead prevent exact dirty duration inference.",
+    "Reducing or disabling charging reports would change the workload, not implement transaction recovery."
+  ]
+}

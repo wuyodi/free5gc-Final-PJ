@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "isolated retained relay backend reconnect; not deployed command acceptance",
+  "source_sha256": {
+    "internal/n2relay/relay.go": "11af1c8eb4eec3e31c7f634acf90cd1f1afa62f63e6fe966066f44478e47cc90",
+    "internal/n2relay/handoff_linux.go": "84d649059d276c8f0cf2fb7249fe13ec66e72d374e7fa9d15a79fd04c1692999",
+    "internal/n2relay/retained_linux.go": "d21f64756937e623c45e3d305f24bd277b68b9127f0e10dd3fdebb478d39f273",
+    "internal/n2relay/reconnect_linux.go": "3e9438774e1358f97836015607911087e9c6372842dae1d8fa148d11a750faaa",
+    "internal/n2relay/reconnect_linux_test.go": "df86358d048f24a870f0e1d3452e4337239558118552e6b29fc3ee1f7aaaba89"
+  },
+  "command": "go test -race ./internal/n2relay -count=3",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t5.859s\n",
+  "checks": [
+    "retained backend connector reuses existing NG Setup validation and retries",
+    "definite backend EOF or connection reset triggers reconnect; write ambiguity does not",
+    "same front socket retained and both directions preserve stream after reconnect",
+    "new backend identity published clean only after standby ACK",
+    "standby with new pair can acquire owner after clean stop",
+    "changed NG Setup response and missing ACK leave original identity dirty",
+    "backend disconnected before forwarding starts still recovers"
+  ],
+  "remaining": [
+    "retained listener and initial association setup",
+    "active/standby command lifecycle and automatic standby rediscovery",
+    "live two-UE relay failure acceptance"
+  ],
+  "limitations": [
+    "no arbitrary in-flight NAS replay",
+    "failed backend recovery stays dirty; no forced ready bypass",
+    "standby channel must already exist; automatic reconnect not integrated",
+    "deployed relay remains unchanged"
+  ]
+}

@@ -1,0 +1,45 @@
+User-provided VBox.log analysis. SHA256: 2f22f26b3aa4f5fafa24dd8229f755bc807c083387e3a9af8178bf3c995f2ee7
+
+4: 00:00:04.720982 OS Product: Windows 11
+11: 00:00:04.782545 Host RAM: 32509MB (31.7GB) total, 8945MB (8.7GB) available
+16: 00:00:04.782549   Core Isolation (Memory Integrity): ENABLED
+53: 00:00:04.884243   CpuExecutionCap   <integer> = 0x0000000000000064 (100)
+58: 00:00:04.884251   NumCPUs           <integer> = 0x0000000000000004 (4)
+61: 00:00:04.884253   RamSize           <integer> = 0x0000000200000000 (8 589 934 592, 8.0 GiB)
+136: 00:00:04.884280   NumCPUs             <integer> = 0x0000000000000004 (4)
+247: 00:00:04.884314   NumCPUs <integer> = 0x0000000000000004 (4)
+351: 00:00:04.884344   NumCPUs <integer> = 0x0000000000000004 (4)
+385: 00:00:04.884354   NumCPUs            <integer> = 0x0000000000000004 (4)
+541: 00:00:04.884400   VRamSize              <integer> = 0x0000000008000000 (134 217 728, 128.0 MiB)
+650: 00:00:04.884523 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+665: 00:00:04.898939 NEM: WHvCapabilityCodeHypervisorPresent is TRUE, so this might work...
+963: 00:00:04.900715 NEM: NEMR3Init: Snail execution mode is active!
+964: 00:00:04.900715 NEM: Note! VirtualBox is not able to run at its full potential in this execution mode.
+1599: 00:00:05.550244 Changing the VM state from 'CREATING' to 'CREATED'
+1605: 00:00:05.551611 Changing the VM state from 'CREATED' to 'POWERING_ON'
+1871: 00:00:05.551901 Changing the VM state from 'POWERING_ON' to 'RUNNING'
+2197: 00:28:06.688724 Changing the VM state from 'RUNNING' to 'RESETTING'
+2225: 00:28:07.376172 Changing the VM state from 'RESETTING' to 'RUNNING'
+2385: 00:28:33.149030 VMMDev: Guest Log: 06:31:10.008184 main     VBoxService 6.1.32 r149290 (verbosity: 0) linux.amd64 (Jan 13 2022 20:10:27) release log
+2527: 02:41:30.203533 TM: Giving up catch-up attempt at a 67 210 582 344 ns lag; new total: 67 210 582 344 ns
+2535: 02:44:30.942520 TM: Giving up catch-up attempt at a 63 919 953 927 ns lag; new total: 131 130 536 271 ns
+2540: 02:49:11.810992 TM: Giving up catch-up attempt at a 66 599 372 320 ns lag; new total: 197 729 908 591 ns
+2566: 03:06:35.196720 VMMDev: vmmDevHeartbeatFlatlinedTimer: Guest seems to be unresponsive. Last heartbeat received 12 seconds ago
+2567: 03:06:35.197020 VMMDev: GuestHeartBeat: Guest is alive (gone 12 504 468 022 ns)
+2586: 03:31:45.021560 TM: Giving up catch-up attempt at a 69 461 422 418 ns lag; new total: 267 191 331 009 ns
+
+Interpretation:
+- Host is Windows 11 with Memory Integrity enabled; Windows hypervisor is present.
+- VirtualBox cannot use VT-x directly and successfully starts the NEM backend, explicitly warning about reduced performance.
+- CPU execution cap is 100%; VM has 4 vCPUs and 8 GiB RAM.
+- Host has 31.7 GiB total and 8.7 GiB available at log startup; this is only a snapshot, not proof of sustained memory exhaustion.
+- VBoxService is 6.1.32; host is 7.2.18. Driver interface reporting 6.0.0 alone must not be treated as an additional userspace installation.
+- Repeated guest heartbeat loss and timer catch-up abandonment corroborate VM timing stalls. Catch-up lag is accumulated timer lag, not necessarily a single freeze of the same duration.
+- One RESETTING/RUNNING transition around elapsed 00:28 is visible. No explicit PAUSED/SUSPENDED state transition appears in the supplied text; this does not exclude host sleep or scheduling stalls.
+- Strong additional suspect: NEM/Windows hypervisor performance. Neither this log nor the version mismatch alone proves a unique cause; controlled before/after tests are required.
+- Recommended first controlled change: align Guest Additions with the already-mounted 7.2.18 ISO, reboot guest when authorized, verify modules, rerun identical comparison.
+- If stalls persist, evaluate a host-side NEM/native-virtualization comparison separately. Disabling VBS/Memory Integrity reduces host protection and may affect WSL2/Hyper-V-based Docker; do not bundle this with the guest driver change.
+- No host security settings, guest drivers, or VM power state changed during this analysis.
+References:
+https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/Troubleshooting.html
+https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/guestadditions.html

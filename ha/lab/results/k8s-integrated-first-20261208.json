@@ -1,0 +1,578 @@
+{
+  "passed": true,
+  "scope": "single node; sequential faults in the same environment; deliberate session replacements during drain",
+  "stages": {
+    "upf": {
+      "passed": true,
+      "traffic": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 930.899,
+        "max_consecutive_missing_replies": 8,
+        "rtt_avg_ms": 1.017,
+        "rtt_max_ms": 3.415
+      },
+      "packets": {
+        "sent": 300,
+        "received": 292
+      },
+      "same_pod": true,
+      "upf_restarted": true,
+      "amf_refs_preserved": true,
+      "nas_counts_preserved": true,
+      "session_identity_preserved": true,
+      "smf_containers_unchanged": true,
+      "restoration_completed": true,
+      "unexpected_ue_events": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "sampled_reply_gap_below_1s": true,
+      "functional_checks_passed": true,
+      "post_recovery_release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      }
+    },
+    "amf": {
+      "passed": true,
+      "victim": "active",
+      "survivor": "backup",
+      "restored": true,
+      "traffic": {
+        "ue": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 115.823,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.157,
+          "rtt_max_ms": 4.64,
+          "all_received": true
+        }
+      },
+      "all_received": true,
+      "same_pod": true,
+      "same_standby_container": true,
+      "victim_restarted_waiting": true,
+      "amf_refs_preserved": true,
+      "nas_counts_preserved": true,
+      "smf_identities_preserved": true,
+      "unexpected_ue_events": {
+        "ue": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        }
+      }
+    },
+    "smf": {
+      "passed": true,
+      "victim": "active",
+      "survivor": "backup",
+      "restored": true,
+      "traffic": {
+        "ue": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 109.65,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.139,
+          "rtt_max_ms": 3.91,
+          "all_received": true
+        }
+      },
+      "all_received": true,
+      "same_pod": true,
+      "same_standby_container": true,
+      "victim_restarted_waiting": true,
+      "amf_refs_preserved": true,
+      "nas_counts_preserved": true,
+      "smf_identities_preserved": true,
+      "unexpected_ue_events": {
+        "ue": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        }
+      }
+    },
+    "release": {
+      "passed": true,
+      "intentional_release": true,
+      "new_reference": true,
+      "release_command_received": true,
+      "replacement_ping": true,
+      "other_sessions_preserved": true
+    },
+    "db": {
+      "passed": true,
+      "primary_before": "db",
+      "observer": "db2",
+      "probe_timeouts_ms": {
+        "socket": 3000,
+        "connect": 2000
+      },
+      "fault_at_epoch_ms": 1796671040695.6255,
+      "primary_after": "db3:27017",
+      "observed_write_recovery_ms": 23985.375,
+      "existing_session_ping": true,
+      "unplanned_registration": 0,
+      "unplanned_session_establishment": 0,
+      "fresh_ue_ping": true,
+      "primary_still_paused": true,
+      "client_probes": [
+        {
+          "ok": true,
+          "index": 0,
+          "at": 1796671040222,
+          "primary": "db:27017"
+        },
+        {
+          "ok": true,
+          "index": 1,
+          "at": 1796671040426,
+          "primary": "db:27017"
+        },
+        {
+          "ok": true,
+          "index": 2,
+          "at": 1796671040631,
+          "primary": "db:27017"
+        },
+        {
+          "ok": false,
+          "index": 3,
+          "at": 1796671043857
+        },
+        {
+          "ok": false,
+          "index": 4,
+          "at": 1796671055697
+        },
+        {
+          "ok": true,
+          "index": 5,
+          "at": 1796671064681,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 6,
+          "at": 1796671066683,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 7,
+          "at": 1796671068683,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 8,
+          "at": 1796671070682,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 9,
+          "at": 1796671072681,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 10,
+          "at": 1796671074682,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 11,
+          "at": 1796671075635,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 12,
+          "at": 1796671075844,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 13,
+          "at": 1796671076049,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 14,
+          "at": 1796671076252,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 15,
+          "at": 1796671076456,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 16,
+          "at": 1796671076659,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 17,
+          "at": 1796671076864,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 18,
+          "at": 1796671077072,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 19,
+          "at": 1796671077279,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 20,
+          "at": 1796671077483,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 21,
+          "at": 1796671077688,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 22,
+          "at": 1796671077892,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 23,
+          "at": 1796671078097,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 24,
+          "at": 1796671078301,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 25,
+          "at": 1796671078506,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 26,
+          "at": 1796671078710,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 27,
+          "at": 1796671078913,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 28,
+          "at": 1796671079117,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 29,
+          "at": 1796671079320,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 30,
+          "at": 1796671079523,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 31,
+          "at": 1796671079727,
+          "primary": "db3:27017"
+        },
+        {
+          "ok": true,
+          "index": 32,
+          "at": 1796671079930,
+          "primary": "db3:27017"
+        }
+      ],
+      "all_members_restored": true
+    },
+    "multi_ue": {
+      "passed": true,
+      "distinct_resources": {
+        "ip": true,
+        "teid": true,
+        "cp_seid": true,
+        "up_seid": true,
+        "pdr": true,
+        "far": true,
+        "qer": true,
+        "charging_id": true
+      },
+      "amf": {
+        "victim": "backup",
+        "survivor": "active",
+        "restored": true,
+        "traffic": {
+          "ue": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 109.455,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 1.031,
+            "rtt_max_ms": 3.676,
+            "all_received": true
+          },
+          "ue2": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 110.794,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 1.075,
+            "rtt_max_ms": 4.302,
+            "all_received": true
+          }
+        },
+        "all_received": true,
+        "same_pod": true,
+        "same_standby_container": true,
+        "victim_restarted_waiting": true,
+        "amf_refs_preserved": true,
+        "nas_counts_preserved": true,
+        "smf_identities_preserved": true,
+        "unexpected_ue_events": {
+          "ue": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          },
+          "ue2": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          }
+        },
+        "passed": true
+      },
+      "smf": {
+        "victim": "backup",
+        "survivor": "active",
+        "restored": true,
+        "traffic": {
+          "ue": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 110.05,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 1.011,
+            "rtt_max_ms": 3.475,
+            "all_received": true
+          },
+          "ue2": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 113.816,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 1.017,
+            "rtt_max_ms": 3.104,
+            "all_received": true
+          }
+        },
+        "all_received": true,
+        "same_pod": true,
+        "same_standby_container": true,
+        "victim_restarted_waiting": true,
+        "amf_refs_preserved": true,
+        "nas_counts_preserved": true,
+        "smf_identities_preserved": true,
+        "unexpected_ue_events": {
+          "ue": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          },
+          "ue2": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          }
+        },
+        "passed": true
+      },
+      "ue2_release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "final_ping": {
+        "ue": true,
+        "ue2": true
+      }
+    },
+    "scale": {
+      "passed": true,
+      "drain_with_live_sessions": {
+        "allocatedAddresses": 2,
+        "drained": false,
+        "draining": true
+      },
+      "active_deletion_rejected": true,
+      "ue2_replacement": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "new_session_on_upf2": true,
+      "old_session_stays_on_upf": true,
+      "takeover_with_two_upfs": {
+        "victim": "active",
+        "survivor": "backup",
+        "restored": true,
+        "traffic": {
+          "ue": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 115.818,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 0.999,
+            "rtt_max_ms": 4.679,
+            "all_received": true
+          },
+          "ue2": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 115.017,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 0.985,
+            "rtt_max_ms": 5.844,
+            "all_received": true
+          }
+        },
+        "all_received": true,
+        "same_pod": true,
+        "same_standby_container": true,
+        "victim_restarted_waiting": true,
+        "amf_refs_preserved": true,
+        "nas_counts_preserved": true,
+        "smf_identities_preserved": true,
+        "unexpected_ue_events": {
+          "ue": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          },
+          "ue2": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          }
+        },
+        "passed": true
+      },
+      "draining_restored": true,
+      "ue1_replacement": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "empty_drain": {
+        "allocatedAddresses": 0,
+        "drained": true,
+        "draining": true
+      },
+      "takeover_after_removal": {
+        "victim": "backup",
+        "survivor": "active",
+        "restored": true,
+        "traffic": {
+          "ue": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 112.149,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 0.978,
+            "rtt_max_ms": 4.24,
+            "all_received": true
+          },
+          "ue2": {
+            "reply_window_bounded": true,
+            "max_observed_reply_gap_ms": 112.893,
+            "max_consecutive_missing_replies": 0,
+            "rtt_avg_ms": 1.016,
+            "rtt_max_ms": 3.442,
+            "all_received": true
+          }
+        },
+        "all_received": true,
+        "same_pod": true,
+        "same_standby_container": true,
+        "victim_restarted_waiting": true,
+        "amf_refs_preserved": true,
+        "nas_counts_preserved": true,
+        "smf_identities_preserved": true,
+        "unexpected_ue_events": {
+          "ue": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          },
+          "ue2": {
+            "registration": 0,
+            "authentication": 0,
+            "session_establishment": 0,
+            "radio_failure": 0
+          }
+        },
+        "passed": true
+      },
+      "removed_upf_stays_removed": true,
+      "final_ping": {
+        "ue": true,
+        "ue2": true
+      }
+    }
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 40.32,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

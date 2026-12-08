@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-12-07T10:08:07.948794+00:00",
+  "scenario": "AMF SIGKILL while SMF paused during UE-initiated session release",
+  "same_operation_id": true,
+  "accepted_uplink_count_preserved": true,
+  "uplink_accepted_before_fault": true,
+  "smf_release_executions": 1,
+  "smf_cached_reply_hits": 1,
+  "new_registration_attempts": 0,
+  "new_authentication_requests": 0,
+  "gnb_sctp_connections": 0,
+  "old_session_context_removed": true,
+  "ue_received_release": true,
+  "scope": "release SMF-wait interval only; SMF process remains alive; intentional release permits new session/IP",
+  "passed": true,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 26.627,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "environment_stall_observed": false
+}

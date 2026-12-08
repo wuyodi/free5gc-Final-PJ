@@ -1,0 +1,14 @@
+{
+  "baseline_compatible": false,
+  "fault_injected": false,
+  "attempt": "upstream-isolated-first",
+  "original_smf_commit": "4566f9183a1cae7c23e6860c494acb52d0c9c76e",
+  "amf_peer_commit": "444f15dfa4b2bbe9c26befeadabf7997b9ecc393",
+  "observed": [
+    "AMF accepted SMF discovery and forwarded establishment",
+    "SMF could not obtain SDM client for current UDM endpoint profile",
+    "UE Session rejected; no baseline performance fault injected"
+  ],
+  "resolution": "unmodified official SMF e8066b3b4dd3d9549454ea4e9e9d5495bded7d78 and official AMF 72356a32a7d1162afc4f438870966ccb8a449bf9 passed isolated startup and control",
+  "archived_state": "/opt/cndifp/archive/baseline-incompatible-first/state"
+}

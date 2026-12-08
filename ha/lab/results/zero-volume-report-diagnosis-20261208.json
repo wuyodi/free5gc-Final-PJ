@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-08T11:01:22.648793+00:00",
+  "scope": "zero-volume report source diagnosis; no kernel mutation",
+  "loaded_module_version": "0.9.5",
+  "live_evidence": "k8s-startup-usage-queue-handoff-reverse-20261208.json",
+  "observed_last_sample": {
+    "reports": 485,
+    "zero_volume_reports": 478,
+    "urr_counts": {
+      "1": 239,
+      "2": 239,
+      "7": 7
+    },
+    "trigger_types": {
+      "QUOTA_THRESHOLD": 483,
+      "": 2
+    }
+  },
+  "confirmed_userspace_bug": "Create/Update URR encoded nanoseconds as kernel seconds; focused regression expected 1, actual 1000000000",
+  "kernel_source_observation": "0.9.5 volume threshold increments current counter; convert_urr_to_report always reads and clears previous counter when period is nonzero",
+  "kernel_source_sha256": {
+    "/usr/src/gtp5g-0.9.5/src/pfcp/urr.c": "2e0b0fd088e4de65137f2ff8d1b78ade480a9a2c4e27878c6adc1dbef670d5de",
+    "/usr/src/gtp5g-0.9.5/src/genl/genl_report.c": "cb412a650ddbe030b5a0aa719c1944e7767d5e431f548968f28529c705f3e7b9",
+    "/usr/src/gtp5g-0.9.5/src/genl/genl_urr.c": "75fd3f0510dda19a178f73c7028e49864b3e98572b440bbc258039444ac48543",
+    "/usr/src/gtp5g-0.9.5/src/gtpu/encap.c": "47a747b822e234367b815f629e0fdd16687fe629b3ae530f69d55c4ff7621b8b"
+  },
+  "limits": [
+    "Loaded module version matches 0.9.5 but loaded binary/source equivalence not established",
+    "Kernel bug is source-supported candidate cause, not live patched proof",
+    "Seconds conversion alone does not fix current/previous counter selection",
+    "No kernel module reload or lab reset performed"
+  ]
+}

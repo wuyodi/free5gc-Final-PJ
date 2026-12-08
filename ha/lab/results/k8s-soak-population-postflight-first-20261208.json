@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "independent postflight after 600-second churn and four-UE population test",
+  "snapshot": {
+    "amf_ready": true,
+    "sessions": 2,
+    "sdm_counts": [
+      1,
+      1
+    ],
+    "charging_refs_present": true,
+    "serialized_checkpoint_bytes": {
+      "amf": 11568,
+      "smf_payload": 48020
+    },
+    "checkpoint_observation_ms": 337.129,
+    "rss_kib": {
+      "amf": 36192,
+      "smf": 37728
+    }
+  },
+  "relay_pair_held": {
+    "active": true,
+    "backup": true
+  },
+  "owners": {
+    "amf": "backup",
+    "smf": "backup",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "baseline_values_restored": true,
+  "extra_ue_pods_absent": true
+}

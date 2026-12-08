@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "started": "2026-12-08T11:50:41.226665+00:00",
+  "scope": "single VM, two UEs; AMF/SMF graceful handoff, UPF and relay owner faults; each stage includes post-fault control operation; not complete proposal certification",
+  "stages": [
+    {
+      "name": "planned",
+      "passed": false,
+      "exit_code": 1,
+      "result": "planned.json"
+    }
+  ],
+  "error": "planned failed; later faults were not injected",
+  "finished": "2026-12-08T11:51:23.525744+00:00"
+}

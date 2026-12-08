@@ -1,0 +1,14 @@
+ok  	github.com/free5gc/amf/internal/context	6.549s
+ok  	github.com/free5gc/amf/internal/nas	1.188s
+ok  	github.com/free5gc/amf/internal/nas/nas_security	3.089s
+ok  	github.com/free5gc/amf/internal/nas/testing	(cached)
+ok  	github.com/free5gc/amf/internal/ngap	8.186s
+ok  	github.com/free5gc/amf/internal/ngap/convert	(cached)
+ok  	github.com/free5gc/amf/internal/ngap/message	1.072s
+ok  	github.com/free5gc/amf/internal/ngap/service	1.062s
+?   	github.com/free5gc/amf/internal/ngap/testing	[no test files]
+ok  	github.com/free5gc/amf/internal/sbi	1.064s
+ok  	github.com/free5gc/amf/internal/sbi/consumer	1.165s
+ok  	github.com/free5gc/amf/internal/sbi/processor	1.457s
+?   	github.com/free5gc/amf/internal/sbi/processor/notifier	[no test files]
+ok  	github.com/free5gc/amf/pkg/service	1.172s

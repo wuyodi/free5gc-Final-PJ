@@ -1,0 +1,102 @@
+{
+  "workloads": [
+    {
+      "name": "amf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "ausf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "chf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "db-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "db2-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "db3-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "gnb-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "nrf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "nssf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "pcf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "relay-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "smf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "udm-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "udr-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "ue-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "upf-0",
+      "ready": true,
+      "restarts": 0
+    },
+    {
+      "name": "webui-0",
+      "ready": true,
+      "restarts": 0
+    }
+  ],
+  "owners": {
+    "amf": [
+      "active"
+    ],
+    "smf": [
+      "active"
+    ]
+  },
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 1,
+  "sessions": 1,
+  "passed": true
+}

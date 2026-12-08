@@ -36,3 +36,20 @@ free5gc.zip
 
 # cert
 cert/*.pem
+
+# Local HA experiments
+ha/**/__pycache__/
+ha/runtime/
+ha/k8s/tools/
+ha/k8s/runtime/
+
+# Private local material; never publish live state or captures.
+ha/**/runtime/
+ha/**/kubeconfig*
+ha/**/*.cdr*
+ha/**/*.tar
+ha/**/*.key
+ha/**/*.pem
+cert/*.key
+.env
+.env.*

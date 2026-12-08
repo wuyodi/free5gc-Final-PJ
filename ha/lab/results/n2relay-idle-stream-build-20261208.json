@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "command": "go test -race ./internal/n2relay",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t1.120s\n",
+  "scope": "relay transfer/reconnect using highest negotiated stream 4, common 5-stream configuration",
+  "n2relay_sha256": "14ec3ac28e1da6eb49eacad3eef5a96501f77fb99d55a130cd581b6393c7faad",
+  "prior_failure": "closed gNB association yielded nil LocalAddr and panic; guarded type assertion now returns error"
+}

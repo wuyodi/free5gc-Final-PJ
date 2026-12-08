@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scope": "bounded in-process transport retry; not crash recovery or actual CHF debit proof",
+  "deployed": false,
+  "source_sha256": {
+    "internal/sbi/consumer/chf_service.go": "abc88246d7e7c7d5f96f83c732465b2577b7c19acf9e60a5afe6584d91c4c789",
+    "internal/sbi/consumer/chf_retry_test.go": "ae53be79572086ab6ff30a763dfe474dae3aa2eea1ed5b3d6c73de82ab373ac1"
+  },
+  "checks": {
+    "without_retry_corrected_wire_test": "failed as expected on lost response",
+    "consumer_processor_race": "passed",
+    "with_usage_payload_targeted_race_repeat_3": "passed"
+  },
+  "log_sha256": {
+    "cndifp-chf-retry-before-corrected.log": "14fd4520b346fbf1a5d261845b321a0ef7c28142e98f7a02c31d186d1e25b1cc",
+    "cndifp-chf-retry-full.log": "18ee5b172332be38613347076b8cdce099213134e29105538f5cba8c5d4b4f3a",
+    "cndifp-chf-retry-final.log": "b2707af51c817e7c5c8e7e5801358caef5e5bbe51769c4212b171ab8a9a3851a"
+  },
+  "limits": [
+    "First generated request is not durably saved before sending.",
+    "Two failed transport attempts still return to existing error handling; queued usage retention remains unfinished.",
+    "Wire fixture proves identical invocation body, not CHF accounting settlement or restart deduplication.",
+    "Live VM retains previous SMF binary."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "scope": "resume planned upstream SMF installation after isolated config correction; no fault injected",
+  "error": "two active Sessions did not appear"
+}

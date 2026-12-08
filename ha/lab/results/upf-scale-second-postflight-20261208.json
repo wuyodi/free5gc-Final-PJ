@@ -1,0 +1,15 @@
+{
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 2,
+  "sessions": 2,
+  "upfs": [
+    "UPF2"
+  ],
+  "smf_backup_waiting": true,
+  "ue2_total_session_establishment_requests": 1,
+  "ue2_total_release_commands": 0,
+  "ue2_total_radio_failures": 0,
+  "old_upf_stopped": false,
+  "passed": false
+}

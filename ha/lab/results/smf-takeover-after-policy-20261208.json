@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "functional_checks_passed": false,
+  "scope": "single VM; stable active IPv4 session; SMF SIGKILL and waiting backup; UPF stays alive; intentional release after continuity probe",
+  "error": "requires one stable saved session; no fault injected",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 32.854,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "environment_stall_observed": false
+}

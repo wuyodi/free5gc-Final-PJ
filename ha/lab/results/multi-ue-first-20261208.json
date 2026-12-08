@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "scope": "single VM, two synthetic UEs, active IPv4 sessions, sequential AMF/SMF SIGKILL, UPF alive",
+  "error": "Command '['docker', 'compose', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/compose.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/n2-relay.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/amf-ha.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/amf-release.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/upf-restoration.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/smf-ha.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/db-replica.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/integrated.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/multi-ue.yaml', 'run', '--rm', '-T', 'seed', 'post', '/fixtures/subscription-ue2.json']' returned non-zero exit status 1.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 23.445,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

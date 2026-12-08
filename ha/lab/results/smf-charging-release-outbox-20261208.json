@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-08T10:14:52.499100+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "detached exact termination request outbox after Session removal; v5 checkpoint; real HTTP fixture across two SMF test processes",
+  "checks": [
+    "failed termination survives actual RemoveSMContext and checkpoint restore without reviving Session",
+    "two separate child processes: writer receives 503 and exits; reader receives 503 then 204",
+    "all three HTTP request bodies exactly equal, including invocation sequence and timestamp",
+    "accepted outcome reused from journal without new side effect",
+    "journal removed only after successful completion checkpoint",
+    "unresolved or mismatched completion rejected",
+    "checkpoint-owned request cannot be mutated by retry worker",
+    "missing durable intent, conflicting request, missing v5 map and outbox in legacy version rejected",
+    "pending create/update, queued usage and termination preparation failure retain inactive context rather than silently deleting it",
+    "single lifecycle-owned worker is joined during PFCP shutdown",
+    "report replay verifier supports v4 and v5, rejects malformed v5/future versions"
+  ],
+  "tests": {
+    "go_log": "/tmp/cndifp-charging-release-verified.log",
+    "go_output": "ok  \tgithub.com/free5gc/smf/internal/context\t10.820s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t6.457s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.562s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.437s\nok  \tgithub.com/free5gc/smf/pkg/utils\t(cached)\n?   \tgithub.com/free5gc/smf/pkg/service\t[no test files]\n",
+    "tools_log": "/tmp/cndifp-charging-release-tools.log",
+    "tools_tests": 104,
+    "tools_passed": true,
+    "first_process_test": "fixture path assertion initially omitted generated /nchf-convergedcharging/v3 prefix; corrected against actual client path"
+  },
+  "source_sha256": {
+    "internal/context/ha_charging_release.go": "7da3edcc335bb907fa484d9f8ebbcff80ae8a5c7a219e412be8ddf0da7a9f6fc",
+    "internal/context/ha_charging_release_test.go": "f37f1479aeb6e6c07018a3ab4d3deae2f85331d10245838ad5d8f0dc1d6ed938",
+    "internal/context/ha_checkpoint.go": "412d56a2bee36f7d0e34bf51b9e71970b8416f2a85e2d0105ac733b4c1cd081b",
+    "internal/context/ha_charging.go": "861c1390de0e5840658f478fafaafe4c20d2efb28cbb2bb83046c4830022af74",
+    "internal/context/sm_context.go": "6fdf6b9f10f783d80cc098fae3d914847a803c81831f5c14dd988fc3c1957b49",
+    "internal/sbi/processor/charging_release_retry.go": "feea81ebec80af78b798fa4085031bfb18809ab3f8ed819250e5e2b69895e6cb",
+    "internal/sbi/processor/charging_release_retry_test.go": "80a135f7527e5b43fedb58e3bc9969761678b9d6ee8480d10cb0b65be8288880",
+    "pkg/utils/pfcp_util.go": "6386f77e44e40d5fa8f0ca41cfe4f014ea251a4db9f4e7e59d156c7cb405d1e4"
+  },
+  "tool_sha256": {
+    "ha/k8s/report_replay.py": "cef0b4e20c7a2e73ce6df8afcc091cda3f3c3721d8271e2afdcd9930cf28fc41",
+    "ha/test_k8s_report_replay.py": "cb4d7a376106d56e5eaed98f1f876f4737b7291f6792c595d37913cb3c08c662"
+  },
+  "limits": [
+    "No live deployment or live CHF outage validation",
+    "Only exact terminal invocation is detached; ordered create/update plus final usage recovery still incomplete",
+    "Unsupported removal is retained inactive and may leave checkpoint dirty until resolved",
+    "CHF fixture tests HTTP retry identity, not durable real CHF restart accounting",
+    "No arbitrary dirty transaction crash recovery",
+    "Unresolved outbox retention is unbounded while CHF unavailable",
+    "v5 checkpoint cannot be read by deployed v4 binary; no downgrade migration claimed",
+    "Service package compiles but has no behavioral tests"
+  ],
+  "live_binary_unchanged": "f64426094ecabb13a63e07e006fcc79a7246b20043c6078f0dea9075f7111323"
+}

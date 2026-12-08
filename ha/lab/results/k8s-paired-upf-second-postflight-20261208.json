@@ -1,0 +1,13 @@
+{
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 2,
+  "sessions": 2,
+  "smf_owner": "backup",
+  "node_ids_match": true,
+  "traffic": {
+    "ue": true,
+    "ue2": true
+  },
+  "passed": true
+}

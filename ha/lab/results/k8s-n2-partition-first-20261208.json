@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "scope": "single VM, three-second relay-to-AMF SCTP drop; sockets and NF processes survive; UE2 deliberately releases/recreates Session; UE1 must remain continuous",
+  "release_during_fault": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "operation_elapsed_ms": 8712.712,
+  "fault_exit_code": 0,
+  "sctp_packets_blocked": 6,
+  "rule_removed": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 122.93,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.498,
+    "rtt_max_ms": 19.466,
+    "all_received": true
+  },
+  "associations_preserved": true,
+  "containers_preserved": true,
+  "unexpected_registration_authentication": {
+    "ue": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Radio link failure detected": 0
+    },
+    "ue2": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Radio link failure detected": 0
+    }
+  },
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 51.459,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

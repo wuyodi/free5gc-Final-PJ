@@ -1,0 +1,20 @@
+{
+  "ping_transmitted": 100,
+  "ping_received": 100,
+  "new_registration_attempts": 0,
+  "new_authentication_requests": 0,
+  "new_session_establishment_requests": 0,
+  "gnb_sctp_connections": 0,
+  "relay_backend_reconnected": true,
+  "session_release_completed": true,
+  "passed": true,
+  "started_at": "2026-12-07T08:14:26.498612+00:00",
+  "backup_rebound_existing_ue": true,
+  "ue_ip_unchanged": true,
+  "nas_counts_unchanged_at_takeover": true,
+  "status_subscriptions_preserved": true,
+  "session_references_preserved": true,
+  "previous_active_waiting": true,
+  "observed_rebind_ms": 428,
+  "scope": "single VM; stable PDU session; AMF process SIGKILL; polling time is not outage latency"
+}

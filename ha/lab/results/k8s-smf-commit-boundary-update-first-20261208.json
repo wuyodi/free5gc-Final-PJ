@@ -1,0 +1,32 @@
+{
+  "passed": false,
+  "scope": "planned same-node SMF Pod update, v4 with committed transaction tokens, existing two Sessions; not dirty failover",
+  "candidate_sha256": "53bedd732df553e0571ec4969e5fcec10ebf8100004780e01e947d51306fe4c3",
+  "before_checkpoint_version": 4,
+  "before_journal_records": 0,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 129.779,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.346,
+      "rtt_max_ms": 20.913,
+      "all_received": true
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 129.155,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.393,
+      "rtt_max_ms": 20.932,
+      "all_received": true
+    }
+  },
+  "error": "new Pod did not restore stable state",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 36.872,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

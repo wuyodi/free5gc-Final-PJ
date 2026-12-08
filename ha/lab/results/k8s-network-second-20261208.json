@@ -1,0 +1,9 @@
+{
+  "scope": "single kind node, secondary bridge network only; no NF or SCTP failover",
+  "passed": true,
+  "initial_fixed_ip": true,
+  "ping": true,
+  "duplicate_rejected": true,
+  "replacement_fixed_ip": true,
+  "replacement_ping": true
+}

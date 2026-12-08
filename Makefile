@@ -33,6 +33,29 @@ WEBCONSOLE_LDFLAGS = -X github.com/free5gc/util/version.VERSION=$(VERSION) \
 
 .DEFAULT_GOAL: nfs
 
+AMF_LOCAL_SOURCE := $(if $(wildcard NFs/amf/go.mod),NFs/amf,../amf-Final-PJ)
+SMF_LOCAL_SOURCE := $(if $(wildcard NFs/smf/go.mod),NFs/smf,../smf)
+
+.PHONY: local-nfs
+local-nfs:
+	bash ./build-local-nfs.sh
+
+.PHONY: local-lab
+local-lab: n2relay
+	bash ./build-local-nfs.sh --all
+
+.PHONY: local-ha
+local-ha: local-lab
+	cp bin/amf bin/amf-ha
+
+.PHONY: smf-reply-loss-lab
+smf-reply-loss-lab:
+	cd $(SMF_LOCAL_SOURCE) && CGO_ENABLED=0 go build -mod=readonly -tags ha_fault_injection -o "$(ROOT_PATH)/bin/smf-reply-loss-lab" ./cmd
+
+.PHONY: n2relay
+n2relay:
+	cd $(AMF_LOCAL_SOURCE) && CGO_ENABLED=0 go build -mod=readonly -o "$(ROOT_PATH)/bin/n2relay" ./cmd/n2relay
+
 nfs: $(NF)
 
 all: $(NF) $(WEBCONSOLE)

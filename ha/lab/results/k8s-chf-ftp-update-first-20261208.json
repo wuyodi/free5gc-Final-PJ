@@ -1,0 +1,24 @@
+{
+  "scope": "planned CHF binary replacement; CDR archive verified, memory replay cache is not recovered",
+  "cdr_files_preserved": 2,
+  "old_chf_uid": "45f9a5b4-ec7e-4116-b548-cc4785b44b19",
+  "only_chf_values_changed": true,
+  "peers": {
+    "amf": "19248d5a-1af2-4f86-b848-abce254f453f",
+    "smf": "c5306dc7-2efa-49d3-b1bd-0be43d8d2a24",
+    "relay": "3b92375d-5716-4ad8-be4f-b37bd6fa79f6",
+    "upf2": "f5dea56f-ad8d-46c7-bd74-be8d98f2cef7",
+    "ue": "c125d992-a72e-4c46-823c-4f854dd14aaa",
+    "ue2": "fb206330-6ae0-43e6-9a1a-684dfc829ee9"
+  },
+  "candidate_sha256": "623f256c40a99af39141703087f3797a10251afa65cac31921e8cdcac37d9db3",
+  "passed": true,
+  "new_chf_uid": "c0906de2-0bad-421c-ad59-7d3a23cca0a7",
+  "amf_ready": true,
+  "sessions": 2,
+  "peer_pods_preserved": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

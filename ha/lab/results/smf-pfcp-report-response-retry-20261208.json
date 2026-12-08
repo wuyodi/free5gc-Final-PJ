@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-08T09:12:15.981649+00:00",
+  "passed": true,
+  "scope": "in-process Session Report response replay after local UDP write failure",
+  "before": {
+    "exit_code": 1,
+    "log": "/tmp/cndifp-report-retry-before.log",
+    "failure": "completed Session Report lost its replay response after local write failure"
+  },
+  "after": {
+    "exit_code": 0,
+    "log": "/tmp/cndifp-report-retry-after.log",
+    "output": "ok  \tgithub.com/free5gc/smf/internal/pfcp\t2.393s\nok  \tgithub.com/free5gc/smf/internal/context\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t(cached)\n"
+  },
+  "checks": [
+    "first local UDP write fails",
+    "two subsequent retries do not rerun procedure",
+    "cached response retains original SEID, sequence and accepted cause",
+    "cache expires",
+    "existing association after-response commit tests pass"
+  ],
+  "source_sha256": {
+    "internal/pfcp/transaction.go": "5cb76a57fbe69838b7f197fafb19fb9d12fd1198f84a0e87ce6e69734393656e",
+    "internal/pfcp/server.go": "f4cfd4ac14a252fdc9613b6a1d649d40f39e6a5e83d5a15dea06ddd959d3b123",
+    "internal/pfcp/dispatcher.go": "2317f454464f977c000690e32af61b5131ec3db802c21a56f44e256b09839fb2",
+    "internal/pfcp/session_report_retry_test.go": "17cd7a1045d18221975060b6d6850c00d9479a7949b241ee26df2087a886db0e"
+  },
+  "limits": [
+    "In-memory cache only; no process-restart replay",
+    "No protection after response-cache expiry",
+    "Fixture verifies procedure invocation count, not real CHF account balance"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "baseline_compatible": false,
+  "fault_injected": false,
+  "scope": "pristine upstream SMF target in current HA surrounding stack; startup interoperability gate only",
+  "upstream_sha": "4566f9183a1cae7c23e6860c494acb52d0c9c76e",
+  "binary_sha256": "84ed8f186b8d8b143b093b515d56b1cd77c2da9a0cf79070fcc0546fd5960f4a",
+  "corrected_config_sha256": "d5404b4fc91a14f3fe54d9a4544ac18bc1b38a121324c95850a5f124ffc8510b",
+  "native_factory_validation_passed": true,
+  "observed": [
+    "SMF PFCP Association Setup Accepted from 10.204.0.9",
+    "SMF registered to NRF as configured NF instance",
+    "AMF rejected nsmf-pdusession discovery: non-standard absolute NFService.apiPrefix http://10.204.0.2:8000",
+    "UE PDU Session establishment failed with PAYLOAD_NOT_FORWARDED"
+  ],
+  "configuration_corrections": [
+    "Persist actual UPF2 topology instead of removed UPF from original static config",
+    "Map OAM pool Cidr to YAML cidr",
+    "Remove OAM AN anIP sentinel <nil>",
+    "Preserve original YAML text outside topology block to avoid octal coercion of S-NSSAI SD 010203"
+  ],
+  "interpretation": "Cannot measure service continuity without a healthy baseline. This failure is interoperability, not HA failover performance. Do not patch the pristine upstream binary and retain that label."
+}

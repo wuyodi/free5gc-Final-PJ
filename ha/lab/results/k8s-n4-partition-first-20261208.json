@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "scope": "single VM, ten-second inbound SMF-to-UPF PFCP drop; GTP-U and all NF processes survive; no physical network failure domain",
+  "upf": "upf2",
+  "blocked_seconds": 10,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 124.326,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.212,
+      "rtt_max_ms": 21.168
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 115.877,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 0.993,
+      "rtt_max_ms": 11.785
+    }
+  },
+  "fault_exit_code": 0,
+  "fault_observations": [
+    "dirty_observed=1",
+    "dropped_packets=1394",
+    "rule_removed=1"
+  ],
+  "pfcp_packets_blocked": 1394,
+  "dirty_observed": true,
+  "rule_removed": true,
+  "containers_preserved": true,
+  "refs_counts_preserved": true,
+  "session_identity_preserved": true,
+  "upf_epoch_preserved": true,
+  "restoration_completed": true,
+  "unexpected_ue_events": {
+    "ue": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    },
+    "ue2": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    }
+  },
+  "functional_passed": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 30.285,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

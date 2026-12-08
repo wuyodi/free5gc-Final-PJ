@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "AMF initialized-marker upgrade; existing two-UE checkpoint retained",
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 114.065,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.089,
+      "rtt_max_ms": 9.963,
+      "all_received": true
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 112.428,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.058,
+      "rtt_max_ms": 13.374,
+      "all_received": true
+    }
+  },
+  "observed_checkpoint_recovery_ms": 3498.566,
+  "new_pod": true,
+  "fixed_endpoint_preserved": true,
+  "peers_preserved": true,
+  "restored": true,
+  "amf_refs_preserved": true,
+  "nas_counts_preserved": true,
+  "smf_identities_preserved": true,
+  "unexpected_ue_events": {
+    "ue": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    },
+    "ue2": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    }
+  },
+  "initialized_marker": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 35.228,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

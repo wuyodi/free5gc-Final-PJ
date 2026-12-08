@@ -1,0 +1,56 @@
+services:
+  smf-endpoint:
+    image: sha256:cc7b8adfe2a74fbc2727fbce8fe486cfd7aade973245c31b161d33aa90318c4a
+    pull_policy: never
+    entrypoint: ["/bin/sh", "-c", "exec sleep infinity"]
+    networks:
+      privnet:
+        aliases: [smf.free5gc.org]
+        ipv4_address: 10.203.0.2
+  free5gc-amf:
+    environment:
+      AMF_HA_RELEASE_REPLAY: "0"
+  free5gc-amf-backup:
+    environment:
+      AMF_HA_RELEASE_REPLAY: "0"
+  free5gc-smf:
+    expose: !reset []
+    networks: !reset {}
+    network_mode: "service:smf-endpoint"
+    environment:
+      SMF_NF_INSTANCE_ID: "807c3dbb-1ace-4c9b-b710-62f681100002"
+      SMF_HA_STATE_DIR: /ha-smf
+      SMF_HA_RELEASE_REPLAY: "0"
+    volumes:
+      - ../runtime/smf-state:/ha-smf
+    depends_on:
+      smf-endpoint:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "nc", "-z", "-w", "1", "smf.free5gc.org", "8000"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+  free5gc-smf-backup:
+    image: sha256:cc7b8adfe2a74fbc2727fbce8fe486cfd7aade973245c31b161d33aa90318c4a
+    pull_policy: never
+    command: ["./smf", "-c", "./config/smfcfg.yaml", "-u", "./config/uerouting.yaml"]
+    network_mode: "service:smf-endpoint"
+    environment:
+      GIN_MODE: release
+      SMF_NF_INSTANCE_ID: "807c3dbb-1ace-4c9b-b710-62f681100002"
+      SMF_HA_STATE_DIR: /ha-smf
+    volumes:
+      - ./config/smfCfg.yaml:/free5gc/config/smfcfg.yaml:ro
+      - ./config/ueRoutingCfg.yaml:/free5gc/config/uerouting.yaml:ro
+      - ../runtime/cert:/free5gc/cert:ro
+      - ../../bin/smf:/free5gc/smf:ro
+      - ../runtime/smf-state:/ha-smf
+    depends_on:
+      free5gc-smf:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "2"

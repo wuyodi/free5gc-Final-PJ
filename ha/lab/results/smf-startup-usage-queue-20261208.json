@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-08T10:50:06.943408+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "pure USAR reception after restored UPF associations are confirmed and while startup CHF replay waits",
+  "observed_live_before": {
+    "owner": "backup",
+    "unconfigured_report_handler_rejections": 258,
+    "startup_chf_wait_messages": 1,
+    "source": "current SMF owner log following k8s-chf-outbox-handoff-third-20261208.json; markers only"
+  },
+  "changes": [
+    "enable pure usage reception after all restored peer associations validate, before waiting on CHF",
+    "store raw usage and completed PFCP reply identity in existing Session checkpoint fields without CHF call during recovery",
+    "switch to normal processing and flush again to cover reports arriving after the first replay pass",
+    "wait only on typed active-transaction checkpoint busy; invalid/dirty settled graph remains a hard error"
+  ],
+  "checks": [
+    "42 plus 43 units queue with zero CHF HTTP calls",
+    "same PFCP packet retransmission does not enqueue twice",
+    "mixed usage/paging report rejected before queue mutation",
+    "after recovery CHF receives total 85 once; subsequent 44-unit report uses normal processing",
+    "queued usage and URSEQN survive Session graph serialization and restore",
+    "busy checkpoint wait cancels and succeeds after activity completes",
+    "blocked graph is not classified as transient busy"
+  ],
+  "tests_log": "/tmp/cndifp-startup-usage-queue-final.log",
+  "tests_output": "ok  \tgithub.com/free5gc/smf/internal/context\t10.766s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t13.882s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.432s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.431s\nok  \tgithub.com/free5gc/smf/pkg/utils\t(cached)\n?   \tgithub.com/free5gc/smf/pkg/service\t[no test files]\n",
+  "source_sha256": {
+    "internal/sbi/processor/processor.go": "154b2017a7e7b1c8f6bc3c81b0bb55bd6f3cbeb627ec9883e1f04da72e45697b",
+    "internal/sbi/processor/smf_ha.go": "84621598372334866c84503056401d0200e3e1dff586d0ea54ff5a01600ae70a",
+    "internal/sbi/processor/session_report.go": "34dca5a5d104d84dd6f654bba3bfafbc98680bcc39d510e5190ab0f9499db278",
+    "internal/sbi/processor/session_report_replay_test.go": "16b7436264e62845105c40c614cb3505f046dec9d7ded8973fb7d1c1d7d89584",
+    "internal/sbi/processor/charging_release_retry_test.go": "fc19ad9740e3b0cb3829631868747bcfbf2ef335f0567bb5645a62dd76ed2f4f",
+    "internal/context/ha_store.go": "45f7f526b08ae25346daebe3b3ff90930954f8f5bde1e1b52d89383ad07543bd",
+    "internal/context/ha_charging_test.go": "dd41fb7ab18bf7c846bce8c3931e7948d5ca680c12a7cca2e59460f45062a3ac",
+    "internal/context/ha_session_test.go": "4e9bcba0cdd7f0e6b73fe7b932f8f7c1f0bad6272c1323fb0fa0df59d611b3d5",
+    "pkg/utils/pfcp_util.go": "bb23fd347a27310da5776764518990635036ffceda6da4068306fe62ed3501fc"
+  },
+  "limits": [
+    "Not deployed or verified under live startup traffic",
+    "New handler test calls processor directly with real CHF HTTP fixture; not full restored-server UDP startup integration",
+    "Reports before peer-association confirmation can still be rejected",
+    "Paging/mixed reports remain gated during charging recovery",
+    "No bound on retained usage during long CHF outage",
+    "Shared HA activity may leave dirty state during overlapping transactions; arbitrary SIGKILL still not recovered",
+    "No real CHF debit/CDR durability proof"
+  ],
+  "live_binary_unchanged": "80d48534b85c7f4785420bafd604f016a28c4029380e42b731a1a920399b58a2"
+}

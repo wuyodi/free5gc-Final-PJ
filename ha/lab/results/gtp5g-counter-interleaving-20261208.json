@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-08T11:13:16.885956+00:00",
+  "passed": false,
+  "scope": "deterministic model of unsynchronized increment between actual converter snapshot and memset; diagnostic, not actual multi-CPU scheduling",
+  "candidate": "gtp5g-counter-second",
+  "injected_bytes": 64,
+  "reported_bytes": 1008,
+  "remaining_bytes": 0,
+  "expected_total_bytes": 1072,
+  "observed_accounted_total_bytes": 1008,
+  "log": "FAIL period=0 parity=0 cross=0 reported=1008 remaining=0\nFAIL period=0 parity=0 cross=1 reported=1008 remaining=0\nFAIL period=0 parity=1 cross=0 reported=1008 remaining=0\nFAIL period=0 parity=1 cross=1 reported=1008 remaining=0\nFAIL period=10 parity=0 cross=0 reported=1008 remaining=0\nFAIL period=10 parity=0 cross=1 reported=1008 remaining=0\nFAIL period=10 parity=1 cross=0 reported=1008 remaining=0\nFAIL period=10 parity=1 cross=1 reported=1008 remaining=0\nTraceback (most recent call last):\n  File \"/home/user/cndiFP/free5gc-Final-PJ/ha/contributions/gtp5g-counter/check_counter.py\", line 119, in <module>\n    check(args.source, args.interleaved_arrival)\n  File \"/home/user/cndiFP/free5gc-Final-PJ/ha/contributions/gtp5g-counter/check_counter.py\", line 110, in check\n    subprocess.run([str(binary)], check=True)\n  File \"/usr/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/tmp/tmp7i8anw05/counter']' returned non-zero exit status 1.\n",
+  "serial_regression_still_passes": "PASS: packet-triggered usage reports use and clear the current counter for both period phases and period zero\n",
+  "source_harness_sha256": "06f7e98d01a1f0108e3617fe3b75666cbbe8e55c6972b64e97c5a58521f52f80",
+  "next_requirement": "Coordinate packet increments, snapshot/clear, periodic queries, and configuration resets using the same per-URR synchronization; retain accounting identity across period transition",
+  "limits": [
+    "Hook models an interleaving allowed by currently unsynchronized code; it does not establish observed runtime loss",
+    "Not a test of future mutual exclusion: hook must be replaced with concurrent callers to validate locks",
+    "No kernel reload, live packet fault, or source module mutation"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "passed": false,
+  "scope": "UPF SIGKILL followed by explicit container start in one VM; SMF survives and restores stable sessions; offline usage gap is not recovered",
+  "started_at": "2026-12-07T11:17:38.454432+00:00",
+  "fault_at": "2026-12-07T11:17:44.214391+00:00",
+  "upf_process_restarted": true,
+  "ping_transmitted": 300,
+  "ping_received": 70,
+  "max_observed_reply_gap_ms": 106.23,
+  "max_consecutive_missing_replies": 223,
+  "rtt_avg_ms": 2.429,
+  "rtt_max_ms": 6.469,
+  "ue_ip_unchanged": true,
+  "session_references_preserved": true,
+  "nas_counts_unchanged": false,
+  "new_registration_attempts": 0,
+  "new_authentication_requests": 0,
+  "new_session_establishment_requests": 0,
+  "radio_link_failures": 2,
+  "gnb_sctp_connections": 0,
+  "upf_restoration_completed": true,
+  "error": "Command '['docker', 'compose', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/compose.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/n2-relay.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/amf-ha.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/amf-release.yaml', '-f', '/home/user/cndiFP/free5gc-Final-PJ/ha/lab/upf-restoration.yaml', 'exec', '-T', 'ue', 'ping', '-n', '-c', '5', '-W', '2', '-I', 'uesimtun0', '10.203.0.1']' returned non-zero exit status 1.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 5749.985,
+    "execution_gaps": [
+      {
+        "at_epoch": 1796642264.2102866,
+        "gap_ms": 5749.985
+      },
+      {
+        "at_epoch": 1796642277.3617923,
+        "gap_ms": 5067.208
+      }
+    ],
+    "clock_steps": []
+  },
+  "environment_stall_observed": true
+}

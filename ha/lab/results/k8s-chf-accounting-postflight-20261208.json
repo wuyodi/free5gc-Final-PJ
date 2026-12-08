@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "read-only baseline check after isolated CHF accounting tests",
+  "amf_ready": true,
+  "sessions": 2,
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

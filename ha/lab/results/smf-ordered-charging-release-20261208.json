@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-08T10:21:29.019386+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "ordered pending create/update then final usage termination across three independent test processes and real HTTP fixture",
+  "checks": [
+    "writer persists unresolved sequence 0 plus final sequence 1 and deletes Session using production removal path",
+    "second process replays original create/update then persists final request intent before promoting it",
+    "third process retries failed termination with identical body and removes completed task/journal",
+    "both create and update scenarios preserve 99 units queued after original request; update preserves original 42 units separately",
+    "create outcome DataRef is propagated to final endpoint",
+    "worker skips entries whose Session is still in live pool",
+    "invalid final sequence, URI, DataRef or kind rejected",
+    "failure to persist final intent retains prior task",
+    "transient queued release prevents active Session checkpoint until transferred to outbox",
+    "immutable published entries and independent worker request copies"
+  ],
+  "tests": {
+    "log": "/tmp/cndifp-ordered-release-final.log",
+    "output": "ok  \tgithub.com/free5gc/smf/internal/context\t10.714s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t12.777s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.485s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.428s\nok  \tgithub.com/free5gc/smf/pkg/utils\t(cached)\n?   \tgithub.com/free5gc/smf/pkg/service\t[no test files]\n",
+    "process_log": "/tmp/cndifp-ordered-release-process.log",
+    "process_output": "ok  \tgithub.com/free5gc/smf/internal/sbi/processor\t9.541s\n",
+    "first_regression": "private-field accounting test detected new chargingReleaseNext; accounted for it and added checkpoint rejection test"
+  },
+  "source_sha256": {
+    "internal/context/ha_charging_release.go": "67cd8f41e9d8d7ea56eda6f840585858d14bdd1386ca460d9b8637a1c317f2a5",
+    "internal/context/ha_charging_release_test.go": "fbc01817d13b2bae4675e66cff52a9a671c088e6c0e99c2776f7a14e0335d7b2",
+    "internal/context/ha_charging.go": "c5cb093208dbf30626f68dc4d5a98960ce026f5ec96c48430dd306b14f54326b",
+    "internal/context/ha_checkpoint.go": "dd4cba348debd5209b871874543c1c0b10f75aeeb4c088bce5a35d3e5016e25c",
+    "internal/context/ha_session.go": "9cf8a7d4977ce62dd891371e35ebe7cf4773332bdf7efca6671639b5a69e0f15",
+    "internal/context/ha_session_test.go": "5f5cb4131d14c3809a76f0f2222ea72c916e846565013291a0d60cc55cbd2821",
+    "internal/context/sm_context.go": "bae83f38383ecf1d0ea5fbac803d8333e6387fea603b6fa244264a81a632e089",
+    "internal/sbi/processor/charging_release_retry.go": "cad827db423a5bb66d7ceb744335f579ac5e8d4a569a544994ee34918d2e6118",
+    "internal/sbi/processor/charging_release_retry_test.go": "1ee998c76f362e589aa5ea4bec78b391982c9d0e5824a51a240ab7a9474b21aa",
+    "internal/sbi/processor/session_release.go": "9afc9983163b2eafffc7e001a3c06dae319e318a45bb9bec99606c170e5ebae7",
+    "internal/sbi/consumer/chf_service.go": "ec391cb93456d73bbe17f66a4cc18551dbab7040fe916a887b7ebd659b466969",
+    "pkg/utils/pfcp_util.go": "6386f77e44e40d5fa8f0ca41cfe4f014ea251a4db9f4e7e59d156c7cb405d1e4"
+  },
+  "limits": [
+    "Not deployed; current lab remains v4 graceful-drain candidate",
+    "v5 outbox schema evolved before first deployment; no migration from previous undeployed v5 experiment claimed",
+    "No arbitrary dirty SIGKILL recovery between HTTP side effect and local checkpoint",
+    "Real CHF context/idempotency persistence across CHF restart is still incomplete",
+    "Termination preparation failure without pending invocation and usage arriving after already-pending termination remain retained inactive rather than automatically resolved",
+    "No bound/expiry for unresolved outbox while CHF unavailable",
+    "HTTP fixture validates exact invocation and volume, not real CHF balance accounting or CDR durability"
+  ]
+}

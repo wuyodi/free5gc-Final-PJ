@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "deployed": false,
+  "scope": "HA charging write-ahead intent and accepted outcome; not startup recovery or actual CHF accounting proof",
+  "source_sha256": {
+    "internal/context/ha_charging.go": "e962b0dbdb1919d6eaaef13f642bfe3a8fc1d1af10f8c25468aeffa1452a694e",
+    "internal/context/ha_charging_test.go": "64a15f0ec91bf23e26704cb74fcc1ff357eb472dfd6b8cfd00a2a245d0099d9a",
+    "internal/sbi/consumer/chf_service.go": "bdf55125f8632b44a7872644a8f38c891cb13efa06856305e92e9992d68e431f",
+    "internal/sbi/consumer/chf_journal_test.go": "6b3007f034ceb3ebd3686ec23c51243597ad00fe7836e3324c0ed5b12f54e858"
+  },
+  "test_log_sha256": "96b994c211a000e67c197f98c3c5a17ed38537f8da0dbfe5f212a9ba3938ebd1",
+  "checks": [
+    "context/consumer/processor race suites passed",
+    "new store reads prepared and accepted records",
+    "conflicting request/outcome and invalid checksum rejected",
+    "private directory and regular-file permissions enforced",
+    "HTTP server observes matching prepared body before response",
+    "intent storage failure produces zero HTTP calls",
+    "outcome storage failure retains pending invocation",
+    "accepted outcome applies without a second HTTP call"
+  ],
+  "remaining": [
+    "No startup reconciliation of journal with Session/PFCP checkpoint.",
+    "Dirty startup is still refused; no automatic recovery claim.",
+    "Journal retention is unbounded until a verified checkpoint/replay watermark is implemented.",
+    "Unsent raw reports and ULCL trigger queues need durable ownership outside removed SMContext.",
+    "CHF durable dedup and real accounting effects not verified."
+  ]
+}

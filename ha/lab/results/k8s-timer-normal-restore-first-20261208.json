@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scope": "restore normal AMF timer configuration, preserve UE1, deliberately re-register UE2",
+  "new_amf_pod": true,
+  "ue1_preserved": true,
+  "normal_timer_restored": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 125.011,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.189,
+    "rtt_max_ms": 20.749,
+    "all_received": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 37.293,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

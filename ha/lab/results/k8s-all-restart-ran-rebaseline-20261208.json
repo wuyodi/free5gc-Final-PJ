@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "deliberate RAN reconnect to clear obsolete RAN contexts after all-container restart; not transparent HA",
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "amf_ready": true,
+  "sessions": 2
+}

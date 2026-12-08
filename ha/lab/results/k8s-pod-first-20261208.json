@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "scope": "same-node normal Pod replacement; local state, relay and UPF survive; two UEs",
+  "amf": {
+    "passed": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 119.09,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.125,
+        "rtt_max_ms": 7.226,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 112.184,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.012,
+        "rtt_max_ms": 7.126,
+        "all_received": true
+      }
+    },
+    "observed_checkpoint_recovery_ms": 3961.639,
+    "new_pod": true,
+    "fixed_endpoint_preserved": true,
+    "peers_preserved": true,
+    "restored": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    }
+  },
+  "amf_release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "smf": {
+    "passed": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 121.12,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.042,
+        "rtt_max_ms": 6.106,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 112.314,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.006,
+        "rtt_max_ms": 8.524,
+        "all_received": true
+      }
+    },
+    "observed_checkpoint_recovery_ms": 3350.585,
+    "new_pod": true,
+    "fixed_endpoint_preserved": true,
+    "peers_preserved": true,
+    "restored": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    }
+  },
+  "smf_release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 40.015,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

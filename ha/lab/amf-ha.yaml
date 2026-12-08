@@ -1,0 +1,48 @@
+services:
+  amf-endpoint:
+    image: sha256:bf5f9887fd3abdd243edbfc24484909c30d1bf20906469cdd4b6de54c3f3a834
+    pull_policy: never
+    entrypoint: ["/bin/sh", "-c", "exec sleep infinity"]
+    volumes:
+      - ../runtime/amf-state:/ha:ro
+    networks:
+      privnet:
+        aliases: [amf.free5gc.org]
+        ipv4_address: 10.203.0.18
+  free5gc-amf:
+    expose: !reset []
+    networks: !reset {}
+    network_mode: "service:amf-endpoint"
+    environment:
+      AMF_NF_INSTANCE_ID: "807c3dbb-1ace-4c9b-b710-62f681100001"
+      AMF_HA_DIR: /ha
+      AMF_HA_RELAY_IP: "10.203.0.19"
+    volumes:
+      - ../../bin/amf-ha:/free5gc/amf:ro
+      - ../runtime/amf-state:/ha
+    depends_on:
+      amf-endpoint:
+        condition: service_started
+  free5gc-amf-backup:
+    image: sha256:bf5f9887fd3abdd243edbfc24484909c30d1bf20906469cdd4b6de54c3f3a834
+    pull_policy: never
+    command: ["./amf", "-c", "./config/amfcfg.yaml"]
+    network_mode: "service:amf-endpoint"
+    environment:
+      GIN_MODE: release
+      AMF_NF_INSTANCE_ID: "807c3dbb-1ace-4c9b-b710-62f681100001"
+      AMF_HA_DIR: /ha
+      AMF_HA_RELAY_IP: "10.203.0.19"
+    volumes:
+      - ./config/amfCfg.yaml:/free5gc/config/amfcfg.yaml:ro
+      - ../runtime/cert:/free5gc/cert:ro
+      - ../../bin/amf-ha:/free5gc/amf:ro
+      - ../runtime/amf-state:/ha
+    depends_on:
+      free5gc-amf:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "2"

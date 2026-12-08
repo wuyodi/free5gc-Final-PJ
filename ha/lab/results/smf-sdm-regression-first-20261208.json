@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "scope": "SMF subscription cleanup regression tests and build; not live HA acceptance",
+  "command": "go test -race ./internal/context ./internal/sbi/consumer ./internal/sbi/processor",
+  "test_output": "ok  \tgithub.com/free5gc/smf/internal/context\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t1.181s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t4.196s\n",
+  "binary_sha256": "804c10a6017c2e55704eb328a000eec98c6cee8d7a3dfe277dde7ef049cd8271",
+  "fault_preflight_tests": 6,
+  "limitations": [
+    "Historical UDM response causing the leaked counts is not confirmed",
+    "Non-404 UDM cleanup failure retains inactive counted context and blocks checkpoint; automatic retry is not implemented",
+    "Same-SUPI concurrent subscription lifecycle is not covered"
+  ],
+  "kubernetes_unit_tests": 52,
+  "kubernetes_unit_test_output": ".................Starting upf\n..........Replacing amf Pod\n.........................\n----------------------------------------------------------------------\nRan 52 tests in 0.096s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmpa7fep0uv/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmp6w8za_cf/payload; live state excluded\n"
+}

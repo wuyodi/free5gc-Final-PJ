@@ -1,0 +1,22 @@
+{
+  "passed": false,
+  "scope": "periodic registration with connected deactivated Session, then AMF owner SIGKILL and DN-triggered data recovery; UE1 survives",
+  "ue1_preserved_during_upgrade": true,
+  "periodic_completed": true,
+  "connected_deactivated": true,
+  "checkpoint_version": 5,
+  "same_pod_and_standby": true,
+  "takeover_preserved_counts_refs_sessions": true,
+  "deactivation_preserved": true,
+  "dn_recovery": false,
+  "session_identity_preserved": true,
+  "uplink": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 128.148,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.315,
+    "rtt_max_ms": 21.409,
+    "all_received": true
+  }
+}

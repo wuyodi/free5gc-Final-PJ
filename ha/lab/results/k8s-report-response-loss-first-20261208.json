@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "scope": "zero-volume report with one scoped UDP response dropped, then clean SIGTERM takeover and exact retry; not dirty recovery",
+  "probe_sha256": "30a0951b024aecb6f4e9c0b2ae1e454e760627b15de3e9499387a83bfddc39a1",
+  "first_response_received": false,
+  "dropped_packets": 1,
+  "drop_rule_removed": true,
+  "first_accepted": true,
+  "committed_reply": true,
+  "initial_invocation_delta": 1,
+  "fault_signal": "SIGTERM",
+  "owner_stop_requested": true,
+  "retention_remaining_before_retry_ms": 8721.985,
+  "retry_completed_ms": 3376.387,
+  "owner_changed": true,
+  "identical_request": true,
+  "identical_response": null,
+  "response_matches_checkpoint": true,
+  "retry_invocation_delta": 0,
+  "pending_after": false,
+  "original_sessions_preserved": true,
+  "amf_refs_preserved": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 33.431,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

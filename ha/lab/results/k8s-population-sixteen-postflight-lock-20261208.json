@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "scope": "independent postflight using live AMF/SMF flock ownership after log-based observation failed; no NF restarted",
+  "snapshot": {
+    "amf_ready": true,
+    "sessions": 2,
+    "sdm_counts": [
+      1,
+      1
+    ],
+    "charging_refs_present": true,
+    "serialized_checkpoint_bytes": {
+      "amf": 11570,
+      "smf_payload": 48110
+    },
+    "checkpoint_observation_ms": 354.524,
+    "rss_kib": {
+      "amf": 36800,
+      "smf": 39696
+    }
+  },
+  "cp_owner_observations": {
+    "amf": {
+      "active": "waiting 65:6295391",
+      "backup": "owner 65:6295391"
+    },
+    "smf": {
+      "active": "waiting 65:6296143",
+      "backup": "owner 65:6296143"
+    }
+  },
+  "owners": {
+    "amf": "backup",
+    "smf": "backup",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "smf_startup_owner_marker_still_available": false,
+  "relay_pair_held": {
+    "active": true,
+    "backup": true
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "baseline_values_restored": true,
+  "extra_ue_pods_absent": true,
+  "db_healthy": true
+}

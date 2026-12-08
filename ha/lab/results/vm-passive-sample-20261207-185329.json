@@ -1,0 +1,11 @@
+{
+  "started_at": "2026-12-07T10:52:29.028316+00:00",
+  "finished_at": "2026-12-07T10:53:29.088917+00:00",
+  "scope": "60-second passive guest scheduling sample; existing workload unchanged; no configuration changes",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 123.467,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

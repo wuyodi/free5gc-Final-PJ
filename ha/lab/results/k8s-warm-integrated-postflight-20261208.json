@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scope": "independent postflight after warm-UPF integrated acceptance; two UEs on UPF2",
+  "amf_ready": true,
+  "checkpoint_version": 5,
+  "sessions": 2,
+  "subscription_counts": [
+    1,
+    1
+  ],
+  "upfs": [
+    "UPF2"
+  ],
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active"
+  },
+  "normal_timers": true,
+  "old_upf_removed": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

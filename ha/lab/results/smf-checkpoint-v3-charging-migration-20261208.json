@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "deployed": false,
+  "checkpoint_write_version": 3,
+  "read_versions": [
+    1,
+    2,
+    3
+  ],
+  "source_sha256": {
+    "internal/context/ha_checkpoint.go": "b2b9045f2729dee1d984bec83b13a30d4a25421d8cae0903a46d2b239a81c05f",
+    "internal/context/ha_session_test.go": "ed468fa80f698c46ce71b4cc041d153839d9006432d8debbcb3101132ec39cb9"
+  },
+  "migration": "v1/v2 absent PendingCharging becomes explicit null before strict Session restore; missing ChargingSequence remains an error; v3 requires PendingCharging",
+  "validation": "context/consumer/processor race tests passed",
+  "log_sha256": "ce93b556992d0ae5a128bfc4c07e69dd0de09ab9ac20c00475a8af211c81b027",
+  "rollback_limit": "old binary cannot read v3; rollback needs archived compatible state and deliberate Session recovery, not a blind binary swap"
+}

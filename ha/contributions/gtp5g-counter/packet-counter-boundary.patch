@@ -1,0 +1,137 @@
+--- a/include/genl_report.h
++++ b/include/genl_report.h
+@@ -62,5 +62,5 @@
+ int gtp5g_genl_fill_usage_report(struct sk_buff *, u32, u32, u32, struct usage_report *);
+ int gtp5g_genl_fill_multi_usage_reports(struct sk_buff *, u32, u32, u32, struct usage_report **, u32);
+ 
+-void convert_urr_to_report(struct urr *, struct usage_report *);
++void convert_urr_to_report(struct urr *, struct usage_report *, struct VolumeMeasurement *counter);
+ #endif // __GENL_URR_H__
+--- a/src/genl/genl_report.c
++++ b/src/genl/genl_report.c
+@@ -164,7 +164,7 @@
+         goto fail;
+     }
+ 
+-    convert_urr_to_report(urr, report);
++    convert_urr_to_report(urr, report, get_usage_report_counter(urr, true));
+ 
+     err = gtp5g_genl_fill_usage_report(skb_ack,
+             NETLINK_CB(skb).portid,
+@@ -256,7 +256,7 @@
+             goto fail;
+         }
+ 
+-        convert_urr_to_report(urr, reports[report_num++]);
++        convert_urr_to_report(urr, reports[report_num++], get_usage_report_counter(urr, true));
+     }
+ 
+     skb_ack = genlmsg_new(NLMSG_GOODSIZE, GFP_ATOMIC);
+@@ -423,10 +423,8 @@
+     return -EMSGSIZE;
+ }
+ 
+-void convert_urr_to_report(struct urr *urr, struct usage_report *report)
+-{
+-    struct VolumeMeasurement *urr_counter 
+-        = get_usage_report_counter(urr, true);
++void convert_urr_to_report(struct urr *urr, struct usage_report *report, struct VolumeMeasurement *urr_counter)
++{
+     
+     urr->end_time = ktime_get_real();
+     *report = (struct usage_report ) {
+--- a/src/genl/genl_urr.c
++++ b/src/genl/genl_urr.c
+@@ -169,7 +169,7 @@
+         goto fail;
+     }
+ 
+-    convert_urr_to_report(urr, report);
++    convert_urr_to_report(urr, report, get_usage_report_counter(urr, true));
+ 
+     err = gtp5g_genl_fill_usage_report(skb_ack,
+             NETLINK_CB(skb).portid,
+--- a/src/gtpu/encap.c
++++ b/src/gtpu/encap.c
+@@ -599,6 +599,8 @@
+     struct urr *urr, **urrs = NULL;
+     struct usage_report *report = NULL;
+     struct VolumeMeasurement *urr_counter = NULL;
++    struct VolumeMeasurement **counters = NULL;
++    u32 trigger;
+     bool mnop;
+     struct sk_buff *skb;
+     
+@@ -610,7 +612,8 @@
+ 
+     urrs = kzalloc(sizeof(struct urr *) * pdr->urr_num , GFP_ATOMIC);
+     triggers = kzalloc(sizeof(u32) * pdr->urr_num , GFP_ATOMIC);
+-    if (!urrs || !triggers) {
++    counters = kcalloc(pdr->urr_num, sizeof(*counters), GFP_ATOMIC);
++    if (!urrs || !triggers || !counters) {
+         ret = -1;
+         goto err1;
+     }
+@@ -620,6 +623,7 @@
+         if (!urr)
+            continue;
+ 
++        trigger = 0;
+         mnop = false;
+         if (urr->info & URR_INFO_MNOP)
+             mnop = true;
+@@ -634,6 +638,7 @@
+                 }
+ 
+                 if (urr->trigger & URR_RPT_TRIGGER_START && uplink) {
++                    counters[report_num] = get_usage_report_counter(urr, false);
+                     triggers[report_num] = USAR_TRIGGER_START;
+                     urrs[report_num++] = urr;
+                     urr_quota_exhaust_action(urr, gtp);
+@@ -650,8 +655,7 @@
+                 urr_counter = get_usage_report_counter(urr, false);
+                 if (urr->trigger & URR_RPT_TRIGGER_VOLTH) {
+                     if (increment_and_check_counter(urr_counter, &urr->volumethreshold, volume, uplink, mnop)) {
+-                        triggers[report_num] = USAR_TRIGGER_VOLTH;
+-                        urrs[report_num++] = urr;
++                        trigger |= USAR_TRIGGER_VOLTH;
+                     }
+                 } else {
+                     // For other triggers, only increment bytes
+@@ -659,11 +663,16 @@
+                 }
+                 if (urr->trigger & URR_RPT_TRIGGER_VOLQU) {
+                     if (increment_and_check_counter(&urr->consumed, &urr->volumequota, volume, uplink, mnop)) {
+-                        triggers[report_num] = USAR_TRIGGER_VOLQU;
+-                        urrs[report_num++] = urr;
++                        trigger |= USAR_TRIGGER_VOLQU;
+                         urr_quota_exhaust_action(urr, gtp);
+                         GTP5G_INF(NULL, "URR (%u) Quota Exhaust, stop measure", urr->id);
+                     }
++                }
++                if (trigger) {
++                    /* One counter snapshot carries all triggers for this URR. */
++                    counters[report_num] = urr_counter;
++                    triggers[report_num] = trigger;
++                    urrs[report_num++] = urr;
+                 }
+             }
+         } else {
+@@ -684,7 +693,8 @@
+             if (triggers[i] == USAR_TRIGGER_START){
+                 ret = DONT_SEND_UL_PACKET;
+             }                 
+-            convert_urr_to_report(urrs[i], &report[i]);
++            /* Do not reselect the counter after the clock crosses a period boundary. */
++            convert_urr_to_report(urrs[i], &report[i], counters[i]);
+ 
+             report[i].trigger = triggers[i];
+         }
+@@ -714,6 +724,7 @@
+     if (triggers) {
+         kfree(triggers);
+     }
++    kfree(counters);
+     return ret;
+ }
+ 

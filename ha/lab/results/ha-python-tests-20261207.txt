@@ -1,0 +1,13 @@
+test_control_recovery_without_reregistration (test_amf_fault.FaultVerdictTest) ... ok
+test_ping_alone_cannot_pass (test_amf_fault.FaultVerdictTest) ... ok
+test_sibling_sources_and_fail_fast (test_build.LocalBuildTest) ... ok
+test_graceful_shutdown_transfers_ownership (test_supervisor.SupervisorTest) ... ok
+test_invalid_config_is_rejected (test_supervisor.SupervisorTest) ... ok
+test_killed_supervisor_cannot_create_two_active_groups (test_supervisor.SupervisorTest) ... ok
+test_nf_failure_stops_old_group_before_takeover (test_supervisor.SupervisorTest) ... ok
+test_partial_start_failure_cleans_up_children (test_supervisor.SupervisorTest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.572s
+
+OK

@@ -1,0 +1,22 @@
+{
+  "passed": false,
+  "scope": "15-second live CHF network rejection with pending update before UE2 deregistration, ordered final termination and recreation; UE1 continuity; no CHF restart; SIGTERM owner handoff with nonempty outbox while CHF still unavailable, original standby must survive",
+  "outbox_observations": [],
+  "fault_injected": true,
+  "cleanup_verified": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 118.764,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.204,
+    "rtt_max_ms": 17.578,
+    "all_received": true
+  },
+  "error": "no pending update observed; no deregistration issued",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 35.351,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

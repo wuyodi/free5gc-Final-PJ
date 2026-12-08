@@ -1,0 +1,9 @@
+{
+  "scope": "read-only pre-update CHF CDR archive; no cache reset or service restart",
+  "passed": true,
+  "file_count": 2,
+  "archive_sha256": "7b21c4e26f06649a0171bb3d0fcc1b9ff5f0f0b7bf8b4e08177a48a99f1ef836",
+  "archive": "ha/k8s/runtime/chf-ftp-first/pre-update-cdr.tar",
+  "source_and_archive_hashes_match": true,
+  "chf_pod_uid": "45f9a5b4-ec7e-4116-b548-cc4785b44b19"
+}

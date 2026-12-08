@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-08T09:18:56.948551+00:00",
+  "passed": true,
+  "scope": "source tests for checkpointed completed Session Report responses; not live failover",
+  "checkpoint_version": 4,
+  "read_versions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "identity": [
+    "Session-owned cache",
+    "local SEID",
+    "UPF UUID",
+    "UPF Recovery Time Stamp",
+    "PFCP sequence",
+    "SHA256 marshaled request"
+  ],
+  "retention": "local PFCP retransmission timeout * (max retransmissions + 1), default 12 seconds from handler completion",
+  "capacity_per_session": 4096,
+  "checks": [
+    "Session checkpoint serialize/restore preserves replay hit and remote SEID",
+    "same identity different payload refused",
+    "changed UPF epoch does not replay old result",
+    "expiration removes records",
+    "capacity rejects without evicting unexpired results",
+    "invalid digest rejected",
+    "v1-v3 missing new field migrate to null; v4 missing field rejected",
+    "real processor and generated HTTP CHF consumer: serialized reply retry leaves invocation count 1; conflicting retry count still 1; new report increments to 2"
+  ],
+  "test_output": "ok  \tgithub.com/free5gc/smf/internal/context\t4.025s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.446s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t4.249s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.395s\n",
+  "source_sha256": {
+    "internal/context/pfcp_report_replay.go": "48dc162cb873e6bc13e91af8c0a8ad1f39615347195f324811bd9655bb17741d",
+    "internal/context/pfcp_report_replay_test.go": "06a824244c76e9ac9ca0f8bc4e5f37971d685bc14e03fe03a393f5efe2b30f42",
+    "internal/context/sm_context.go": "14ed07c4abd6dfd33fbe60d2ff71991746b9f156551b6577ec59d8c310c33624",
+    "internal/context/ha_session.go": "b3587d00ebcb846486b2c417ef2624735f3272ae8a8ee660f65c2191b33d8c5c",
+    "internal/context/ha_checkpoint.go": "5f7d08511ab6d8c14d89002ec06728f915190574e8909afd3e4380315489a0d8",
+    "internal/context/ha_store.go": "ba96837a79ed80c08c4b28db92defbd541a58320260d5e493670e2fd11b16af5",
+    "internal/sbi/processor/session_report.go": "8dee7abc420fa9df1ce0b734965c7f1856995a10e97af68a1e868ef724e38a27",
+    "internal/sbi/processor/session_report_replay_test.go": "73229a256b3675efb40693c07183ab25bc454a40188f5f0199ade9e988a138fd"
+  },
+  "deployed": false,
+  "limits": [
+    "No process-kill or live response-loss experiment yet",
+    "Dirty checkpoint still refused",
+    "No URSEQN-based dedup across different PFCP transactions",
+    "No protection beyond response-cache interval or after Session removal",
+    "Peer retransmission interval must fit configured local retention",
+    "Wall-clock expiration does not prove behavior under clock jumps",
+    "HTTP fixture counts invocations, not actual CHF balance"
+  ]
+}

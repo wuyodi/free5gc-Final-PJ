@@ -1,0 +1,20 @@
+{
+  "binaries": {
+    "bin/amf-ha": "717b5e74b0dd519c9df00d9f862a893df9bf0e7f9c490cbd0d0b5310d3be745a",
+    "bin/smf": "3c48cda223fc9ac5de588caf6641819ab1339b7596b1523ebf568a78fa27bd3c",
+    "bin/upf": "e89a5e4539f618ad722ba01516a55b7e55d0c389c659a12fc07e2941160a5226",
+    "bin/n2relay": "f939e011df0c907387dd18def42a4d994ece31d3171415b65f46c687bbd56c68"
+  },
+  "../amf-Final-PJ": {
+    "head": "72356a32a7d1162afc4f438870966ccb8a449bf9",
+    "working_tree_modified": true
+  },
+  "../smf": {
+    "head": "4566f9183a1cae7c23e6860c494acb52d0c9c76e",
+    "working_tree_modified": true
+  },
+  "../go-upf": {
+    "head": "616a4ff6cbd2e7de2bccd39399f37425f373bcc8",
+    "working_tree_modified": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-08T10:43:01.907563+00:00",
+  "passed": true,
+  "tests": 110,
+  "test_log": "/tmp/cndifp-chf-handoff-tools-final.log",
+  "source_sha256": {
+    "ha/k8s/chf_outage.py": "2db47a161b1f12bc93c9cf4c6db6825c2ecd82249fa137fed70a92890772eb87",
+    "ha/test_k8s_chf_outage.py": "79f6fe88fc213e0f30925428c8701eefa650a35022b57d5c3dd8e587535492ae"
+  },
+  "checks": [
+    "reject signals before two equal outbox observations",
+    "require CHF firewall rule still installed before SIGTERM",
+    "preserve Pod namespace access across owner exit with inode check",
+    "require original standby survives without restart, normal owner exit and exactly one owner restart",
+    "1200-byte real UE2 traffic exceeds observed 1000-byte report threshold; checkpoint pending gate remains mandatory"
+  ],
+  "limits": [
+    "Client disconnect watchdog path not separately fault-tested",
+    "Normal SIGTERM only, not arbitrary dirty SIGKILL",
+    "Control-plane serving remains gated during CHF replay; ping is data-plane evidence only"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "source": "k8s-population-four-first-20261208.json",
+      "sha256": "b70acc323103d90f44ff997f4b270c9763eff1a4138810a4658409837996a2bd"
+    },
+    {
+      "source": "k8s-population-eight-first-20261208.json",
+      "sha256": "da4d6faf66b790cbb877f1a2d588dee5af936962c88228ce4cf9cb31c144a26b"
+    },
+    {
+      "source": "k8s-population-sixteen-first-20261208.json",
+      "sha256": "3232d6677925b08a0eff0e1b2c8b94df3215e4c1541299fb169ad74a669962d6"
+    }
+  ],
+  "summary": [
+    {
+      "ues": 4,
+      "sent": 1200,
+      "received": 1200,
+      "gap_min_ms": 117.304,
+      "gap_max_ms": 139.335,
+      "smf_payload_bytes": 92815,
+      "schedule_max_ms": 43.483
+    },
+    {
+      "ues": 8,
+      "sent": 2400,
+      "received": 2400,
+      "gap_min_ms": 112.186,
+      "gap_max_ms": 117.658,
+      "smf_payload_bytes": 182434,
+      "schedule_max_ms": 47.669
+    },
+    {
+      "ues": 16,
+      "sent": 4800,
+      "received": 4800,
+      "gap_min_ms": 112.779,
+      "gap_max_ms": 143.585,
+      "smf_payload_bytes": 361691,
+      "schedule_max_ms": 57.711
+    }
+  ],
+  "scope": "one low-rate ICMP population observation per level, no NF fault, not saturation capacity"
+}

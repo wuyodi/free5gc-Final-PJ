@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "isolated retained forwarding with local ownership and per-message journal; production command not wired yet",
+  "source_sha256": {
+    "internal/n2relay/relay.go": "8a1532f71e98a8e50ba3f981b4ca7fec5dcef34234928fd290576d619d80ca08",
+    "internal/n2relay/retained_linux.go": "50f7e75ef6585dc9a0a81a98b7d23c8a5d5a864369d8af714e95f5f2060a2d51",
+    "internal/n2relay/retained_linux_test.go": "c5f2d07aa739d2fecb88dc3c303cad188ddad7240c04101c27c5453de764d639",
+    "internal/n2relay/handoff_linux_test.go": "7092f231b5bc6c46952915cc67ecc6e240ea59bc822d71563648171b2d6f261d"
+  },
+  "command": "go test -race ./internal/n2relay -count=3",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t1.900s\n",
+  "checks": [
+    "same inode flock excludes second owner",
+    "SHA256 binds journal to both socket inodes and NG Setup bytes",
+    "single reader per owner",
+    "journal dirty before kernel receive and clean after successful forward",
+    "malformed incoming NGAP leaves dirty; same or replacement owner cannot retry",
+    "SCM_RIGHTS handoff then SIGKILL owner; replacement acquires lock and forwards both original associations",
+    "bidirectional stream preservation and clean cancellation",
+    "rejects public directory, symlink lock, malformed state and stale socket pair"
+  ],
+  "remaining": [
+    "command lifecycle integration and retained listener",
+    "standby ACK and reconstruction",
+    "backend reconnect must replace transferred descriptor and journal identity safely",
+    "live two-UE relay container fault acceptance"
+  ],
+  "limitations": [
+    "pending ambiguous messages fail closed, no replay recovery",
+    "new retained forwarder currently returns dirty on backend disconnect; existing Relay still handles reconnect and is still the deployed implementation",
+    "only local kernel/socket lifetime; not host or Pod namespace failure"
+  ]
+}

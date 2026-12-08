@@ -1,0 +1,13 @@
+Checked 2026-12-07, Asia/Taipei.
+VBoxControl: 7.2.18r175117, /opt/VBoxGuestAdditions-7.2.18/bin/VBoxControl.
+Loaded /sys/module/vboxguest/version and /sys/module/vboxsf/version: 7.2.18 r175117.
+Kernel logs confirm both modules loaded at 17:45:43.
+VBoxService 7.2.18 running; systemd service active since 17:45:44.
+Guest boot remains 14:30:49: modules were replaced live, no guest reboot yet.
+Kernel WARNING rcu_sched_clock_irq occurred at 17:45:43 during modprobe; cause not established.
+A 30-second independent scheduling sample: maximum gap 29.284 ms, no recorded >200 ms gaps or wall-clock steps.
+However, rtkit logged another canary starvation event at 17:48:43, after the upgrade.
+Conclusion: version alignment and loaded driver update verified; stability repair NOT verified.
+Recommend a clean guest reboot after saving work, then repeat matched control/failover measurements.
+Host NEM execution mode has not been rechecked with a new host log; no host settings changed by this check.
+No reboot, lab reset, driver installation or configuration changes performed.

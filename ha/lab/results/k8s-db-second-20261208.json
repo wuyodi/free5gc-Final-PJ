@@ -1,0 +1,223 @@
+{
+  "passed": true,
+  "scope": "single Kubernetes node; primary container task paused; two surviving MongoDB voters; intentional UE Pod replacement after continuity check",
+  "primary_before": "db3",
+  "observer": "db",
+  "probe_timeouts_ms": {
+    "socket": 3000,
+    "connect": 2000
+  },
+  "fault_at_epoch_ms": 1796669980746.5872,
+  "primary_after": "db:27017",
+  "observed_write_recovery_ms": 23018.413,
+  "existing_session_ping": true,
+  "unplanned_registration": 0,
+  "unplanned_session_establishment": 0,
+  "fresh_ue_ping": true,
+  "primary_still_paused": true,
+  "client_probes": [
+    {
+      "ok": true,
+      "index": 0,
+      "at": 1796669980287,
+      "primary": "db3:27017"
+    },
+    {
+      "ok": true,
+      "index": 1,
+      "at": 1796669980492,
+      "primary": "db3:27017"
+    },
+    {
+      "ok": true,
+      "index": 2,
+      "at": 1796669980696,
+      "primary": "db3:27017"
+    },
+    {
+      "ok": false,
+      "index": 3,
+      "at": 1796669983958
+    },
+    {
+      "ok": false,
+      "index": 4,
+      "at": 1796669994769
+    },
+    {
+      "ok": true,
+      "index": 5,
+      "at": 1796670003765,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 6,
+      "at": 1796670005764,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 7,
+      "at": 1796670007762,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 8,
+      "at": 1796670009767,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 9,
+      "at": 1796670011765,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 10,
+      "at": 1796670013762,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 11,
+      "at": 1796670015700,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 12,
+      "at": 1796670015906,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 13,
+      "at": 1796670016109,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 14,
+      "at": 1796670016316,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 15,
+      "at": 1796670016520,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 16,
+      "at": 1796670016723,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 17,
+      "at": 1796670016927,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 18,
+      "at": 1796670017130,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 19,
+      "at": 1796670017335,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 20,
+      "at": 1796670017540,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 21,
+      "at": 1796670017742,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 22,
+      "at": 1796670017945,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 23,
+      "at": 1796670018149,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 24,
+      "at": 1796670018353,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 25,
+      "at": 1796670018558,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 26,
+      "at": 1796670018764,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 27,
+      "at": 1796670018966,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 28,
+      "at": 1796670019170,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 29,
+      "at": 1796670019373,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 30,
+      "at": 1796670019577,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 31,
+      "at": 1796670019781,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 32,
+      "at": 1796670019984,
+      "primary": "db:27017"
+    }
+  ],
+  "all_members_restored": true,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 35.409,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

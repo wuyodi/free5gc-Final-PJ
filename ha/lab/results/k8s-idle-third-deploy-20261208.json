@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "fresh baseline after archiving failed idle first run; not recovery proof",
+  "archived_state": "/opt/cndifp/archive/idle-second-failed",
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 1,
+  "sessions": 1,
+  "ping": true,
+  "two_ue_ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "service_continuity_passed": false,
+  "scope": "single VM; original SMF SIGKILL/restart without context restore; deliberate UE release after traffic probe",
+  "started_at": "2026-12-07T16:12:38.616761+00:00",
+  "fault_at": "2026-12-07T16:12:39.704799+00:00",
+  "smf_process_restarted": true,
+  "ping_transmitted": 200,
+  "ping_received": 18,
+  "reply_window_bounded": false,
+  "max_observed_reply_gap_ms": 111.057,
+  "max_consecutive_missing_replies": 182,
+  "rtt_avg_ms": 2.018,
+  "rtt_max_ms": 7.619,
+  "ue_ip_unchanged": true,
+  "amf_session_reference_unchanged": true,
+  "nas_counts_unchanged": true,
+  "new_registration_attempts": 0,
+  "new_authentication_requests": 0,
+  "new_session_establishment_requests": 0,
+  "radio_link_failures": 0,
+  "smf_context_not_found": true,
+  "ue_received_release": false,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 60.54,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "environment_stall_observed": false,
+  "passed": false
+}

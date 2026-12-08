@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-08T10:31:11.987116+00:00",
+  "passed": true,
+  "scope": "CHF outage probe with optional verified pending-update precondition before UE2 deregistration",
+  "tests": 109,
+  "log": "/tmp/cndifp-chf-ordered-outage-tools.log",
+  "source_sha256": {
+    "ha/k8s/chf_outage.py": "5b08701db846117a70794beefaa1b6f8ece64887bda14f8c2b0864e01a92a237",
+    "ha/test_k8s_chf_outage.py": "e27815f2481362232e4ab512bcb9ca83c383dce98161112269755024caec098d"
+  },
+  "limits": [
+    "Watchdog client-disconnect path not separately fault-tested",
+    "Live runs do not measure real CHF account debit or CDR durability",
+    "No SMF/CHF process failure injected during this test"
+  ]
+}

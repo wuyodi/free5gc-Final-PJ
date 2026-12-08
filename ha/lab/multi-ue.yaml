@@ -1,0 +1,17 @@
+services:
+  ue2:
+    image: sha256:dce388942940cecb17abb5b074498dccce469f5ea1966990228c6844324ba464
+    pull_policy: never
+    profiles: [ue]
+    command: ["./nr-ue", "-c", "/config/ue.yaml"]
+    volumes:
+      - ../runtime/ue2.yaml:/config/ue.yaml:ro
+    cap_add: [NET_ADMIN]
+    devices: [/dev/net/tun:/dev/net/tun]
+    networks:
+      privnet:
+        ipv4_address: 10.203.0.52
+    depends_on: [gnb]
+  seed:
+    volumes:
+      - ../runtime/subscription-ue2.json:/subscription-ue2.json:ro

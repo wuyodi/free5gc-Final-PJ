@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "one UE; two simultaneous IPv4 sessions after SMF takeover; second session intentionally released",
+  "distinct_resources": {
+    "ip": true,
+    "teid": true,
+    "cp_seid": true,
+    "up_seid": true,
+    "pdr": true,
+    "far": true,
+    "qer": true,
+    "charging_id": true
+  },
+  "original_identity_preserved": true,
+  "both_session_ping": true,
+  "original_remains_after_second_release": true,
+  "original_ping_after_second_release": true
+}

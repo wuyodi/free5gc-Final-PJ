@@ -1,0 +1,27 @@
+{
+  "scope": "diagnosis after failed relay live acceptance; failure result retained",
+  "relay_takeover_result": "k8s-relay-takeover-first-20261208.json",
+  "whole_acceptance_passed": false,
+  "observed": [
+    "relay original standby acquired owner, original SCTP sockets and both Session identities/counts preserved",
+    "both UE probes 300/300; maximum reply gaps 116.845 and 120.223 ms",
+    "intentional UE2 release succeeded, replacement creation did not settle",
+    "SMF CHF Init request waited approximately ten seconds then timed out",
+    "AMF CreateSmContext timeout occurred before delayed SMF 201, so later N1N2 callback found no SMContext and returned 404",
+    "CHF logged FTP protocol response mismatch including 200 OK and short response with passive-mode reply",
+    "standby channel repeatedly lost/rebuilt before and after fault"
+  ],
+  "code_findings": [
+    "controlDisconnected treated poll EINTR as peer loss; corrected and regression tested, not yet deployed",
+    "CHF sendFile checks shared connection and calls NoOp outside connMutex, while Stor/List and Login use that mutex; concurrency can interleave FTP commands; fix and reproduction still required"
+  ],
+  "relay_fix_source_sha256": "f18fef0ed694a03afa5a120eab88841a4e42c07ae8db7cc23c35bf79aa995923",
+  "relay_fix_test_output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t3.693s\n?   \tgithub.com/free5gc/amf/cmd/n2relay\t[no test files]\n",
+  "k8s_unit_test_output": ".................Starting upf\n......................Replacing amf Pod\n................................\n----------------------------------------------------------------------\nRan 71 tests in 0.148s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmpbuujr4de/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpefmot0ld/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmp5_z7bolk/payload; live state excluded\n",
+  "next": [
+    "fix and test CHF FTP serialization without bypassing charging state",
+    "restore valid UE2 Session via protocol operations; do not erase dirty checkpoints",
+    "deploy relay EINTR correction with retained-socket rolling procedure if safe",
+    "repeat full relay acceptance including UE2 release/recreate and reverse takeover"
+  ]
+}

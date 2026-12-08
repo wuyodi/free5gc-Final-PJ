@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "independent postflight after v3 candidate update and normal restart",
+  "amf_ready": true,
+  "smf_version": 3,
+  "sessions": 2,
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "pending_invocations": 0,
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "binary_verified": true,
+  "values_match": true,
+  "journal_observation": {
+    "records": 158,
+    "accepted": 158,
+    "prepared": 0,
+    "bytes": 266525,
+    "checksums_valid": true,
+    "note": "read-only inventory, not atomic with checkpoint snapshot"
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

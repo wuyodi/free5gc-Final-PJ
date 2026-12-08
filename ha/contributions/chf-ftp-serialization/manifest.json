@@ -1,0 +1,14 @@
+{
+  "base_commit": "724a2b9d92b532958df167cba5c5fb94dd116d12",
+  "upstream_url": "https://github.com/free5gc/chf/commit/724a2b9d92b532958df167cba5c5fb94dd116d12",
+  "files": {
+    "internal/cgf/cgf.go": "a62c4de22d02ef205a9aecb49996ba475bb9c2130ed9dde424697fb84e52d29a",
+    "internal/cgf/cgf_test.go": "dfe43dc264400db929ab96a2949f973b34c174d1de11b95bdb3bcf990cf45af1"
+  },
+  "patch_sha256": "d2b13d05fb052aa9a6e976cdb0a8febb83c0ce1a24b06860112a00ec61ad8278",
+  "applies_to_clean_base": true,
+  "patched_files_match_race_tested_sources": true,
+  "test_evidence": "../../lab/results/chf-ftp-serialization-first-20261208.json",
+  "test_rerun_this_step": false,
+  "published": false
+}

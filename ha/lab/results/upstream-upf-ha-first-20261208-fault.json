@@ -1,0 +1,83 @@
+{
+  "completed": true,
+  "passed": true,
+  "fault_injected": true,
+  "namespace": "free5gc-baseline",
+  "gateway": "10.205.0.1",
+  "scope": "single target NF, two UEs, external Session/control observations; not proof of internal NAS or PFCP identity preservation",
+  "binary_sha256": "e89a5e4539f618ad722ba01516a55b7e55d0c389c659a12fc07e2941160a5226",
+  "initial_sessions": {
+    "ue": {
+      "id": 1,
+      "address": "10.64.0.1"
+    },
+    "ue2": {
+      "id": 1,
+      "address": "10.64.0.5"
+    }
+  },
+  "owner_before": "active",
+  "container_count": 2,
+  "pod_spec_sha256": "f109b330c1d0311d1b32135ea134cdbe30f9af801ccec12c56ca550e65ed1ac7",
+  "started_at": "2026-12-08T13:57:39.330277+00:00",
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 201.474,
+      "max_consecutive_missing_replies": 1,
+      "rtt_avg_ms": 1.062,
+      "rtt_max_ms": 12.332,
+      "sent": 300,
+      "received": 299,
+      "loss_percent": 0.333,
+      "bounded_max_reply_gap_ms": 201.474
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 205.528,
+      "max_consecutive_missing_replies": 1,
+      "rtt_avg_ms": 1.095,
+      "rtt_max_ms": 9.056,
+      "sent": 300,
+      "received": 299,
+      "loss_percent": 0.333,
+      "bounded_max_reply_gap_ms": 205.528
+    }
+  },
+  "fault_at": "2026-12-08T13:57:40.332237+00:00",
+  "same_pod": true,
+  "peers_preserved": true,
+  "victim_restarted": true,
+  "restart_delta": 1,
+  "unexpected_ue_events": {
+    "ue": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    },
+    "ue2": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    }
+  },
+  "sessions_preserved": true,
+  "release": {
+    "command_received": true,
+    "replacement_established": true
+  },
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "other_session_preserved": true,
+  "service_continuity_passed": true,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 51.856,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

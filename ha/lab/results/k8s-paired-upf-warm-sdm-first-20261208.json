@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "scope": "SMF owner and UPF container SIGKILL; stable two-UE checkpoint; AMF, relay, Pod endpoints and local state survive",
+  "upf_mode": "local active/backup",
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 208.073,
+      "max_consecutive_missing_replies": 1,
+      "rtt_avg_ms": 1.317,
+      "rtt_max_ms": 20.022
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 207.532,
+      "max_consecutive_missing_replies": 1,
+      "rtt_avg_ms": 1.265,
+      "rtt_max_ms": 21.058
+    }
+  },
+  "fault_command_span_ms": 96.139,
+  "pods_preserved": true,
+  "standby_container_preserved": true,
+  "smf_owner_transferred": true,
+  "upf_restarted_once": true,
+  "upf_owner_transferred": true,
+  "upf_standby_container_preserved": true,
+  "amf_refs_preserved": true,
+  "nas_counts_preserved": true,
+  "session_identity_preserved": true,
+  "restored_before_sbi": true,
+  "unexpected_ue_events": {
+    "ue": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    },
+    "ue2": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    }
+  },
+  "functional_passed": true,
+  "sampled_gap_below_1s": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 35.657,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

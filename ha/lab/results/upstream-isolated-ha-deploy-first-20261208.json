@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "isolated namespace and network, HA SMF target with identical pristine AMF and surrounding peer configuration",
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

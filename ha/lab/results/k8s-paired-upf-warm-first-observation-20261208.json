@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "status": "incomplete",
+  "evidence": "original result file is empty; no paired_upf process exists; all NF and UE containers have restarted since installation",
+  "performance_result": "unavailable",
+  "scope": "observation only; no inference that the original Session survived"
+}

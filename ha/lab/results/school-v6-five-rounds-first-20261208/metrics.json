@@ -1,0 +1,408 @@
+{
+  "planned_rounds": 5,
+  "completed_rounds": 5,
+  "passed_rounds": 5,
+  "observed_round_success_percent": 100.0,
+  "all_planned_rounds_passed": true,
+  "scope": "same VM, sequential rounds; per-UE maximum reply gaps at 100 ms probes, not exact failover latency or statistical reliability",
+  "stages": {
+    "amf": {
+      "ue_samples": 10,
+      "known_packet_samples": 10,
+      "sent": 3000,
+      "received": 3000,
+      "known_samples_loss_percent": 0.0,
+      "worst_reply_gap_ms": 126.869,
+      "median_per_ue_max_gap_ms": 122.29249999999999
+    },
+    "smf": {
+      "ue_samples": 10,
+      "known_packet_samples": 10,
+      "sent": 3000,
+      "received": 3000,
+      "known_samples_loss_percent": 0.0,
+      "worst_reply_gap_ms": 127.57,
+      "median_per_ue_max_gap_ms": 120.077
+    },
+    "upf": {
+      "ue_samples": 10,
+      "known_packet_samples": 10,
+      "sent": 3000,
+      "received": 2990,
+      "known_samples_loss_percent": 0.3333333333333333,
+      "worst_reply_gap_ms": 209.428,
+      "median_per_ue_max_gap_ms": 207.25900000000001
+    },
+    "relay": {
+      "ue_samples": 10,
+      "known_packet_samples": 10,
+      "sent": 3000,
+      "received": 3000,
+      "known_samples_loss_percent": 0.0,
+      "worst_reply_gap_ms": 128.848,
+      "median_per_ue_max_gap_ms": 121.23150000000001
+    }
+  },
+  "samples": [
+    {
+      "round": 1,
+      "stage": "amf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 125.397
+    },
+    {
+      "round": 1,
+      "stage": "amf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 111.069
+    },
+    {
+      "round": 1,
+      "stage": "smf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 119.428
+    },
+    {
+      "round": 1,
+      "stage": "smf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 126.337
+    },
+    {
+      "round": 1,
+      "stage": "upf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 208.496
+    },
+    {
+      "round": 1,
+      "stage": "upf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 208.946
+    },
+    {
+      "round": 1,
+      "stage": "relay",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 113.8
+    },
+    {
+      "round": 1,
+      "stage": "relay",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 117.3
+    },
+    {
+      "round": 2,
+      "stage": "amf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 125.961
+    },
+    {
+      "round": 2,
+      "stage": "amf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 111.959
+    },
+    {
+      "round": 2,
+      "stage": "smf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 115.408
+    },
+    {
+      "round": 2,
+      "stage": "smf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 120.726
+    },
+    {
+      "round": 2,
+      "stage": "upf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 204.535
+    },
+    {
+      "round": 2,
+      "stage": "upf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 202.63
+    },
+    {
+      "round": 2,
+      "stage": "relay",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 122.792
+    },
+    {
+      "round": 2,
+      "stage": "relay",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 125.0
+    },
+    {
+      "round": 3,
+      "stage": "amf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 115.377
+    },
+    {
+      "round": 3,
+      "stage": "amf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 121.901
+    },
+    {
+      "round": 3,
+      "stage": "smf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 127.57
+    },
+    {
+      "round": 3,
+      "stage": "smf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 123.086
+    },
+    {
+      "round": 3,
+      "stage": "upf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 205.215
+    },
+    {
+      "round": 3,
+      "stage": "upf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 209.428
+    },
+    {
+      "round": 3,
+      "stage": "relay",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 128.848
+    },
+    {
+      "round": 3,
+      "stage": "relay",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 115.497
+    },
+    {
+      "round": 4,
+      "stage": "amf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 115.818
+    },
+    {
+      "round": 4,
+      "stage": "amf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 122.684
+    },
+    {
+      "round": 4,
+      "stage": "smf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 126.071
+    },
+    {
+      "round": 4,
+      "stage": "smf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 116.567
+    },
+    {
+      "round": 4,
+      "stage": "upf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 207.137
+    },
+    {
+      "round": 4,
+      "stage": "upf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 208.319
+    },
+    {
+      "round": 4,
+      "stage": "relay",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 124.006
+    },
+    {
+      "round": 4,
+      "stage": "relay",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 119.671
+    },
+    {
+      "round": 5,
+      "stage": "amf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 122.986
+    },
+    {
+      "round": 5,
+      "stage": "amf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 126.869
+    },
+    {
+      "round": 5,
+      "stage": "smf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 114.075
+    },
+    {
+      "round": 5,
+      "stage": "smf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 114.96
+    },
+    {
+      "round": 5,
+      "stage": "upf",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 207.381
+    },
+    {
+      "round": 5,
+      "stage": "upf",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 299,
+      "max_reply_gap_ms": 201.656
+    },
+    {
+      "round": 5,
+      "stage": "relay",
+      "ue": "ue",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 117.113
+    },
+    {
+      "round": 5,
+      "stage": "relay",
+      "ue": "ue2",
+      "passed": true,
+      "sent": 300,
+      "received": 300,
+      "max_reply_gap_ms": 124.455
+    }
+  ]
+}

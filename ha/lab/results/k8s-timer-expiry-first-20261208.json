@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "scope": "single VM, UE2 intentionally unreachable, actual negotiated T3512=30 plus standard 240-second margins; AMF takeover in mobile and implicit phases; SMF, UPF, relay survive",
+  "intentional_new_registration": true,
+  "timer_seconds": {
+    "t3512": 30,
+    "mobile_plus_margin": 270,
+    "implicit": 270.0
+  },
+  "mobile_takeover": {},
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 121.678,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.116,
+    "rtt_max_ms": 6.859,
+    "all_received": false
+  },
+  "error": "'running'",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 39.838,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

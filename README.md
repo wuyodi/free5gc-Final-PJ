@@ -1,3 +1,8 @@
+## 單 VM HA 專題進度（2026-12-08）
+
+先看 [分享入口與版本](ha/SHARE.md)、[目前進度](ha/CURRENT.md)、[專題報告](ha/SCHOOL_REPORT.md)、[原版對照](ha/BASELINE_COMPARISON.md)。
+本分支是單 VM 程序級 active／backup 展示，仍在開發；與 `ansible-helm` 的雙節點 SSET 部署是不同驗證範圍。
+
 <p align="center">
 <a href="https://free5gc.org"><img width="40%" src="https://forum.free5gc.org/uploads/default/original/1X/324695bfc6481bd556c11018f2834086cf5ec645.png" alt="free5GC"/></a>
 </p>

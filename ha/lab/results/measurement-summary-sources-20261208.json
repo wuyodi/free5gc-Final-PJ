@@ -1,0 +1,8 @@
+{
+  "amf-comparison-rcu-fixed-20261207.json": "798a8d95cd39a3344999901815fe5690bb765d5eda4f2ae7339822a73c7659c4",
+  "k8s-pfcp-validation-upf-first-20261208.json": "8afff8bfe80496ece27db95af5831e912dcbdebbc2d167dedb8ac8fd9959a06d",
+  "k8s-pfcp-validation-upf-reverse-first-20261208.json": "c6ff9cc72e00984fd3c7625aad6d77247c817b9b210cdc83cef9d81b1a9decb9",
+  "k8s-relay-default-integrated-first-20261208.json": "7f98012fcdd3bffd7a85faa6602ce82218ba85617d98ad46bfc54a1bfdb39922",
+  "k8s-smf-pfcp-validation-update-first-20261208.json": "d8c57addfd8c23b536ceb87b5a57e6a58f184b7a88944289735dc8d1aa07dfb9",
+  "smf-sequence-restart-baseline-20261208.json": "c0c41b70caa73eba71c1f77306fdc164ae494bbe44dc44067673915065d1372f"
+}

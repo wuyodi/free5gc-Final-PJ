@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-08T09:21:11.752509+00:00",
+  "passed": true,
+  "finding": "Inbound report retention must not be shortened by outbound SMF retry tuning",
+  "live_smf_retrans_ms": 100,
+  "live_upf_retrans_ms": 1000,
+  "live_upf_max_retrans": 3,
+  "previous_derived_retention_ms": 400,
+  "new_retention_ms": 12000,
+  "policy": "max(local timeout * (retries + 1), default 12 seconds)",
+  "config_paths": [
+    "/opt/cndifp/releases/upstream-baseline-first/smf-upf2-v2.yaml",
+    "/opt/cndifp/releases/relay-default-integrated-first-scale/upf2.yaml"
+  ],
+  "test_output": "ok  \tgithub.com/free5gc/smf/pkg/factory\t1.066s\nok  \tgithub.com/free5gc/smf/internal/context\t4.057s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.453s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t4.249s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.412s\n",
+  "limits": [
+    "Peer retry horizons above retention still require policy adjustment",
+    "No arbitrary dirty recovery added"
+  ]
+}

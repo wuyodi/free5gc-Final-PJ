@@ -1,0 +1,32 @@
+{
+  "passed": false,
+  "scope": "planned UDM Pod restart followed by two UE2 release/recreate operations; fresh two-UE baseline",
+  "udm_replaced": true,
+  "release_checks": [
+    {
+      "intentional_release": true,
+      "new_reference": true,
+      "release_command_received": true,
+      "replacement_ping": true,
+      "other_sessions_preserved": true,
+      "passed": true
+    },
+    {
+      "intentional_release": true,
+      "new_reference": true,
+      "release_command_received": true,
+      "replacement_ping": true,
+      "other_sessions_preserved": true,
+      "passed": true
+    }
+  ],
+  "subscription_counts": [
+    1,
+    1
+  ],
+  "udm_delete_404_observed": false,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "passed": false,
+  "scope": "UPF SIGKILL followed by explicit container start in one VM; SMF survives and restores stable sessions; offline usage gap is not recovered",
+  "started_at": "2026-12-07T11:13:57.377139+00:00",
+  "fault_at": "2026-12-07T11:13:58.379546+00:00",
+  "upf_process_restarted": true,
+  "ping_transmitted": 300,
+  "ping_received": 266,
+  "max_observed_reply_gap_ms": 3648.372,
+  "max_consecutive_missing_replies": 34,
+  "rtt_avg_ms": 2.58,
+  "rtt_max_ms": 12.612,
+  "ue_ip_unchanged": true,
+  "session_references_preserved": true,
+  "nas_counts_unchanged": true,
+  "new_registration_attempts": 0,
+  "new_authentication_requests": 0,
+  "new_session_establishment_requests": 0,
+  "radio_link_failures": 1,
+  "gnb_sctp_connections": 0,
+  "upf_restoration_completed": true,
+  "post_recovery_ping": false,
+  "functional_checks_passed": false,
+  "sampled_reply_gap_below_1s": false,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 8929.649,
+    "execution_gaps": [
+      {
+        "at_epoch": 1796642076.6133447,
+        "gap_ms": 8443.184
+      },
+      {
+        "at_epoch": 1796642083.4558928,
+        "gap_ms": 6609.061
+      },
+      {
+        "at_epoch": 1796642087.50005,
+        "gap_ms": 3419.224
+      },
+      {
+        "at_epoch": 1796642096.7160983,
+        "gap_ms": 8929.649
+      }
+    ],
+    "clock_steps": []
+  },
+  "environment_stall_observed": true
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "unmodified official merged upstream SMF with compatible NF service addressing; build only",
+  "commit": "e8066b3b4dd3d9549454ea4e9e9d5495bded7d78",
+  "official_url": "https://github.com/free5gc/smf/commit/e8066b3b4dd3d9549454ea4e9e9d5495bded7d78",
+  "source_files_unchanged": 159,
+  "binary_sha256": "df79b640382a6958657e3da2cd1b75b4523e763469ca3fe554522dbdcc5de5b2",
+  "go_mod_sha256": "3be9277c3b37391c0938ca9038393ce407245760c494ae2754469ec8d98ed69e",
+  "go_sum_sha256": "31178275e50d041ac753070aa622c616eefe02f78842caf5f88736462921c572",
+  "note": "same util version as HA; source base differs, not a pure checkpoint-only causal experiment"
+}

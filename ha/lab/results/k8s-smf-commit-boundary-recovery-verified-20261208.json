@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "follow-up functional verification after intentional outage recovery; original update and first recovery ping results remain failed",
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "commit_token_advanced": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "archived_checkpoint_unchanged": true,
+  "archived_dirty_preserved": true
+}

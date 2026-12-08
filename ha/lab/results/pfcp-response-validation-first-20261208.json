@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "scope": "PFCP restoration malformed-response regression; candidate build only, not deployed",
+  "before": "malformed UE IP and F-TEID fields were accepted and remote SEID committed; both negative cases failed with expected error but got nil",
+  "after_targeted": "ok  \tgithub.com/free5gc/smf/internal/sbi/processor\t1.040s",
+  "regression": "ok  \tgithub.com/free5gc/smf/internal/sbi/processor\t4.218s\nok  \tgithub.com/free5gc/smf/internal/pfcp/message\t(cached)",
+  "fixture_fix": "set and restore CPNodeID and ExternalAddr so isolated execution does not depend on other tests",
+  "checked_cases": [
+    "accepted response",
+    "Created PDR with optional address/tunnel absent",
+    "timeout",
+    "rejected cause",
+    "changed IPv4 address",
+    "truncated UE IP field",
+    "truncated F-TEID field"
+  ],
+  "source_sha256": {
+    "internal/sbi/processor/upf_restoration.go": "8c9777174be49cea87ceada62180fd1d1533e3e9c8f40204d12376a160ec28d3",
+    "internal/sbi/processor/upf_restoration_test.go": "c6d374857e559d0cadc4211f46ff3b76e5a003ab5502d50a247bd01a8751f389"
+  },
+  "candidate_sha256": "5d4d055a57bdbc649e010cf719167ca6c2505d8cce15b12d563feca1a61d708e",
+  "live_binary_changed": false
+}

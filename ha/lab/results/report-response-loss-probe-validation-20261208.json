@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-08T09:33:04.708403+00:00",
+  "passed": true,
+  "source_sha256": {
+    "ha/k8s/report_replay.py": "482b95608ac73d577acba00dd55b4ddb4feed331eb3592d2a032840d09f2d55c",
+    "ha/k8s/probes/report-replay/main.go": "94a05f65e4011f8fd761899e05c5c0e60ffa26a0d8c4848057e9c8bf2088e86b",
+    "ha/k8s/probes/report-replay/main_test.go": "62be2fde30d9ba3f34b254a23b3ee080aa5475c7a5348170372d5f3f37911b41",
+    "ha/test_k8s_report_replay.py": "dd15cf719e6f6ea879e8a7cb9aff67191e2d48e259d2d3eea9656c305884ad4c"
+  },
+  "probe_sha256": "30a0951b024aecb6f4e9c0b2ae1e454e760627b15de3e9499387a83bfddc39a1",
+  "probe_tests": "go test main.go main_test.go: pass",
+  "python_tests": "103 Kubernetes helper tests passed",
+  "rule_scope": {
+    "namespace": "upf2",
+    "source": "10.204.0.2",
+    "destination": "10.204.0.9",
+    "protocol": "udp",
+    "source_port": 8805,
+    "destination_port": 57041
+  },
+  "watchdog_seconds": 5,
+  "watchdog_limit": "Normal rule removal was verified; client-disconnection watchdog behavior was not separately fault-tested",
+  "live_result": "k8s-report-response-loss-first-20261208.json"
+}

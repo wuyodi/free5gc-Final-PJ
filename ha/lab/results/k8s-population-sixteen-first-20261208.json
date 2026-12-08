@@ -1,0 +1,295 @@
+{
+  "passed": true,
+  "scope": "single VM UE population and low-rate concurrent ICMP; not saturation capacity, NF horizontal scaling or a fault test",
+  "total": 16,
+  "enrollment": [
+    {
+      "ue": "ue3",
+      "observed_add_seconds": 5.904
+    },
+    {
+      "ue": "ue4",
+      "observed_add_seconds": 6.009
+    },
+    {
+      "ue": "ue5",
+      "observed_add_seconds": 6.087
+    },
+    {
+      "ue": "ue6",
+      "observed_add_seconds": 6.102
+    },
+    {
+      "ue": "ue7",
+      "observed_add_seconds": 5.981
+    },
+    {
+      "ue": "ue8",
+      "observed_add_seconds": 6.085
+    },
+    {
+      "ue": "ue9",
+      "observed_add_seconds": 5.977
+    },
+    {
+      "ue": "ue10",
+      "observed_add_seconds": 6.291
+    },
+    {
+      "ue": "ue11",
+      "observed_add_seconds": 5.94
+    },
+    {
+      "ue": "ue12",
+      "observed_add_seconds": 6.083
+    },
+    {
+      "ue": "ue13",
+      "observed_add_seconds": 5.854
+    },
+    {
+      "ue": "ue14",
+      "observed_add_seconds": 6.216
+    },
+    {
+      "ue": "ue15",
+      "observed_add_seconds": 6.794
+    },
+    {
+      "ue": "ue16",
+      "observed_add_seconds": 6.237
+    }
+  ],
+  "cleanup_pending": false,
+  "distinct_resources": {
+    "ip": true,
+    "teid": true,
+    "cp_seid": true,
+    "up_seid": true,
+    "pdr": true,
+    "far": true,
+    "qer": true,
+    "charging_id": true
+  },
+  "sdm_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "serialized_smf_payload_bytes": 361691,
+  "baseline_sessions_preserved": true,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 143.585,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.761,
+      "rtt_max_ms": 52.183,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 143.585
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 129.248,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.69,
+      "rtt_max_ms": 46.806,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 129.248
+    },
+    "ue3": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 123.093,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.525,
+      "rtt_max_ms": 23.284,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 123.093
+    },
+    "ue4": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 112.779,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.524,
+      "rtt_max_ms": 11.434,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 112.779
+    },
+    "ue5": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 115.076,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.636,
+      "rtt_max_ms": 19.642,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 115.076
+    },
+    "ue6": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 115.021,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.455,
+      "rtt_max_ms": 13.537,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 115.021
+    },
+    "ue7": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 121.828,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.633,
+      "rtt_max_ms": 17.533,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 121.828
+    },
+    "ue8": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 120.046,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.492,
+      "rtt_max_ms": 20.007,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 120.046
+    },
+    "ue9": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 119.62,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.485,
+      "rtt_max_ms": 22.18,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 119.62
+    },
+    "ue10": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 114.642,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.401,
+      "rtt_max_ms": 5.302,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 114.642
+    },
+    "ue11": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 114.129,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.338,
+      "rtt_max_ms": 8.717,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 114.129
+    },
+    "ue12": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 113.229,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.543,
+      "rtt_max_ms": 11.059,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 113.229
+    },
+    "ue13": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 117.154,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.584,
+      "rtt_max_ms": 49.341,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 117.154
+    },
+    "ue14": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 116.82,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.377,
+      "rtt_max_ms": 12.024,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 116.82
+    },
+    "ue15": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 133.157,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.595,
+      "rtt_max_ms": 33.979,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 133.157
+    },
+    "ue16": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 121.472,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.64,
+      "rtt_max_ms": 21.592,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 121.472
+    }
+  },
+  "traffic_passed": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "baseline_preserved_after_cleanup": true,
+  "peers_preserved": true,
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "functional_passed": true,
+  "retained_test_fixtures": "Subscriber seed records, completed seed Jobs and private payloads retained; extra UE Pods and network attachments removed.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 57.711,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

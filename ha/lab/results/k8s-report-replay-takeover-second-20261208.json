@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "zero-volume report exact-packet retry after clean SIGTERM takeover; first response received, not actual response loss or dirty recovery",
+  "probe_sha256": "075eda0c27b18f2c9ba36caf3f9693c666b082dcb06cc806adf768f64e6191b2",
+  "first_accepted": true,
+  "committed_reply": true,
+  "initial_invocation_delta": 1,
+  "fault_signal": "SIGTERM",
+  "owner_stop_requested": true,
+  "retention_remaining_before_retry_ms": 11248.327,
+  "retry_completed_ms": 852.556,
+  "owner_changed": true,
+  "identical_request": true,
+  "identical_response": true,
+  "retry_invocation_delta": 0,
+  "pending_after": false,
+  "original_sessions_preserved": true,
+  "amf_refs_preserved": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 26.052,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

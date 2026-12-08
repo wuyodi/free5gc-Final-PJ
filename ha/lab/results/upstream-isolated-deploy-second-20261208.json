@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "scope": "isolated namespace and network, pristine SMF target plus compatible pristine AMF peer; other peers remain project versions",
+  "error": "startup gate timed out: ue"
+}

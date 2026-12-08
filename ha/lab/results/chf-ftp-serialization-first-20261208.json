@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "CHF FTP serialization regression and candidate builds; not live recovery",
+  "before_command": "go test -race ./internal/cgf -run TestUploadHealthCheckWaitsForConnectionLock -count=1",
+  "before_output": "go: downloading github.com/free5gc/openapi v1.3.1-0.20261114120255-a2fc2fa97b0e\n--- FAIL: TestUploadHealthCheckWaitsForConnectionLock (0.00s)\n    cgf_test.go:72: FTP command escaped operation lock: NOOP\nFAIL\nFAIL\tgithub.com/free5gc/chf/internal/cgf\t0.045s\nFAIL\n",
+  "after_command": "go test -race ./internal/cgf -count=3",
+  "after_output": "ok  \tgithub.com/free5gc/chf/internal/cgf\t1.670s\n",
+  "regression_command": "go test -race ./internal/cgf ./internal/charging ./internal/sbi/processor",
+  "regression_output": "ok  \tgithub.com/free5gc/chf/internal/cgf\t1.261s\nok  \tgithub.com/free5gc/chf/internal/charging\t1.381s\nok  \tgithub.com/free5gc/chf/internal/sbi/processor\t1.406s\n",
+  "source_sha256": {
+    "NFs/chf/internal/cgf/cgf.go": "a62c4de22d02ef205a9aecb49996ba475bb9c2130ed9dde424697fb84e52d29a",
+    "NFs/chf/internal/cgf/cgf_test.go": "dfe43dc264400db929ab96a2949f973b34c174d1de11b95bdb3bcf990cf45af1"
+  },
+  "binary_sha256": {
+    "chf": "623f256c40a99af39141703087f3797a10251afa65cac31921e8cdcac37d9db3",
+    "n2relay": "cda6f198178f3eaa7c62ed7ab520a7049adf4804864dd581b118ad8d0adc04af"
+  },
+  "changes": [
+    "NOOP and reconnect now execute under same mutex as STOR/LIST",
+    "Login delegates to lock-held helper to avoid recursive locking",
+    "Terminate closes and clears shared FTP connection under same mutex"
+  ],
+  "evidence": "actual FTP client sent NOOP while operation lock was held before fix; corrected code waits until unlock",
+  "limits": [
+    "does not recover already-corrupted live FTP connection or CHF memory cache",
+    "does not prove every observed timeout came from this race",
+    "FTP I/O timeout and failed-login connection lifecycle not changed",
+    "candidate binaries not deployed; UE2 still requires live recovery"
+  ],
+  "cdr_archive_result": "chf-cdr-preservation-first-20261208.json"
+}

@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "scope": "two sequential loaded SIGTERM takeovers on graceful-drain candidate; not arbitrary dirty SIGKILL recovery",
+  "rounds": [
+    {
+      "victim": "active",
+      "survivor": "backup",
+      "restored": true,
+      "traffic": {
+        "ue": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 117.04,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.397,
+          "rtt_max_ms": 19.741,
+          "all_received": true
+        },
+        "ue2": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 114.98,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.366,
+          "rtt_max_ms": 17.169,
+          "all_received": true
+        }
+      },
+      "all_received": true,
+      "same_pod": true,
+      "same_standby_container": true,
+      "victim_restarted_waiting": true,
+      "amf_refs_preserved": true,
+      "nas_counts_preserved": true,
+      "smf_identities_preserved": true,
+      "unexpected_ue_events": {
+        "ue": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue2": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        }
+      },
+      "passed": true,
+      "signal": "SIGTERM",
+      "fault_command_window": [
+        44062.808687906,
+        44062.863153139
+      ],
+      "normal_exit": true
+    },
+    {
+      "victim": "backup",
+      "survivor": "active",
+      "restored": true,
+      "traffic": {
+        "ue": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 121.269,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.366,
+          "rtt_max_ms": 22.034,
+          "all_received": true
+        },
+        "ue2": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 115.245,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.137,
+          "rtt_max_ms": 11.095,
+          "all_received": true
+        }
+      },
+      "all_received": true,
+      "same_pod": true,
+      "same_standby_container": true,
+      "victim_restarted_waiting": true,
+      "amf_refs_preserved": true,
+      "nas_counts_preserved": true,
+      "smf_identities_preserved": true,
+      "unexpected_ue_events": {
+        "ue": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue2": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        }
+      },
+      "passed": true,
+      "signal": "SIGTERM",
+      "fault_command_window": [
+        44098.927107225,
+        44098.98677328
+      ],
+      "normal_exit": true
+    }
+  ],
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 34.654,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

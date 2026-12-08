@@ -1,0 +1,20 @@
+{
+  "amf": {
+    "non_target_workloads_equal": true,
+    "same_network": true,
+    "same_image": true,
+    "original_slots": 1,
+    "ha_slots": 2,
+    "original_values_sha256": "d9f4c8dccc1b76782692c413a9183baf1d285c6af3b3bc3a34b4400d5672c930",
+    "ha_values_sha256": "d164f0e22a227af138ae047729df7798ae3e6bd528e9a3d1b43ee0fdada7b33e"
+  },
+  "upf2": {
+    "non_target_workloads_equal": true,
+    "same_network": true,
+    "same_image": true,
+    "original_slots": 1,
+    "ha_slots": 2,
+    "original_values_sha256": "4ec1094da3b59448172b3225baf4252a51c555d5726439f24227648608e0272a",
+    "ha_values_sha256": "d164f0e22a227af138ae047729df7798ae3e6bd528e9a3d1b43ee0fdada7b33e"
+  }
+}

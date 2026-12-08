@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "intentional complete lab shutdown and state/CDR preservation before fresh deployment; not HA failover",
+  "deregistered_sessions": 2,
+  "cdr_files": 2,
+  "cdr_sha256": "1e287af9f56ac0d7ac35ff5defd3e9b2b47c5f47ae8bc52adb83fa6b31352b6e",
+  "cdr_hashes_verified": true,
+  "state_archive": "/opt/cndifp/archive/relay-default-first/state",
+  "all_old_pods_stopped": true
+}

@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-08T10:00:26.349909+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "PFCP handler drain and HA PFCP context lifetime; SBI admission stops before PFCP drain",
+  "test_log": "/tmp/cndifp-pfcp-drain-final.log",
+  "test_output": "ok  \tgithub.com/free5gc/smf/internal/pfcp\t2.428s\nok  \tgithub.com/free5gc/smf/pkg/utils\t1.034s\n?   \tgithub.com/free5gc/smf/pkg/service\t[no test files]\nok  \tgithub.com/free5gc/smf/internal/context\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t(cached)\n",
+  "heartbeat_regression_before": {
+    "exit_code": 1,
+    "log": "/tmp/cndifp-drain-heartbeat-before.log",
+    "failure": "peer heartbeat timed out during drain"
+  },
+  "checks": [
+    "active handler retains bidirectional UDP transactions while draining",
+    "new business request rejected during drain",
+    "peer heartbeat remains available and reports same recovery epoch",
+    "multiple drain waiters and repeated calls complete",
+    "timeout leaves socket available",
+    "handler panic releases drain accounting",
+    "HA context follows parent during startup, survives parent cancellation after readiness, ends on explicit shutdown",
+    "non-HA parent cancellation unchanged"
+  ],
+  "limits": [
+    "Service shutdown ordering compiled; package has no behavioral service tests",
+    "SBI shutdown retains existing two-second timeout; an overdue SBI handler can outlive PFCP drain",
+    "PFCP drain deadline ten seconds; timeout still stops transport and dirty fence remains authoritative",
+    "Does not recover arbitrary uncommitted transactions",
+    "Live deployment and loaded shutdown not yet validated"
+  ],
+  "source_sha256": {
+    "internal/pfcp/server.go": "b8e1210a85f570e70f6a23f53c111c6511326a0e11f69ad34ad6d91d71ff30a4",
+    "internal/pfcp/dispatcher.go": "10c8859e28074ee5d87740238465fa7967eb972a7b3ed96bc02bc2c0aebf384a",
+    "internal/pfcp/drain_test.go": "77c181051d3beb38952487747e0acb0499246abc1e10fb3a5d9017cbdcfdaaf8",
+    "pkg/utils/pfcp_util.go": "3b9328ada45e8a327f9f010378ca5ad44f8680cd1fb82fc96d522ba70a95a8a5",
+    "pkg/utils/pfcp_lifetime_test.go": "1979b69e772e72d59fd8b4438e07053ec52d6daf5ed63a74a2115f0e6b44b9a6",
+    "pkg/service/init.go": "1c02d980a40cbbedec3266c3d02b2f1e7f066a333bf0371d05206ab2b518fbc6"
+  }
+}

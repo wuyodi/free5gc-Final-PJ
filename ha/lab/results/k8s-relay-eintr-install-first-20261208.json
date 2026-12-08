@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "planned initial relay replacement with intentional deregistration and new UE registration; not preserved-session failover",
+  "staged_on_node": true,
+  "intentional_deregistration_completed": true,
+  "previous_socket_journal_archived": "/opt/cndifp/archive/relay-eintr-first/relay",
+  "relay_owner": "active",
+  "peer_pods_preserved": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "amf_ready": true,
+  "sessions": 2,
+  "upfs": [
+    "UPF2"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "command": "go test -race ./internal/context ./internal/sbi/processor",
+  "output": "ok  \tgithub.com/free5gc/smf/internal/context\t3.165s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t4.195s\n",
+  "scope": "stable DEACTIVATED Session checkpoint with committed downlink buffering; ACTIVATING or uncommitted/forwarding rule refused",
+  "smf_sha256": "f62cbd03618013cee97d0b05a20adf7e38e9a010504857786dad466cea49e5fb"
+}

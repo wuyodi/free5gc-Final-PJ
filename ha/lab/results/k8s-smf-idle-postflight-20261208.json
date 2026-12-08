@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "independent postflight after two SMF stable-idle takeovers; separate connected downlink diagnostic",
+  "amf_ready": true,
+  "smf_clean": true,
+  "sessions": 2,
+  "both_connected": true,
+  "owners": {
+    "amf": "active",
+    "smf": "active"
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "downlink_route": "10.60.0.3 dev upfgtp src 10.244.0.200 uid 0 \n    cache expires 599sec mtu 1500",
+  "downlink_diagnostic": {
+    "exit_code": 1,
+    "output": "error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec \"fbeee89fc95ef3b60ab194a97149a5a7f927cc8db82025b66d81607026d66b00\": OCI runtime exec failed: exec failed: unable to start container process: exec: \"ping\": executable file not found in $PATH\n",
+    "passed": false
+  }
+}

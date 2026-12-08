@@ -1,0 +1,17 @@
+{
+  "scope": "independent postflight after repeated N2 partition",
+  "no_n2_rules": true,
+  "amf_ready": true,
+  "sessions": 2,
+  "subscription_counts": [
+    1,
+    1
+  ],
+  "sctp_association_counts": {
+    "amf": 1,
+    "relay": 2,
+    "gnb": 1
+  },
+  "unit_test_output": ".................Starting upf\n....................Replacing amf Pod\n...........................\n----------------------------------------------------------------------\nRan 64 tests in 0.098s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmpv_98i9s6/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpo9u6k_wr/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmp7x20igjt/payload; live state excluded\n",
+  "passed": true
+}

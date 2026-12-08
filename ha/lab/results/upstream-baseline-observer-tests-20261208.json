@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "tests": 6,
+  "command": "python3 -m unittest discover -s ha -p test_k8s_baseline_probe.py",
+  "scope": "common observer namespace/gateway selection, packet-loss handling and censored reply windows",
+  "files": {
+    "ha/k8s/baseline_probe.py": "3b61d4ca23f4987862168b756e7ca2842700bd85bb060b081826752fde40dfcb",
+    "ha/test_k8s_baseline_probe.py": "8d1809912df39eb2150df7753fed9dda1b4744a6843bcdcad7724cec6a679608"
+  }
+}

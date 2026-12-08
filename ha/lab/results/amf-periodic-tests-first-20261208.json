@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "scope": "race tests for context/GMM/NGAP, including v5 connected deactivated Session roundtrip and refusal of unconfirmed deactivation",
+  "test_output": "ok  \tgithub.com/free5gc/amf/internal/context\t6.381s\nok  \tgithub.com/free5gc/amf/internal/gmm\t2.283s\nok  \tgithub.com/free5gc/amf/internal/ngap\t7.132s\n",
+  "live_acceptance_pending": true,
+  "candidate_sha256": "065261d4a291e1db40122738aa86b7593c96e17fd667c9daf733b2025d69b2e7"
+}

@@ -1,0 +1,25 @@
+{
+  "upf_restart_count": 3,
+  "last_terminated": {
+    "terminated": {
+      "containerID": "containerd://8516c59f064e1cd9d13f341aca9464865004a903df40ade8145bd31568cd61e1",
+      "exitCode": 137,
+      "finishedAt": "2026-12-07T20:27:02Z",
+      "reason": "Error",
+      "startedAt": "2026-12-07T20:19:31Z"
+    }
+  },
+  "running": {
+    "running": {
+      "startedAt": "2026-12-07T20:27:28Z"
+    }
+  },
+  "backoff_events": [
+    {
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container active in pod upf-0_free5gc-ha(66859fd9-7069-485f-b564-d94a78a024cb)",
+      "count": 2,
+      "lastTimestamp": "2026-12-07T20:27:02Z"
+    }
+  ]
+}

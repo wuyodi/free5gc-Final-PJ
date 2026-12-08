@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "scope": "single VM, two UEs, one UPF owner SIGKILL; Pod and SMF survive; usage gap not restored",
+  "upf": "upf2",
+  "victim": "active",
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 208.496,
+      "max_consecutive_missing_replies": 1,
+      "rtt_avg_ms": 1.312,
+      "rtt_max_ms": 13.473,
+      "sent": 300,
+      "received": 299
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 208.946,
+      "max_consecutive_missing_replies": 1,
+      "rtt_avg_ms": 1.425,
+      "rtt_max_ms": 21.112,
+      "sent": 300,
+      "received": 299
+    }
+  },
+  "fault_injected": true,
+  "pod_preserved": true,
+  "original_standby_owns": true,
+  "victim_restarted": true,
+  "smf_preserved": true,
+  "identity_preserved": true,
+  "nas_refs_preserved": true,
+  "two_sessions_restored": true,
+  "unexpected_ue_events": {
+    "ue": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    },
+    "ue2": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    }
+  },
+  "functional_passed": true,
+  "below_1s": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 36.148,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

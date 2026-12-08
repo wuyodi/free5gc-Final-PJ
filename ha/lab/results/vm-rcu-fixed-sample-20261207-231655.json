@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-07T15:13:54.879088+00:00",
+  "finished_at": "2026-12-07T15:16:55.056344+00:00",
+  "boot_id": "ce6fe54f-363b-4b81-95c9-ac8ef20242ba",
+  "loaded_vboxguest_srcversion": "72A4FC5C7B6EA54BDD7DF58",
+  "scope": "180-second passive sample after patched vboxguest boot; existing workload unchanged",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 108.433,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

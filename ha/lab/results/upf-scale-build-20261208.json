@@ -1,0 +1,14 @@
+{
+  "scope": "UPF dynamic topology and drain, SMF checkpoint v2; dirty working trees",
+  "binaries": {
+    "smf": "0d8bac82cf81a2b8a6c47bc4aca145f22d3266b7a4c2193b25835c91c40a8c0b",
+    "amf-ha": "26d63b7d7dd12a4898d4e3e919596e352eadb5354988251aec192bc6f82941ac",
+    "upf": "e89a5e4539f618ad722ba01516a55b7e55d0c389c659a12fc07e2941160a5226"
+  },
+  "heads": {
+    "main": "58d53fe518a4d62b9dd94cd31ee2d074dffc6bdc",
+    "smf": "4566f9183a1cae7c23e6860c494acb52d0c9c76e",
+    "amf": "72356a32a7d1162afc4f438870966ccb8a449bf9",
+    "upf": "616a4ff6cbd2e7de2bccd39399f37425f373bcc8"
+  }
+}

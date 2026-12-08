@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-08T09:09:11.800915+00:00",
+  "passed": true,
+  "scope": "source tests; not deployed",
+  "change": "Remove accepted nonpending charging journal records only after durable checkpoint commit and dirty removal sync; validate entire journal before commit or any removal",
+  "checks": [
+    "prepared intent retained",
+    "accepted but pending local application retained",
+    "checkpoint replacement failure retains records",
+    "unresolved intent absent from snapshot rejects commit",
+    "corrupt record prevents all cleanup",
+    "accepted removed-Session outcome reclaimed after commit",
+    "100 sequential committed invocations leave zero completed records",
+    "existing consumer HTTP intent/outcome replay fixture passes"
+  ],
+  "command": "GOCACHE=/tmp/cndifp-review-cache GOPROXY=off go test -race ./internal/context ./internal/sbi/consumer ./internal/sbi/processor",
+  "test_output": "ok  \tgithub.com/free5gc/smf/internal/context\t3.675s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t(cached)\n",
+  "source_sha256": {
+    "internal/context/ha_charging.go": "94f4614be5dab3b57ae90ae5aa74f18636918b159864bb0e463ef19a8800aba6",
+    "internal/context/ha_store.go": "ecfeb36026408241eb9072e0df98cdb6d22533dd2562e6887e4085a90edb1c49",
+    "internal/context/ha_charging_test.go": "16183729d34bae52b1b9352ed468e46d3ca51b9a59a5d00d44e16ddfb898ae53",
+    "internal/sbi/consumer/chf_journal_test.go": "4f9f5f8ce9ac004b10d2efb7c5cce2d48455f6f045a1ad444631ed86b7b14513"
+  },
+  "limits": [
+    "No dirty transaction recovery added",
+    "Unresolved journal records retained, without a size cap",
+    "Unpublished .ha-* temporary files retained",
+    "No live rollout or power-loss test in this step"
+  ],
+  "live_binary_unchanged": "56b4c5577703cda1e8a67b39f676ebab9b35c0c57cede3b8f5536f5c0c8bf556"
+}

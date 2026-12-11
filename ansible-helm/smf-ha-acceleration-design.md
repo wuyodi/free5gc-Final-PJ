@@ -256,12 +256,40 @@ Process termination, sidecar detection, VIP installation, PFCP, AMF retries
 and session writes fall outside these intervals. The full SMF pair was running
 a separate stability test on this host. WSL compilation and the isolated
 trials overlapped that run, so its overlapping samples include background
-load. Its earlier ten-run Phase 2
-process-crash medians were 0.91 s to Lease and 0.94 s to first SBI 200.
-Measure the new build from actual process exit before comparing those figures.
+load. The earlier ten-run Phase 2 process-crash medians were 0.91 s to
+Lease and 0.94 s to first SBI 200, measured from fault-command dispatch.
 In separate earlier two-second-timer trials, the lab recorded three holder
 transitions across two consecutive ten-minute idle windows. A one-second
 production profile still requires a stability test under representative load.
+
+### SMF pair failover measurements with Watch (2026-12-11)
+
+Both SMFs ran the Watch build `6aa42ad` with 5 s / 3 s / 500 ms timers.
+The kind lab had one established UE PDU session. Timing starts at the
+container runtime's recorded stop for process and worker loss, or immediately
+after the firewall rule is installed for active-to-API partition.
+Recovery requires SBI HTTP 200 over the AMF network path and takeover of the
+original session, verified by the UPF accepting the PFCP generation update,
+the successor's logs and MongoDB recording the new owner. The reported
+recovery time uses the later of HTTP recovery and the confirmed takeover
+in the logs. SBI gap is the time between the last successful probe before
+an observed miss and the first successful probe after the misses.
+
+| Fault | Valid runs | Recovery median | Recovery range | SBI gap median |
+|---|---:|---:|---:|---:|
+| SMF process crash | 3 | 0.26 s | 0.18–0.44 s | 0.41 s |
+| Active worker power-off | 3 | 1.14 s | 1.12–3.07 s | 1.38 s |
+| Active-to-Kubernetes API partition | 3 | 5.27 s | 5.18–5.44 s | 2.69 s |
+
+No UE ping loss was observed across 1,054 probes in the nine valid runs.
+For the slowest worker run, the controller took about 1.03 s between
+confirming the worker was off and releasing its Lease. During API partition,
+the old active could initially answer SBI, then self-fenced. The new active
+still had to wait for Lease expiry. The initial measurement filter rejected
+four trials that lacked an eager-restore marker after an UPF report
+handled restoration. The runner was corrected and replacement trials fill
+the table. Raw samples and logs are under
+`shared-vip-validation/watch-failover-eval/`.
 
 ### Finish the transaction within the remaining time
 

@@ -233,7 +233,7 @@ from the resourceVersion returned by GET. An empty holder wakes the backup.
 A fresh read and conditional write reserve ownership. The normal client-go
 elector then confirms ownership before the local I/O and VIP term begins.
 The candidate also polls and checks expiry with a monotonic deadline. The Helm
-branch `feat/allow-watching-smf-set-lease` (`796ad75`) grants watch on the named Lease.
+branch `feat/allow-watching-smf-set-lease` (`bbfa222`) grants watch on the named Lease.
 The default timers are still 5 s / 3 s / 500 ms.
 
 `TestLiveLeaseAcquisition` used generated Leases in a separate namespace on

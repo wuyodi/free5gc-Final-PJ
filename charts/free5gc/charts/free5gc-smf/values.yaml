@@ -36,6 +36,12 @@ global:
       setId: ""
       image: "" # Full reference to an SMF image with Kubernetes Lease support.
       backupN4Address: "" # Primary uses global.smf.multus.n4if.ipAddress.
+      externalN4VIP: "" # The N4 VIP agent assigns this address to the active Pod.
+      sharedNfInstanceId: "" # Stable UUIDv4 for a shared NRF registration.
+      activeSetTimers: {} # Optional leaseDuration, renewDeadline and retryPeriod (for example 5s, 3s, 500ms).
+      eagerTakeover: {} # Optional enabled and concurrency (1-256, default 16): restore sessions right after promotion.
+      takeoverEnterpriseId: 0 # Shared by the SMF and UPF; non-zero makes the UPF require the ownership generation on session writes.
+      podLocalVIP: false # Required when deploying the active-backup pair.
       mongoSecretName: "" # The Secret must contain a key named uri.
       mongoDatabase: free5gc
     multus:

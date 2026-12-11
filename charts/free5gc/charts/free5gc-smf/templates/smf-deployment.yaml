@@ -17,6 +17,9 @@
 {{- $members := list "" }}
 {{- $affinity := deepCopy .affinity }}
 {{- if $sset.enabled }}
+{{- if not (and $sset.podLocalVIP $sset.externalN4VIP $sset.takeoverEnterpriseId $sset.sharedNfInstanceId) }}
+{{- fail "SMF SSET requires podLocalVIP, the shared N4 VIP and NRF ID, and a takeover enterprise ID" }}
+{{- end }}
 {{- if or (ne $.Values.global.userPlaneArchitecture "single") (ne $.Values.global.sbi.scheme "http") }}
 {{- fail "SMF SSET requires the single-UPF topology and HTTP SBI" }}
 {{- end }}
@@ -35,6 +38,14 @@
 {{- end }}
 {{- if or (eq $primary $backup) (eq $primary $upf) (eq $backup $upf) }}
 {{- fail "SMF SSET requires distinct N4 addresses for both SMFs and the UPF" }}
+{{- end }}
+{{- if $sset.externalN4VIP }}
+{{- if or (not (regexMatch $ipv4 $sset.externalN4VIP)) (eq $sset.externalN4VIP $primary) (eq $sset.externalN4VIP $backup) (eq $sset.externalN4VIP $upf) }}
+{{- fail "global.smf.sset.externalN4VIP must be a reserved IPv4 address distinct from both SMF addresses and the UPF" }}
+{{- end }}
+{{- end }}
+{{- if and $sset.sharedNfInstanceId (not (regexMatch `(?i)^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$` $sset.sharedNfInstanceId)) }}
+{{- fail "global.smf.sset.sharedNfInstanceId must be a UUIDv4" }}
 {{- end }}
 {{- $members = append $members "-backup" }}
 {{- $labels := include "free5gc-smf.selectorLabels" $ | fromYaml }}
@@ -161,6 +172,20 @@ spec:
                 key: uri
           - name: SMF_CONTEXT_MONGODB_DATABASE
             value: {{ $sset.mongoDatabase | quote }}
+        {{- if $sset.podLocalVIP }}
+          - name: POD_IP
+            valueFrom:
+              fieldRef:
+                fieldPath: status.podIP
+          - name: POD_UID
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.uid
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+        {{- end }}
         readinessProbe:
           httpGet:
             path: /readyz
@@ -183,7 +208,8 @@ spec:
           successThreshold: {{ .readinessProbe.successThreshold | default 1 }}
           failureThreshold: {{ .readinessProbe.failureThreshold | default 3 }}
         {{- end }}
-        {{- if .livenessProbe.enabled }}
+        {{- /* A standby waits for the Lease without opening its SBI listener. */}}
+        {{- if and .livenessProbe.enabled (not $sset.enabled) }}
         livenessProbe:
           {{- if .livenessProbe.httpGet }}
           httpGet:
@@ -206,8 +232,38 @@ spec:
           name: {{ include "free5gc-smf.fullname" $ }}-empty-volume
         - mountPath: {{ .volume.certmount }}
           name: {{ include "free5gc-smf.fullname" $ }}-cert-volume
+        {{- if $sset.podLocalVIP }}
+        - mountPath: /run/smf-ha
+          name: {{ include "free5gc-smf.fullname" $ }}-ha-volume
+        {{- end }}
         resources:
             {{- toYaml .resources | nindent 12 }}
+      {{- if $sset.podLocalVIP }}
+      {{- /* Installs the N4 VIP only while the SMF holds the Lease term, withdraws it
+          when the term ends or the SMF exits, then releases the Lease. */}}
+      - name: n4-vip-agent
+        image: {{ $sset.image | quote }}
+        imagePullPolicy: {{ .image.pullPolicy }}
+        command:
+          - /free5gc/n4agent
+        args:
+          - -socket
+          - /run/smf-ha/agent.sock
+          - -interface
+          - n4
+          - -address
+          - {{ printf "%s/%v" $sset.externalN4VIP $.Values.global.smf.multus.n4network.cidr | quote }}
+        securityContext:
+          runAsUser: 0
+          runAsNonRoot: false
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+            add: ["NET_ADMIN", "NET_RAW"]
+        volumeMounts:
+        - mountPath: /run/smf-ha
+          name: {{ include "free5gc-smf.fullname" $ }}-ha-volume
+      {{- end }}
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       nodeSelector:
@@ -233,6 +289,10 @@ spec:
                 mode: 0777
       - name: {{ include "free5gc-smf.fullname" $ }}-empty-volume
         emptyDir: {}
+      {{- if $sset.podLocalVIP }}
+      - name: {{ include "free5gc-smf.fullname" $ }}-ha-volume
+        emptyDir: {}
+      {{- end }}
       - name: {{ include "free5gc-smf.fullname" $ }}-cert-volume
         projected:
           defaultMode: 0400

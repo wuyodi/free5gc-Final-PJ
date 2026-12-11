@@ -11,6 +11,7 @@
 # Software description: An open-source project providing Helm charts to deploy 5G components (Core + RAN) on top of Kubernetes
 #
 {{- with .Values.smf }}
+{{- $sset := $.Values.global.smf.sset }}
 apiVersion: v1
 kind: Service
 metadata:
@@ -26,12 +27,10 @@ spec:
       targetPort: {{ .service.port }}
       protocol: TCP
       name: http
+  {{- if not $sset.enabled }}
   selector:
     {{- include "free5gc-smf.selectorLabels" $ | nindent 4 }}
     project: {{ $.Values.global.projectName }}
-    {{- if $.Values.global.smf.sset.enabled }}
-    smf-sset: "true"
-    {{- else }}
     nf: {{ .name }}
-    {{- end }}
+  {{- end }}
 {{- end }}

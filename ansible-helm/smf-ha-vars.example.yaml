@@ -1,4 +1,6 @@
 # Set the registry and network values for images built from the pinned sources.
+# Label two workers smf-ha-role=smf and the surviving core node smf-ha-role=core.
+# Set the inventory work_node to the core node that hosts the MongoDB local volume.
 smf_ha_integration_enabled: true
 free5gc_helm_values:
   global:
@@ -30,8 +32,28 @@ free5gc_helm_values:
     upf:
       multus:
         enabled: true
+  free5gc-smf:
+    smf:
+      nodeSelector:
+        smf-ha-role: smf
+  free5gc-amf:
+    amf:
+      image:
+        name: registry.example.net/amf
+        tag: ha-integration
+      nodeSelector:
+        smf-ha-role: core
+  free5gc-nrf:
+    nrf:
+      nodeSelector:
+        smf-ha-role: core
+  mongodb:
+    nodeSelector:
+      smf-ha-role: core
   free5gc-upf:
     upf:
+      nodeSelector:
+        smf-ha-role: core
       image:
         name: registry.example.net/upf
         tag: ha-integration

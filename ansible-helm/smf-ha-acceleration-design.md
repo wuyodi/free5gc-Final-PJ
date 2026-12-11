@@ -117,6 +117,27 @@ measured before the next phase.
 | 3 | MongoDB replica set; change-stream hot standby | No change in time; removes the database single point of failure | | |
 | 4 (optional) | Embedded Raft with a witness voter, replacing the Lease | about 1 | about 1 (network partition only) | under 1 |
 
+### Measured so far
+
+Median seconds to the first SBI 200, three runs each, from
+`smf-ha-failover-timing.md`. Lease timers were still 5 s, 3 s and 500 ms.
+
+| Build | Power-off | Partition | Process crash |
+|---|---|---|---|
+| Eager takeover (2026-12-10) | 4.41 | 9.84 | 10.00 |
+| Generation fencing, controller assigns VIP and slice (2026-12-11) | 7.11 | 14.06 | 11.73 |
+| Phase 2: pod-local VIP agent, SMF-written EndpointSlice (2026-12-11) | 2.92 | 6.00 | 0.97 |
+
+- The eager and fencing rows were measured on different days and under
+  different VM load, so their difference is not a cost of fencing.
+- The phase 2 process-crash result meets the estimate of about 1 s.
+- Partition and power-off are above the estimates because the estimates
+  assumed the phase 1 Lease timers. A partition waits for the Lease, so
+  shorter timers should cut it in proportion. Power-off waits about 2.3 s for
+  the lab controller to confirm the stopped worker.
+- Not yet done: the phase 1 timers, `minSyncPeriod: 0`, 10 or more runs per
+  case, and a test that injects a write from a stale active.
+
 Phase 1 is mostly configuration. Phase 2 removes the external controller from
 the failover path. Phase 4 is worth evaluating only if phase 2 measurements
 still miss the target. An API-only partition then no longer causes a

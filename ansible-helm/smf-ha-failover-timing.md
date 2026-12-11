@@ -1,8 +1,10 @@
 # SMF active–standby HA: architecture and failover timing
 
-This note records how the active–standby SMF pair fails over today and how
-long an unplanned failover takes in the two-worker kind lab. It compares the
-SMF before and after eager session takeover.
+This note records how the active–standby SMF pair fails over and how long an
+unplanned failover takes in the two-worker kind lab. It compares four
+builds: the SMF before and after eager session takeover, then with UPF
+generation fencing, then with a pod-local agent that assigns the N4 VIP and
+the SBI endpoint (phase 2 of the acceleration design).
 
 ## Components
 
@@ -11,7 +13,8 @@ SMF before and after eager session takeover.
 | SMF | `ki225/smf` | Lease election, self-fencing, N4 VIP wait, PFCP association, session takeover |
 | Helm chart | `ki225/free5gc-helm` | Active and standby Deployments on different nodes, Lease RBAC, selectorless SBI Service |
 | UPF | `ki225/go-upf` | Accepts the shared SMF Set endpoint and keeps sessions while the SMF changes |
-| HA controller | lab script (not packaged) | Confirms the old active stopped or fences its worker, assigns the N4 VIP, publishes the SBI EndpointSlice |
+| HA controller | lab script (not packaged) | Confirms the old active stopped or fences its worker, assigns the N4 VIP, publishes the SBI EndpointSlice. With the phase 2 agent it only releases the Lease after a confirmed worker power-off |
+| N4 VIP agent | `ki225/smf`, `cmd/n4agent` | Phase 2. A sidecar in each SMF pod. Installs the N4 VIP only inside the SMF's Lease term, sends gratuitous ARP, withdraws the VIP when the term ends, and releases the Lease when the SMF disconnects |
 | MongoDB | single instance | SM context snapshots, owner, generation and operation for CAS, owner heartbeats |
 
 ```mermaid
@@ -152,7 +155,135 @@ Median of three runs, with the range in brackets.
 | eager | process | 2 | 5.61 | 10.00 | 7.50 |
 | eager | process | 3 | 5.36 | 10.06 | 8.25 |
 
+## Generation fencing and the pod-local VIP agent
+
+Measured on 2026-12-11, after the eager runs above.
+
+### What was added
+
+- **Generation fencing.** Every PFCP session write after a takeover carries a
+  vendor IE (enterprise 32473) with the ownership generation. The UPF
+  rejects a write below the session's generation and echoes the generation
+  it accepts. The SMF refuses a takeover that the UPF does not confirm.
+  Both sides need `takeoverEnterpriseId`.
+- **Behind a shared N4 VIP the takeover Modification has a CP F-SEID but no
+  Node ID**, because every Set member uses the Set FQDN as its Node ID. The
+  UPF therefore authorises a takeover on the CP F-SEID alone
+  (`go-upf`, commit `2709b02`). The first fencing runs failed with "UPF did
+  not confirm the PFCP takeover generation" until this was changed.
+- **Pod-local VIP agent (phase 2).** The SMF reports each Lease term to the
+  agent over a Unix socket. The agent installs the VIP inside the term and
+  withdraws it when the term ends. If the SMF disconnects, the agent
+  withdraws the VIP first and then releases the Lease with a
+  compare-and-swap. The SMF also writes its own EndpointSlice for the
+  selectorless SBI Service while it is the ready active member.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as SMF A + agent (old active)
+    participant K as Lease
+    participant B as SMF B + agent (new active)
+    participant U as UPF
+    participant S as SBI Service
+
+    A--xA: process stops
+    A->>A: agent sees the disconnect, withdraws the VIP
+    A->>K: agent releases the Lease (compare-and-swap)
+    B->>K: acquires the Lease
+    B->>B: agent installs the VIP, gratuitous ARP
+    B->>U: PFCP Association Update, takeover with generation + 1
+    U-->>B: echoes the generation
+    B->>S: writes the EndpointSlice once ready
+```
+
+### Method
+
+Same lab, faults and measurements as above, with these differences:
+
+- Lease timers stay at 5 s, 3 s and 500 ms. Phase 1 timers were not applied.
+- `fencing`: the eager image plus `takeoverEnterpriseId` on the SMFs and the
+  UPF, with the lab controller still assigning the VIP and the slice.
+- `phase2`: the agent runs in the `n4-tools` container, the SMF publishes its
+  own EndpointSlice, and the controller runs in `--power-off-only` mode. It
+  releases the Lease only when the holder's worker is not running.
+- Three valid runs per case. Run numbers are not consecutive where a run
+  failed and was repeated.
+
+### Results
+
+Median of three runs, with the range in brackets, in seconds from fault
+injection.
+
+| Scenario | Build | Lease | SBI | Session |
+|---|---|---|---|---|
+| Worker power-off | fencing | 2.22 (1.89–2.64) | 7.11 (7.00–9.49) | 5.41 (4.39–5.49) |
+| Worker power-off | phase 2 | 2.33 (2.26–3.76) | **2.92 (2.83–3.98)** | **2.41 (2.41–4.16)** |
+| API-only partition | fencing | 6.44 (5.94–6.53) | 14.06 (13.98–14.41) | 15.28 (14.80–15.45) |
+| API-only partition | phase 2 | 6.05 (5.39–6.09) | **6.00 (5.34–6.50)** | **6.45 (5.33–6.53)** |
+| Process crash | fencing | 5.59 (4.67–5.89) | 11.73 (10.83–12.66) | 9.36 (9.25–10.45) |
+| Process crash | phase 2 | 1.03 (0.34–1.25) | **0.97 (0.66–1.17)** | **1.52 (1.11–1.73)** |
+
+| Build | Scenario | Run | Lease | SBI | Session |
+|---|---|---|---|---|---|
+| fencing | power-off | 1 | 2.22 | 9.49 | 5.49 |
+| fencing | power-off | 2 | 1.89 | 7.00 | 4.39 |
+| fencing | power-off | 3 | 2.64 | 7.11 | 5.41 |
+| fencing | partition | 2 | 5.94 | 13.98 | 14.80 |
+| fencing | partition | 3 | 6.44 | 14.06 | 15.28 |
+| fencing | partition | 4 | 6.53 | 14.41 | 15.45 |
+| fencing | process | 1 | 5.59 | 11.73 | 9.36 |
+| fencing | process | 2 | 5.89 | 12.66 | 10.45 |
+| fencing | process | 3 | 4.67 | 10.83 | 9.25 |
+| phase 2 | power-off | 1 | 3.76 | 3.98 | 4.16 |
+| phase 2 | power-off | 2 | 2.33 | 2.92 | 2.41 |
+| phase 2 | power-off | 3 | 2.26 | 2.83 | 2.41 |
+| phase 2 | partition | 1 | 6.09 | 6.00 | 6.53 |
+| phase 2 | partition | 2 | 6.05 | 6.50 | 6.45 |
+| phase 2 | partition | 4 | 5.39 | 5.34 | 5.33 |
+| phase 2 | process | 1 | 0.34 | 0.66 | 1.11 |
+| phase 2 | process | 4 | 1.25 | 1.17 | 1.52 |
+| phase 2 | process | 6 | 1.03 | 0.97 | 1.73 |
+
+- Every takeover in both builds finished its eager pass with `failed=0` and
+  no "did not confirm" message.
+- Compared with `fencing` on the same day, phase 2 cut the time to the first
+  SBI 200 by about 4 s on power-off, 8 s on partition and 10.8 s on process
+  crash. It removes the controller from the path of the VIP and the
+  EndpointSlice.
+- A process crash no longer waits for the Lease to expire. The agent
+  releases it as soon as the SMF disconnects, so detection takes about
+  1 s.
+- On a partition, the standby still waits for the Lease to expire, so the
+  time stays close to the Lease duration of about 6 s. The old active
+  self-fences at the renew deadline and its agent withdraws the VIP when the
+  term ends. Shorter Lease timers are the lever here.
+- On power-off, the controller still has to detect the stopped worker
+  (about 2.3 s). After that, the VIP and the endpoint are ready in about
+  0.6 s.
+- The `fencing` build was slower than the `eager` build measured on
+  2026-12-10 (for example, power-off SBI 7.11 s against 4.41 s). The eager
+  build was not repeated on the same day, so this note does not attribute
+  the difference to fencing. The controller path was slower on the loaded VM
+  (VIP assignment took 2.4 s after the Lease change in one run).
+- The UPF rejecting stale generations is covered by the go-upf unit test
+  `TestSharedVIPTakeoverFencesThePreviousActive`. These lab runs did not
+  inject a write from a stale active.
+
+### Runs that did not count
+
+- fencing partition 1: the test's own Docker call exceeded 5 s. It was
+  repeated as run 4.
+- phase 2 process 2: `crictl stop` hit a runtime deadline, which is VM load.
+  The case was repeated as runs 4 and 6.
+- The phase 2 matrix stopped twice while waiting for the steady state after
+  the pods had restarted. Both times the SMF had self-fenced because Lease
+  renewals timed out against the API server under load. This is the
+  intended behaviour, but it limits how many runs can be chained.
+
 ## Where the remaining time goes
+
+These costs describe the `eager` build.
 
 | Scenario | Dominant cost |
 |---|---|
@@ -174,4 +305,12 @@ Median of three runs, with the range in brackets.
 - Restarting a fenced kind worker with a plain `docker start` can swap its
   kind and N4 interfaces. Between runs, the test restarted such a worker
   with the N4 network attached last.
-- The UPF generation fencing IE was not enabled.
+- The UPF generation fencing IE was not enabled in the `base` and `eager`
+  runs. It was enabled in the `fencing` and `phase 2` runs.
+- The phase 2 numbers keep the 5 s, 3 s and 500 ms Lease timers. They say
+  nothing about shorter timers.
+- The `fencing` and `phase 2` runs were on a VM that also ran another kind
+  cluster (load average about 20). Several Lease renewals timed out against
+  the API server.
+- With the phase 2 controller, a stopped worker is still detected by a lab
+  script that uses Docker. Real nodes need a power-off or fencing API.

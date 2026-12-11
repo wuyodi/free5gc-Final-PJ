@@ -281,6 +281,181 @@ injection.
   renewals timed out against the API server under load. This is the
   intended behaviour, but it limits how many runs can be chained.
 
+## Stale writes, ten-run percentiles and the phase 1 timers
+
+Measured on 2026-12-11 with the tools in `shared-vip-validation/eval-20261212/`
+(README there). The lab SMF image contains the Lease request timeout change
+below, and the lab UPF logs every generation decision.
+
+### Changes made for these runs
+
+- **Lab etcd, `--unsafe-no-fsync=true`.** Set in the kind control-plane's etcd
+  static pod manifest (original saved as `/root/etcd.yaml.orig` in that
+  container). Only for this lab: it gives up durability. The reason was a
+  Docker Desktop disk with etcd "took too long" warnings of up to about
+  820 ms, which made Lease renewals time out and the SMFs fence themselves
+  about 50 times in 2 h while idle.
+- **SMF Lease request timeout** (`pkg/service/set_leadership.go`, commit
+  `92ccea5` on `feat/assign-n4-vip-in-pod`). One Lease request used to time out
+  after `retryPeriod` (500 ms). It now times out after `renewDeadline / 2`
+  (1.5 s with the 5 s / 3 s / 500 ms timers). That is still below
+  `renewDeadline`, so the instant at which a partitioned active fences itself
+  is unchanged; only a slow request is no longer counted as a failure. A unit
+  test checks the value against three timer sets.
+- **UPF logging** (go-upf, commits `57895ee` and `6282e0c` on
+  `feat/enforce-generation-fencing-shared-vip`). WARN for every request
+  rejected by the generation check (UP and CP SEID, request and current
+  generation, UDP source), INFO for every accepted generation increase. The
+  unit test asserts both.
+
+### Effect of the etcd setting
+
+Ten-minute windows with the SMFs idle, the old SMF image and Lease timers
+5 s / 3 s / 500 ms:
+
+| Window | etcd "took too long" | Lease holder changes | SMF container restarts |
+|---|---|---|---|
+| Before (11:05-11:15 UTC) | 166 | 4 | 3 |
+| After (11:26-11:36 UTC) | 140 (133 are slow read-only ranges, median 299 ms, max 772 ms) | 0 | 0 |
+
+- The number of warnings did not fall in a meaningful way, and the remaining
+  ones are slow reads, not slow writes. So fsync was not the whole cause of
+  the stalls. The drop from 4 holder changes to 0 is from one window each and
+  cannot be attributed to the etcd flag: the same cluster logged 0 warnings
+  in the 10 minutes before 11:05 and 360-840 per 10 minutes between 09:30 and
+  10:40, when other work ran on the VM. Host load is a confounder.
+- Later idle windows after the SMF change still had 182 and 202 warnings.
+
+### Stale-write test
+
+`stale-write` is a small Go CLI (go-pfcp, same version as go-upf). It sends one
+PFCP Session Modification Request with a CP F-SEID, optionally a Node ID and
+optionally the private IE 0x8001 (enterprise 32473; one version byte `1`, then
+the generation as a big-endian uint64), the same harmless takeover message that
+the SMF sends. `stale_write_eval.py` records the generation N and SEIDs, takes
+the active down, waits for a higher generation, and then sends from inside
+the pods' network namespaces (`nsenter` on the worker):
+
+- **a**: from the new active (holds the VIP, valid association), generation N
+  with a CP F-SEID.
+- **b**: same path, no generation IE.
+- **c**: from the old pod with its own N4 address, generation N.
+- **d**: from the new active with the current generation (positive control).
+- **e** (SIGSTOP variant only): from the old pod after SIGCONT, generation N.
+
+Two variants: process crash of the active (`crictl stop`), and SIGSTOP of the
+active SMF for 20 s followed by SIGCONT. 3 and 9 repetitions.
+
+| Case | Path | Generation sent | Cause returned | Accepted | Rejected by | n |
+|---|---|---|---|---|---|---|
+| a | new active, VIP | N | 64 Request rejected | 0 | generation check (WARN logged each time) | 12 |
+| b | new active, VIP | none | 64 Request rejected | 0 | generation check (WARN logged each time) | 12 |
+| c | old pod, own address | N | 72 No established PFCP association | 0 | association check, no WARN | 12 |
+| e | old pod after SIGCONT | N | 72 No established PFCP association | 0 | association check, no WARN | 9 |
+| d (control) | new active, VIP | current | 1 Request accepted, generation echoed | 12 of 12 | n/a | 12 |
+
+- **Stale writes sent: 45. Accepted: 0.** An earlier pass of 7 stale writes
+  with the UPF build before the source-address fix also had 0 accepted
+  (`stale-results-prelim-run1.tsv`).
+- The UE ping passed after every one of the 12 runs.
+- The old SMF's own address is stopped by the association check, so this
+  test does not show what the generation check alone would do for that path.
+  Case a covers that: the sender is a valid association member and only the
+  generation stops it.
+- In the SIGSTOP variant the old pod had already lost the VIP when the
+  tests ran, so the case "old pod still holds the VIP" never occurred and was
+  not tested.
+- After SIGCONT, the evidence that the old SMF self-fenced differs by run. Runs 4, 5, 7, 8 and 9: the container's
+  terminated state shows exit code 0 after the resume (the SMF exits cleanly
+  when it loses the Lease). Run 6: the detector found nothing in its window,
+  and the pod state read by hand afterwards showed exit code 0 at the second
+  of the resume. Runs 1 and 2 were judged by a first detector that saw a
+  restart but did not record the exit code. Run 3 had no evidence within
+  that detector's window and was not checked afterwards. So 6 of 9 runs have
+  an exit code 0 record, 2 show a restart, and 1 has no evidence. The ten-run
+  pause and sigstop sets below used the final detector.
+- No stale write was produced by the old SMF itself: in all SIGSTOP runs the
+  UPF logged no rejection other than the ones this test sent.
+- The "forwarding unchanged" check is the UE ping and the accepted/rejected
+  Cause. It did not read the UPF's rules back.
+
+### Phase 1 timers: not usable on this lab
+
+`setup_phase1.py` set Lease 2 s / 1.5 s / 300 ms (valid under the SMF's
+`pfcp.activeSetTimers` rules) on both SMF ConfigMaps and
+`iptables.minSyncPeriod: 0s` in the kube-proxy ConfigMap, and restarted
+kube-proxy and the SMFs. The 5 s / 3 s / 500 ms ConfigMaps and the kube-proxy
+`1s` setting were restored with `--revert` from JSON backups.
+
+| Idle window | Lease holder changes | SMF restarts | etcd "took too long" |
+|---|---|---|---|
+| 12:04-12:14 UTC | 1 | 1 | 182 |
+| 12:14-12:24 UTC | 2 | 2 | 202 |
+
+Three false failovers in 20 idle minutes. In the log of the first SMF that
+fenced itself, a Lease update failed at 12:10:28.677, a Lease read with
+`timeout=750ms` (half of the 1.5 s renew deadline) failed 0.6 s later, and
+klog printed "Failed to renew lease". The API server on this host stalls for
+longer than a 1.5 s renew deadline allows. The klog lines are in
+`phase1-idle-evidence-leaderelection.log`.
+No fault-injection matrix was run with these timers. The matrix and soak below
+use 5 s / 3 s / 500 ms instead, under the tag `phase2-10x`.
+
+### Ten runs per fault (5 s / 3 s / 500 ms, phase 2 build)
+
+`ha_eval.py --tag phase2-10x --runs 10`. Seconds from fault injection; n = 10
+valid runs per fault; p50 and p90 are nearest-rank values. Faults: `crash` is
+`docker kill` of the active worker, `partition` drops the active worker's API
+traffic, `process` is `crictl stop` of the smf container, `pause` is
+`docker pause` of the active worker for 20 s, `sigstop` is SIGSTOP of the smf
+process for 20 s.
+
+| Fault | Lease p50 / p90 | First SBI 200 p50 / p90 (min-max) | Session takeover p50 / p90 |
+|---|---|---|---|
+| crash | 1.28 / 1.89 | 1.72 / 2.25 (1.62-2.92) | 1.78 / 2.36 |
+| partition | 5.61 / 6.12 | 5.62 / 6.17 (4.62-6.39) | 5.61 / 6.66 |
+| process | 0.91 / 1.02 | 0.94 / 1.23 (0.66-1.25) | 1.41 / 1.52 |
+| pause (20 s) | 5.09 / 5.61 | 5.30 / 6.47 (5.08-7.08) | 5.52 / 6.27 |
+| sigstop (20 s) | 5.51 / 5.76 | 6.22 / 6.36 (5.42-6.45) | 5.78 / 5.95 |
+
+- After `pause` and after `sigstop`, the old active self-fenced on resume in
+  10 of 10 runs each (exit code 0 shortly after the resume). The UPF logged
+  no generation rejection in those windows, so the old SMF did not send a
+  stale write. Each run had one INFO line for the new active's own
+  generation increase (10 of 10).
+- The earlier three-run phase 2 median for crash was 2.92 s to the first SBI
+  200; this run set gives 1.72 s. The earlier runs were on a loaded VM; load
+  was not measured for this run set, so the difference is not attributed to a
+  code change.
+- The 20 s pause and stop are longer than the Lease, so the standby takes over
+  at about the Lease duration, like the partition.
+
+### Runs that did not count (this section)
+
+- `process` run 1 failed: the harness never saw the SBI fail, so it could not
+  time the recovery. It was repeated as run 11 (10 valid runs).
+- Pods were in CrashLoopBackOff at the end of the matrix. A first soak start
+  hit that, was stopped by hand and restarted once the pods were steady.
+- A 1 hour soak with 100 ms added to the control plane's network was started
+  and stopped after one minute: at 14:27 UTC something other than these tests
+  changed both SMF Deployments to the image `smf-shared-vip:lease-watch-trial`
+  and restarted both workers (a `watch-failover-eval` directory appeared in
+  the lab folder at the same time; it was not identified further and left
+  alone). The delay soak was not rerun, since it would have run on a
+  different SMF image and next to that job. The stale-write, matrix and 1 hour soak finished before that change.
+  Rows from the aborted soak are kept in `aborted-soak-delay100.*` and are
+  not results.
+
+### Soak (no faults, 5 s / 3 s / 500 ms, phase 2 build)
+
+`soak.py --hours 1 --tag phase2-10x`, one probe per second through the
+ClusterIP and 58 UE pings per minute:
+
+| Window | Lease holder changes | SMF restarts | Self-fence log lines | SBI probe failures | UE ping loss |
+|---|---|---|---|---|---|
+| 1 h, no delay | 0 | 0 | 0 | 0 of 3600 | 0 of 3480 |
+| 1 h, +100 ms on the control plane | not completed (see above) | | | | |
+
 ## Where the remaining time goes
 
 These costs describe the `eager` build.
@@ -293,8 +468,10 @@ These costs describe the `eager` build.
 
 ## Limits of these results
 
-- Three runs per case and one session. These numbers are not percentiles
-  and say nothing about large session counts.
+- One session in all runs, so nothing is known about hundreds of sessions.
+  The first three sections have three runs per case; the ten-run section has
+  ten and reports p50 and p90, which for ten runs are the 5th and 9th
+  smallest values.
 - `docker kill` of a kind node is not a real power loss. TCP peers see
   resets that a dead host would not send.
 - The controller is a lab script that uses Docker to confirm and fence
@@ -305,10 +482,23 @@ These costs describe the `eager` build.
 - Restarting a fenced kind worker with a plain `docker start` can swap its
   kind and N4 interfaces. Between runs, the test restarted such a worker
   with the N4 network attached last.
+- The stale-write test covers sends from inside the pods' network
+  namespaces by a test tool, 45 stale writes in 12 takeovers. It did not read
+  the UPF rules back, did not include a stale SMF holding the VIP, and the
+  old pod's own address is stopped by the association check before the
+  generation is looked at.
+- The lab etcd runs with `--unsafe-no-fsync=true`; a real cluster should not.
+  The reduction in false failovers cannot be attributed to it (see the etcd
+  windows above).
+- Fault runs use `docker pause` and SIGSTOP of 20 s only; other pause lengths
+  were not tried. Both exceed the Lease duration, so they act like a
+  partition for the standby.
 - The UPF generation fencing IE was not enabled in the `base` and `eager`
   runs. It was enabled in the `fencing` and `phase 2` runs.
-- The phase 2 numbers keep the 5 s, 3 s and 500 ms Lease timers. They say
-  nothing about shorter timers.
+- The phase 2 numbers keep the 5 s, 3 s and 500 ms Lease timers. The 2 s,
+  1.5 s and 300 ms timers produced false failovers while idle on this lab
+  and were not measured under faults, so nothing is known about their
+  failover times. Whether they work on a quieter host is open.
 - The `fencing` and `phase 2` runs were on a VM that also ran another kind
   cluster (load average about 20). Several Lease renewals timed out against
   the API server.

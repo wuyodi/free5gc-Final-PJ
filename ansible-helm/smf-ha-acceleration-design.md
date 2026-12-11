@@ -119,14 +119,16 @@ measured before the next phase.
 
 ### Measured so far
 
-Median seconds to the first SBI 200, three runs each, from
-`smf-ha-failover-timing.md`. Lease timers were still 5 s, 3 s and 500 ms.
+Median seconds to the first SBI 200, from `smf-ha-failover-timing.md`. The
+first four rows are three runs each; the last row is ten runs with p50 / p90.
+Lease timers were still 5 s, 3 s and 500 ms in every row.
 
 | Build | Power-off | Partition | Process crash |
 |---|---|---|---|
 | Eager takeover (2026-12-10) | 4.41 | 9.84 | 10.00 |
 | Generation fencing, controller assigns VIP and slice (2026-12-11) | 7.11 | 14.06 | 11.73 |
 | Phase 2: pod-local VIP agent, SMF-written EndpointSlice (2026-12-11) | 2.92 | 6.00 | 0.97 |
+| Phase 2, ten runs, p50 / p90 (2026-12-11, later session) | 1.72 / 2.25 | 5.62 / 6.17 | 0.94 / 1.23 |
 
 - The eager and fencing rows were measured on different days and under
   different VM load, so their difference is not a cost of fencing.
@@ -135,8 +137,27 @@ Median seconds to the first SBI 200, three runs each, from
   assumed the phase 1 Lease timers. A partition waits for the Lease, so
   shorter timers should cut it in proportion. Power-off waits about 2.3 s for
   the lab controller to confirm the stopped worker.
-- Not yet done: the phase 1 timers, `minSyncPeriod: 0`, 10 or more runs per
-  case, and a test that injects a write from a stale active.
+- Ten runs per case are done for the phase 2 build, for five faults. The two
+  new faults, `docker pause` and SIGSTOP of the SMF for 20 s, have p50 / p90
+  of 5.30 / 6.47 s and 6.22 / 6.36 s to the first SBI 200. In both, the old
+  active self-fenced on resume in 10 of 10 runs.
+- A stale-write test is done: 45 writes with a stale or missing generation
+  after a takeover, 0 accepted. The generation check rejected the ones that
+  arrived on a valid association (cause 64); writes from the old pod's own
+  address were rejected earlier by the association check (cause 72).
+- A one-hour fault-free soak with the current timers had 0 Lease holder
+  changes, 0 SMF restarts and 0 failed SBI probes. The soak with 100 ms added
+  API latency was not completed (the lab was changed by another job).
+- The phase 1 timers (Lease 2 s / 1.5 s / 300 ms) were tried with
+  `minSyncPeriod: 0` and failed the idle test: three false failovers in
+  20 minutes on this lab, which has etcd read stalls of up to about 0.8 s.
+  They were reverted and no fault matrix was run with them. The phase 1
+  estimates in the table above remain unmeasured.
+- The lab etcd runs with `--unsafe-no-fsync=true` and the Lease request
+  timeout is now half of the renew deadline; neither is shown to be the cause
+  of the stable hour. Host load was not controlled.
+- Still not done: hundreds of sessions, other pause lengths, a stale active
+  that still holds the VIP, and phase 1 timers on a host without such stalls.
 
 Phase 1 is mostly configuration. In phase 2 the pod agent handles VIP
 assignment. The lab controller can still affect worker-loss detection.
@@ -150,7 +171,8 @@ failover, because the active still has quorum.
 - Also a run with hundreds of sessions, to size the eager pass and the hot
   standby.
 - Faults closer to real failures: `docker pause` for a frozen host and
-  `kill -STOP` for a hung process, in addition to `docker kill`.
+  `kill -STOP` for a hung process, in addition to `docker kill` (done, one
+  pause length of 20 s).
 - False failovers over a long run with 2 s Lease timers and added API server
   latency.
 - Any PFCP request from a stale owner that the UPF accepts. The target count

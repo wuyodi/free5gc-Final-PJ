@@ -18,9 +18,10 @@ docker build -f ansible-helm/Dockerfile.upf-ha -t REGISTRY/upf:HA_SHA NFs/upf
 ```
 
 Publish the reviewed images separately and replace the image references in a
-copy of `smf-ha-vars.example.yaml` with immutable references. No images are
-published by this Draft. For the UPF chart use `image.digest` and remove `tag`
-when deploying a digest; the SMF SSET image accepts a complete digest reference.
+copy of `smf-ha-vars.example.yaml`. No images are published by this Draft.
+The SMF SSET image accepts a complete digest reference. The pinned UPF chart
+renders `name:tag`; use a registry-enforced immutable tag and record its resolved
+digest in the deployment acceptance evidence.
 
 The chart predates eager takeover and per-write generation configuration.
 `smf-ha-post-render.py` fills only those missing settings in the two SMF

@@ -163,7 +163,7 @@
   become: yes
 
   vars:
-    helm_dir: "/home/{{ ansible_user }}/free5gc-helm-ki225"
+    helm_dir: "/home/{{ ansible_user }}/free5gc-helm-wuyodi"
 
   tasks:
     - name: Install git
@@ -175,9 +175,11 @@
     - name: Clone repo
       become: no
       git:
-        repo: https://github.com/ki225/free5gc-helm.git
+        repo: https://github.com/wuyodi/free5gc-Final-PJ.git
         dest: "{{ helm_dir }}"
-        version: "{{ '610ac2d966b718b5cabb024f06a003b5ae0f76fa' if smf_ha_integration_enabled | default(false) | bool else '74d451643e06997c3f7a064132dc8763b1637f20' }}"
+        version: 84c435ad9af0a14f51f2001fb46465113b808463
+        refspec: "+refs/heads/feat/package-smf-ha-charts:refs/remotes/origin/feat/package-smf-ha-charts"
+        recursive: false
 
 - name: Setup mongodb
   hosts: all
@@ -201,7 +203,7 @@
 
   vars:
     ns: free5gc
-    helm_dir: "/home/{{ ansible_user }}/free5gc-helm-ki225"
+    helm_dir: "/home/{{ ansible_user }}/free5gc-helm-wuyodi"
     existing_mongo_pv: "{{ (mongo_pv.stdout | default('{}', true) | from_json).spec | default({}) }}"
     mongo_node_affinity:
       required:
@@ -232,25 +234,32 @@
     - name: Check shared-VIP HA deployment prerequisites
       assert:
         that:
-          - smf_ha_external_controller_ready | default(false) | bool
           - free5gc_helm_values.global.userPlaneArchitecture == 'single'
           - free5gc_helm_values.global.smf.sset.enabled | bool
-          - free5gc_helm_values.global.smf.sset.externalSbiEndpoints | bool
+          - free5gc_helm_values.global.smf.sset.podLocalVIP | bool
           - free5gc_helm_values.global.smf.sset.externalN4VIP | length > 0
-        fail_msg: "Shared-VIP HA requires a verified external fencing/VIP/EndpointSlice controller. See smf-ha-integration.md."
+        fail_msg: "Shared-VIP HA requires one UPF and the pod-local VIP agent."
       when: smf_ha_integration_enabled | default(false) | bool
 
-    - name: Install YAML support for the HA Helm post-renderer
-      apt:
-        name: python3-yaml
-        state: present
-      when: smf_ha_integration_enabled | default(false) | bool
+    - name: Validate the reserved UPF IPv4 pools
+      command:
+        argv:
+          - python3
+          - -c
+          - |
+            import ipaddress
+            import json
+            import sys
 
-    - name: Install the HA Helm post-renderer
-      copy:
-        src: smf-ha-post-render.py
-        dest: "{{ helm_dir }}/smf-ha-post-render.py"
-        mode: '0755'
+            values = json.load(sys.stdin)
+            smf = ipaddress.IPv4Network(values["global"]["uesubnet"])
+            dnns = values["free5gc-upf"]["upf"]["configuration"]["dnnList"]
+            reserved = [ipaddress.IPv4Network(dnn["ueIPv4Pool"])
+                        for dnn in dnns if dnn.get("ueIPv4Pool")]
+            if not reserved or any(smf.overlaps(pool) for pool in reserved):
+                raise SystemExit("SMF UE subnet must exclude the reserved UPF IPv4 pools")
+        stdin: "{{ free5gc_helm_values | to_json }}"
+      changed_when: false
       when: smf_ha_integration_enabled | default(false) | bool
 
     - name: Ensure namespace
@@ -269,8 +278,7 @@
       changed_when: false
 
     - name: Install free5gc
-      command:
-        argv: "{{ ['helm', 'upgrade', '--install', 'free5gc-helm', './free5gc', '-n', ns, '-f', '-'] + (['--post-renderer', helm_dir ~ '/smf-ha-post-render.py', '--post-renderer-args', smf_ha_takeover_enterprise_id | default(0) | string, '--post-renderer-args', smf_ha_eager_concurrency | default(16) | string] if smf_ha_integration_enabled | default(false) | bool else []) }}"
+      command: helm upgrade --install free5gc-helm ./free5gc -n {{ ns }} -f -
       environment:
         KUBECONFIG: /var/snap/microk8s/current/credentials/client.config
       args:

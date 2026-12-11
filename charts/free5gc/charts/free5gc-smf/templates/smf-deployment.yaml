@@ -1,0 +1,254 @@
+#
+# Software Name : towards5gs-helm
+# SPDX-FileCopyrightText: Copyright (c) 2021 Orange
+# SPDX-License-Identifier: Apache-2.0
+#
+# This software is distributed under the Apache License 2.0,
+# the text of which is available at https://github.com/Orange-OpenSource/towards5gs-helm/blob/main/LICENSE
+# or see the "LICENSE" file for more details.
+#
+# Author: Abderaouf KHICHANE, Ilhem FAJJARI, Ayoub BOUSSELMI
+# Software description: An open-source project providing Helm charts to deploy 5G components (Core + RAN) on top of Kubernetes
+#
+{{- with .Values.smf }}
+{{- $smf := . }}
+{{- $sset := $.Values.global.smf.sset }}
+{{- $multus := $.Values.global.smf.multus }}
+{{- $members := list "" }}
+{{- $affinity := deepCopy .affinity }}
+{{- if $sset.enabled }}
+{{- if or (ne $.Values.global.userPlaneArchitecture "single") (ne $.Values.global.sbi.scheme "http") }}
+{{- fail "SMF SSET requires the single-UPF topology and HTTP SBI" }}
+{{- end }}
+{{- if not (and $.Values.isPfcpNeeded $multus.enabled $multus.n4network.enabled $.Values.global.upf.multus.enabled) }}
+{{- fail "SMF SSET requires PFCP and Multus N4 networks for the SMF and UPF" }}
+{{- end }}
+{{- if or .autoscaling.enabled (ne (int .replicaCount) 1) }}
+{{- fail "SMF SSET requires one replica per member and autoscaling disabled" }}
+{{- end }}
+{{- $upf := $.Values.global.upf.multus.upf.n4if.ipAddress }}
+{{- $primary := $multus.n4if.ipAddress }}
+{{- $backup := required "global.smf.sset.backupN4Address is required" $sset.backupN4Address }}
+{{- $ipv4 := `^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$` }}
+{{- if or (not (regexMatch $ipv4 $primary)) (not (regexMatch $ipv4 $backup)) (not (regexMatch $ipv4 $upf)) }}
+{{- fail "SMF SSET requires IPv4 addresses for both SMFs and the UPF" }}
+{{- end }}
+{{- if or (eq $primary $backup) (eq $primary $upf) (eq $backup $upf) }}
+{{- fail "SMF SSET requires distinct N4 addresses for both SMFs and the UPF" }}
+{{- end }}
+{{- $members = append $members "-backup" }}
+{{- $labels := include "free5gc-smf.selectorLabels" $ | fromYaml }}
+{{- $_ := set $labels "smf-sset" "true" }}
+{{- $rule := dict "topologyKey" "kubernetes.io/hostname" "labelSelector" (dict "matchLabels" $labels) }}
+{{- $antiAffinity := default (dict) $affinity.podAntiAffinity }}
+{{- $required := default (list) $antiAffinity.requiredDuringSchedulingIgnoredDuringExecution }}
+{{- $_ := set $antiAffinity "requiredDuringSchedulingIgnoredDuringExecution" (append $required $rule) }}
+{{- $_ := set $affinity "podAntiAffinity" $antiAffinity }}
+{{- end }}
+{{- range $suffix := $members }}
+{{- $n4 := ternary $multus.n4if.ipAddress $sset.backupN4Address (eq $suffix "") }}
+{{- with $smf }}
+{{- if $suffix }}
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "free5gc-smf.fullname" $ }}-{{ .name }}{{ $suffix }}
+  labels:
+    {{- include "free5gc-smf.labels" $ | nindent 4 }}
+    project: {{ $.Values.global.projectName }}
+    nf: {{ .name }}{{ $suffix }}
+spec:
+  {{- if not .autoscaling.enabled }}
+  replicas: {{ .replicaCount }}
+  {{- end }}
+  {{- if $sset.enabled }}
+  strategy:
+    type: Recreate
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "free5gc-smf.selectorLabels" $ | nindent 6 }}
+      project: {{ $.Values.global.projectName }}
+      nf: {{ .name }}{{ $suffix }}
+  template:
+    metadata:
+      annotations:
+        {{- include "free5gc-smf.smfAnnotations" $ | nindent 8 }}
+        {{- if and $.Values.isPfcpNeeded $.Values.global.smf.multus.n4network.enabled $.Values.global.smf.multus.enabled}}
+        k8s.v1.cni.cncf.io/networks: '[
+            { "name": "{{ $.Values.global.smf.multus.n4network.name }}-{{ include "free5gc-smf.fullname" $ }}",
+              "interface": "n4",
+              "ips": [ "{{ $n4 }}/{{ $.Values.global.smf.multus.n4network.cidr }}" ],
+              "gateway": [ "{{ $.Values.global.smf.multus.n4network.gatewayIP }}" ]
+            }]'
+        {{- end }}
+        {{- if $.Values.smf.configuration.metrics.enable }}
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: {{ $.Values.smf.configuration.metrics.port | quote }}
+        {{- end }}
+        checksum/config: {{ include (print $.Template.BasePath "/smf-configmap.yaml") $ | sha256sum }}
+      labels:
+        {{- include "free5gc-smf.selectorLabels" $ | nindent 8 }}
+        project: {{ $.Values.global.projectName }}
+        nf: {{ .name }}{{ $suffix }}
+        {{- if $sset.enabled }}
+        smf-sset: "true"
+        {{- end }}
+    spec:
+      serviceAccountName: {{ printf "%s-%s" $.Chart.Name $.Release.Name | trunc 63 | trimSuffix "-" }}
+      automountServiceAccountToken: {{ $sset.enabled }}
+      imagePullSecrets:
+        {{- toYaml .imagePullSecrets | nindent 8 }}
+      securityContext:
+        {{- toYaml .podSecurityContext | nindent 8 }}
+      initContainers:
+      - name: wait-nrf
+        {{- with $.Values.initcontainers.curl }}
+        image: {{ .registry }}/{{ .image }}:{{ .tag }}
+        {{- end }}
+        env:
+        - name: DEPENDENCIES
+          value: {{ $.Values.global.sbi.scheme }}://{{ $.Values.global.nrf.service.name }}:{{ $.Values.global.nrf.service.port }}
+        command: ['sh', '-c', 'set -x; for dependency in $DEPENDENCIES; do while [ $(curl --insecure --connect-timeout 1 -s -o /dev/null -w "%{http_code}" $dependency) -ne 200 ]; do echo waiting for dependencies; sleep 1; done; done;']
+
+      containers:
+      - name: {{ .name }}
+        {{- if $sset.enabled }}
+        image: {{ required "global.smf.sset.image is required" $sset.image | quote }}
+        {{- else }}
+        image: "{{ .image.name }}{{ if .image.tag }}:{{ .image.tag }}{{ else if .image.digest }}@sha256:{{ .image.digest }}{{ else }}:{{ $.Chart.AppVersion }}{{ end }}"
+        {{- end }}
+        imagePullPolicy: {{ .image.pullPolicy }}
+        securityContext:
+          {{- toYaml .securityContext | nindent 10 }}
+        ports:
+        - name: nsmf
+          containerPort: {{ .service.port }}
+        {{- if $.Values.isPfcpNeeded }}
+        - name: n4
+          containerPort: 8805
+          protocol: UDP
+        {{- end }}
+        {{- if $.Values.smf.configuration.metrics.enable }}
+        - name: metrics
+          containerPort: {{ $.Values.smf.configuration.metrics.port }}
+        {{- end }}
+        command:
+          {{- if $sset.enabled }}
+          - /free5gc/smf
+        args:
+          - -c
+          - {{ printf "%s/smfcfg.yaml" (trimSuffix "/" .volume.mount) | quote }}
+          - -u
+          - {{ printf "%s/uerouting.yaml" (trimSuffix "/" .volume.mount) | quote }}
+          {{- else }}
+          - "/sbin/tini"
+          - "--"
+          - "/bin/sh"
+          - "{{ .volume.mount }}/wrapper.sh"
+          {{- end }}
+        env:
+          - name: GIN_MODE
+            value: release
+        {{- if $sset.enabled }}
+          - name: SMF_CONTEXT_MONGODB_URI
+            valueFrom:
+              secretKeyRef:
+                name: {{ required "global.smf.sset.mongoSecretName is required" $sset.mongoSecretName | quote }}
+                key: uri
+          - name: SMF_CONTEXT_MONGODB_DATABASE
+            value: {{ $sset.mongoDatabase | quote }}
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: nsmf
+          periodSeconds: 1
+          failureThreshold: 1
+        {{- else if .readinessProbe.enabled }}
+        readinessProbe:
+          {{- if .readinessProbe.httpGet }}
+          httpGet:
+            {{- toYaml .readinessProbe.httpGet | nindent 12 }}
+          {{- end }}
+          {{- if .readinessProbe.exec }}
+          exec:
+            {{- tpl (toYaml .readinessProbe.exec) . | nindent 12 }}
+          {{- end }}
+          initialDelaySeconds: {{ .readinessProbe.initialDelaySeconds }}
+          periodSeconds: {{ .readinessProbe.periodSeconds }}
+          timeoutSeconds: {{ .readinessProbe.timeoutSeconds | default 1 }}
+          successThreshold: {{ .readinessProbe.successThreshold | default 1 }}
+          failureThreshold: {{ .readinessProbe.failureThreshold | default 3 }}
+        {{- end }}
+        {{- if .livenessProbe.enabled }}
+        livenessProbe:
+          {{- if .livenessProbe.httpGet }}
+          httpGet:
+            {{- toYaml .livenessProbe.httpGet | nindent 12 }}
+          {{- end }}
+          {{- if .livenessProbe.exec }}
+          exec:
+            {{- tpl (toYaml .livenessProbe.exec) . | nindent 12 }}
+          {{- end }}
+          initialDelaySeconds: {{ .livenessProbe.initialDelaySeconds }}
+          periodSeconds: {{ .livenessProbe.periodSeconds }}
+          timeoutSeconds: {{ .livenessProbe.timeoutSeconds | default 10 }}
+          successThreshold: {{ .livenessProbe.successThreshold | default 1 }}
+          failureThreshold: {{ .livenessProbe.failureThreshold | default 3 }}
+        {{- end }}
+        volumeMounts:
+        - mountPath: {{ .volume.mount }}
+          name: {{ include "free5gc-smf.fullname" $ }}-volume
+        - mountPath: {{ .volume.tlsmount }}
+          name: {{ include "free5gc-smf.fullname" $ }}-empty-volume
+        - mountPath: {{ .volume.certmount }}
+          name: {{ include "free5gc-smf.fullname" $ }}-cert-volume
+        resources:
+            {{- toYaml .resources | nindent 12 }}
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      nodeSelector:
+        {{- toYaml .nodeSelector | nindent 8 }}
+      affinity:
+        {{- toYaml $affinity | nindent 8 }}
+      tolerations:
+        {{- toYaml .tolerations | nindent 8 }}
+
+      volumes:
+      - name: {{ include "free5gc-smf.fullname" $ }}-volume
+        projected:
+          sources:
+          - configMap:
+              name: {{ include "free5gc-smf.fullname" $ }}-configmap{{ $suffix }}
+              items:
+              - key: smfcfg.yaml
+                path: smfcfg.yaml
+              - key: uerouting.yaml
+                path: uerouting.yaml
+              - key: wrapper.sh
+                path: wrapper.sh
+                mode: 0777
+      - name: {{ include "free5gc-smf.fullname" $ }}-empty-volume
+        emptyDir: {}
+      - name: {{ include "free5gc-smf.fullname" $ }}-cert-volume
+        projected:
+          defaultMode: 0400
+          sources:
+          - secret:
+              name: {{ printf "%s-smf-tls-secret" $.Release.Name }}
+              items:
+                - key: smf.pem
+                  path: smf.pem
+                - key: smf.key
+                  path: smf.key
+          - configMap:
+              name: free5gc-public-certs
+              items:
+                - key: nrf.pem
+                  path: nrf.pem
+{{- end }}
+{{- end }}
+{{- end }}

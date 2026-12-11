@@ -138,8 +138,9 @@ Median seconds to the first SBI 200, three runs each, from
 - Not yet done: the phase 1 timers, `minSyncPeriod: 0`, 10 or more runs per
   case, and a test that injects a write from a stale active.
 
-Phase 1 is mostly configuration. Phase 2 removes the external controller from
-the failover path. Phase 4 is worth evaluating only if phase 2 measurements
+Phase 1 is mostly configuration. In phase 2 the pod agent handles VIP
+assignment. The lab controller can still affect worker-loss detection.
+Phase 4 is worth evaluating only if phase 2 measurements
 still miss the target. An API-only partition then no longer causes a
 failover, because the active still has quorum.
 
@@ -154,3 +155,155 @@ failover, because the active still has quorum.
   latency.
 - Any PFCP request from a stale owner that the UPF accepts. The target count
   is zero.
+
+## Active–backup design for a 1–2 second recovery target (proposed)
+
+Only the active SMF serves SBI or changes UPF sessions. The backup can watch
+the Lease, warm state and maintain transport connections. For a single active
+failure, aim for p50 at most 1 s and p99 at most 2 s from fault injection to
+a successful AMF-initiated modification of a pre-existing PDU session with
+the expected change confirmed at the UPF. Measure new session creation and
+full-set recovery separately. These are engineering targets. The three-run
+Phase 2 medians for first SBI 200 / database session recovery were 0.97 / 1.52 s
+for process exit, 2.92 / 2.41 s for worker loss and 6.00 / 6.45 s for API
+partition. Neither probe measures the proposed transaction.
+
+### Shorten the wait to acquire the Lease
+
+Use one election loop per participant and retain the Kubernetes Lease as
+the sole authority. The current SMF uses client-go v0.35.6, whose acquire
+loop retries with jitter. The sidecar already withdraws the VIP and clears
+the holder with a resourceVersion-checked update after SMF disconnect.
+The proposed change is what wakes the backup, and what evidence permits an
+early release. A watch notification by itself never grants leadership.
+
+| Fault | Evidence and action | Expected saving |
+|---|---|---|
+| SMF exits | Reuse the agent release after local I/O stops. Wake the candidate when the holder becomes empty. | Skip the remaining retry interval. |
+| Worker powers off | Race normal Lease expiry against a trusted out-of-band power/fence acknowledgement bound to the old node and incarnation. On positive confirmation, conditionally release the matching holder. | The faster safe path wins. A slow power controller no longer sets the minimum. |
+| Only the active loses API access | Initially use short Lease expiry. Optional faster path: old SMF irrevocably stops writes and renewal for this term, drains in-flight effects, withdraws VIP, then sends the backup an authenticated one-use handoff for this exact Lease UID, holder incarnation and version. | Cooperative release can beat expiry if the independent peer channel works. Otherwise use expiry. |
+| Peer unreachable, paused, or evidence ambiguous | Keep the holder until safely expired. A failed heartbeat/BFD probe can trigger a fresh read or request fencing. | Suspicion alone grants no authority. If the backup cannot reach the API, it stays passive. |
+
+On standby, list/watch this one Lease and retain periodic GET as fallback.
+Wake on an empty holder or a local expiry deadline. Compute expiry from the
+last distinct record observed on a monotonic clock, as client-go does.
+Re-read before acquisition. If a renewal raced the wake-up, re-arm; otherwise
+use the fresh resourceVersion for a conditional update. On conflict, retry
+from fresh state. On an interrupted watch, relist and conservatively re-arm.
+Expiry produces no Kubernetes watch event. Preserve acquisition callbacks,
+renewal bookkeeping, term transitions and cancellation in the same elector;
+do not run an independent writer alongside client-go. This requires changing
+the candidate loop; adding an informer to the unmodified elector is insufficient.
+See the [versioned client-go implementation](https://github.com/kubernetes/client-go/blob/v0.35.6/tools/leaderelection/leaderelection.go).
+
+Test in steps on an isolated lab: current 5 s / 3 s / 500 ms as control,
+then 2 s / 1.5 s / 300 ms, then **1 s / 700 ms / 150 ms**. The SMF validator
+requires whole-second Lease duration; its Lease API request timeout is half
+the renew deadline (350 ms for the last profile). A 2 s Lease can consume
+the entire 2 s budget before promotion. Log API latency, consecutive failed
+renewals, scheduling pauses and false promotions before adopting 1 s.
+Keep the old profile available for rollback across both SMFs.
+
+### First implementation and isolated Lease measurements (2026-12-11)
+
+The SMF branch `feat/wake-standby-on-lease-release` (`6aa42ad`) watches the named Lease
+from the resourceVersion returned by GET. An empty holder wakes the backup.
+A fresh read and conditional write reserve ownership. The normal client-go
+elector then confirms ownership before the local I/O and VIP term begins.
+The candidate also polls and checks expiry with a monotonic deadline. The Helm
+branch `feat/allow-watching-smf-set-lease` (`796ad75`) grants watch on the named Lease.
+The default timers are still 5 s / 3 s / 500 ms.
+
+`TestLiveLeaseAcquisition` used generated Leases in a separate namespace on
+the lab Kubernetes API via a local kubectl proxy. Each row has 10 trials.
+The release cases alternated the old client-go loop and the new candidate
+at matched offsets of 25–475 ms after the backup's first GET, before the
+nominal 500 ms retry. The new fallback adds up to 20% jitter per retry.
+The original client-go acquisition loop adds up to 120%. The comparison
+therefore measures the two complete candidate implementations.
+
+| Trigger | Lease duration | Measurement window | Median | p90 (nearest rank) | Maximum |
+|---|---:|---|---:|---:|---:|
+| Explicit release, polling | 5 s | Start of release request to active callback | 578.0 ms | 922.2 ms | 1057.3 ms |
+| Explicit release, watch | 5 s | Start of release request to active callback | 15.4 ms | 21.8 ms | 25.6 ms |
+| No release, watch with expiry | 2 s | First GET of held record to active callback | 2014.7 ms | 2019.3 ms | 2031.1 ms |
+| No release, watch with expiry | 1 s | First GET of held record to active callback | 1013.7 ms | 1015.7 ms | 1018.2 ms |
+
+The expiry trials began with a held Lease that received no more renewals.
+Process termination, sidecar detection, VIP installation, PFCP, AMF retries
+and session writes fall outside these intervals. The full SMF pair was running
+a separate stability test on this host. WSL compilation and the isolated
+trials overlapped that run, so its overlapping samples include background
+load. Its earlier ten-run Phase 2
+process-crash medians were 0.91 s to Lease and 0.94 s to first SBI 200.
+Measure the new build from actual process exit before comparing those figures.
+In separate earlier two-second-timer trials, the lab recorded three holder
+transitions across two consecutive ten-minute idle windows. A one-second
+production profile still requires a stability test under representative load.
+
+### Finish the transaction within the remaining time
+
+| Work after the fault | Proposed allocation for the 2 s case |
+|---|---:|
+| Observe release or expiry, win conditional update, including API delay | 1,200 ms |
+| Install VIP, announce address, confirm PFCP association and target-session ownership; publish/reroute SBI when safe | 450 ms |
+| AMF request/retry, UPF applies modification, AMF receives success | 250 ms |
+| Margin | 100 ms |
+
+These allocations sum to 2 s and have not been measured. A 1 s result
+principally targets early release. Instrument each transition separately.
+Replace polling with an agent acknowledgement for VIP installation where
+traces show a wait. Publish the ready endpoint immediately. Compare kube-proxy
+sync settings using the actual AMF HTTP/2 connection; an EndpointSlice change
+does not migrate an established connection. Give the AMF a bounded reconnect
+and retry budget, with operation identity and deduplication for writes.
+Retain session-generation CAS and UPF confirmation. Recover the requested
+session first while other sessions are claimed in the background. Preserve
+the UPF forwarding rules during the change.
+
+### Other acceleration methods and when to use them
+
+| Method | Where it helps | Selection criterion |
+|---|---|---|
+| Hot standby from checkpoints, change stream or operation log | Avoids reloading all context during promotion | Add if traces show recovery scales with session count. Check version and reconcile in-flight operations before writing. |
+| Pre-established N4 associations (MPAS), or a shared association (SSET) with alternate addresses and grouped session moves | Avoids or reduces per-session signalling and VIP dependence | Requires supported procedures on both SMFs and UPF and correct report routing. |
+| AMF reselection within the SMF Set, or redundant SBI proxy with preconfigured backends | Avoids per-failure EndpointSlice publication | Gate routing on current ownership; test persistent connections and proxy loss. |
+| BFD / peer heartbeat, hardware fencing, watchdog | Fast path-failure hint or proof that the old writer has stopped | Only an authoritative fence can authorize early involuntary release. |
+| VRRP/keepalived, kube-vip, gratuitous ARP, BGP or SDN reroute | Moves address or traffic | Use one authority for SMF ownership; measure end-to-end convergence. |
+| Independent three-voter consensus, two SMFs plus a third fault domain | Removes API latency from ownership decisions | Evaluate if 1 s Lease triggers false fencing or misses the budget. Replace Kubernetes election and API-dependent endpoint switching together. Only the SMF with a committed grant can serve. An API-only partition with healthy quorum can keep the same active; report continuity separately from takeover. |
+| MongoDB replica set, UDSF/external store, preloaded standby | Improves state availability and lookup latency | Keep durable ownership checks. A faster store cannot recover time already spent waiting for the Lease. |
+
+Two applicable primary/backup studies are [Neutrino, §6.4](https://web.lums.edu.pk/~zafar/sigcomm2020.pdf)
+and [L²5GC, SIGCOMM 2022](https://doi.org/10.1145/3544216.3544267).
+Neutrino excludes detection time from its failure experiment. L²5GC used
+local/remote replicas and replay; a handover took 134 ms with a primary 5GC
+failure versus 130 ms normally. The 4 ms difference measures added procedure
+latency in that test. See the [authors' experimental breakdown](https://escholarship.org/content/qt9f99k3cr/qt9f99k3cr.pdf#page=64).
+Protocol references include [3GPP TS 23.527 §§4.4.3.2 and 4.7](https://www.etsi.org/deliver/etsi_ts/123500_123599/123527/18.06.00_60/ts_123527v180600p.pdf),
+[BFD](https://www.rfc-editor.org/rfc/rfc5880.html), [VRRP](https://www.rfc-editor.org/rfc/rfc9568.html)
+and the [Raft election and commitment rules](https://raft.github.io/raft.pdf).
+
+### Qualification and stopping rules
+
+Use a client on an independent node and a path that survives either worker.
+Continuously exercise a real session modification through AMF, verify its
+effect at the UPF, and sample numbered UE data packets separately. Log the
+fault, first observed release/expiry, successful CAS, VIP, PFCP, SBI route,
+and client completion on a correlated timeline. Include retries and timeouts.
+Repeat process exit, active-only API partition and worker loss at randomized
+points in the renewal cycle. Add paused process/host, asymmetric peer loss,
+API latency under CPU load, lost update responses and delayed old requests.
+Compare 1, 100 and 1,000 established sessions. Start with 10 runs per case;
+use hundreds or more per qualifying condition, reporting sample size, p50,
+p99, maximum, timeouts and confidence intervals before claiming tail latency.
+
+The availability claim assumes a reachable Lease authority, MongoDB, UPF,
+client path and a healthy backup. Record outages beyond those assumptions
+separately. Reject a profile if an old active can change state, an operation
+is applied twice, or normal peak load causes a false promotion. Include
+Establishment for a new session and delayed Modification/Deletion for both
+claimed and unclaimed sessions: per-session fencing only protects a session
+once the UPF knows its generation. If stale effects are possible in that
+window, require confirmed isolation or a set-wide epoch enforced atomically
+at the UPF and equivalent checks at other write destinations before enabling
+early promotion. A failed safety check disqualifies the timing result.

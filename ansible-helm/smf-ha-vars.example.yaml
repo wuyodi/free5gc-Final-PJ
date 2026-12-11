@@ -1,0 +1,52 @@
+# Copy this file, set your registry/network values, and verify the controller first.
+smf_ha_integration_enabled: true
+smf_ha_external_controller_ready: false
+# Lab private-IE identifier; use your assigned enterprise ID outside the lab.
+smf_ha_takeover_enterprise_id: 4242
+smf_ha_eager_concurrency: 16
+free5gc_helm_values:
+  global:
+    userPlaneArchitecture: single
+    uesubnet: 10.60.0.0/17
+    smf:
+      multus:
+        enabled: true
+        n4if:
+          ipAddress: 10.100.50.244
+      sset:
+        enabled: true
+        setId: smf-set.example.net
+        image: registry.example.net/smf:ha-integration
+        backupN4Address: 10.100.50.245
+        externalN4VIP: 10.100.50.242
+        externalSbiEndpoints: true
+        sharedNfInstanceId: 8f0a0f7a-4718-4d16-b8ea-2b93a84cec68
+        mongoSecretName: smf-mongo
+        mongoDatabase: free5gc_smf_ha
+        activeSetTimers:
+          leaseDuration: 5s
+          renewDeadline: 3s
+          retryPeriod: 500ms
+    upf:
+      multus:
+        enabled: true
+  free5gc-upf:
+    upf:
+      image:
+        name: registry.example.net/upf
+        tag: ha-integration
+      configuration:
+        dnnList:
+          - dnn: internet
+            cidr: 10.60.0.0/16
+            # Keep this reserved subnet out of the SMF's UE address pool.
+            ueIPv4Pool: 10.60.128.0/17
+  free5gc-smf:
+    smf:
+      # Required by a controller that installs the VIP using kubectl exec.
+      securityContext:
+        runAsUser: 0
+        runAsNonRoot: false
+        allowPrivilegeEscalation: false
+        capabilities:
+          add: [NET_ADMIN, NET_RAW]

@@ -177,7 +177,7 @@
       git:
         repo: https://github.com/ki225/free5gc-helm.git
         dest: "{{ helm_dir }}"
-        version: 74d451643e06997c3f7a064132dc8763b1637f20
+        version: "{{ '610ac2d966b718b5cabb024f06a003b5ae0f76fa' if smf_ha_integration_enabled | default(false) | bool else '74d451643e06997c3f7a064132dc8763b1637f20' }}"
 
 - name: Setup mongodb
   hosts: all
@@ -229,6 +229,30 @@
               nodeAffinity: "{{ existing_mongo_pv.nodeAffinity | default(mongo_node_affinity) }}"
 
   tasks:
+    - name: Check shared-VIP HA deployment prerequisites
+      assert:
+        that:
+          - smf_ha_external_controller_ready | default(false) | bool
+          - free5gc_helm_values.global.userPlaneArchitecture == 'single'
+          - free5gc_helm_values.global.smf.sset.enabled | bool
+          - free5gc_helm_values.global.smf.sset.externalSbiEndpoints | bool
+          - free5gc_helm_values.global.smf.sset.externalN4VIP | length > 0
+        fail_msg: "Shared-VIP HA requires a verified external fencing/VIP/EndpointSlice controller. See smf-ha-integration.md."
+      when: smf_ha_integration_enabled | default(false) | bool
+
+    - name: Install YAML support for the HA Helm post-renderer
+      apt:
+        name: python3-yaml
+        state: present
+      when: smf_ha_integration_enabled | default(false) | bool
+
+    - name: Install the HA Helm post-renderer
+      copy:
+        src: smf-ha-post-render.py
+        dest: "{{ helm_dir }}/smf-ha-post-render.py"
+        mode: '0755'
+      when: smf_ha_integration_enabled | default(false) | bool
+
     - name: Ensure namespace
       command: kubectl create ns {{ ns }}
       environment:
@@ -245,7 +269,8 @@
       changed_when: false
 
     - name: Install free5gc
-      command: helm upgrade --install free5gc-helm ./free5gc -n {{ ns }} -f -
+      command:
+        argv: "{{ ['helm', 'upgrade', '--install', 'free5gc-helm', './free5gc', '-n', ns, '-f', '-'] + (['--post-renderer', helm_dir ~ '/smf-ha-post-render.py', '--post-renderer-args', smf_ha_takeover_enterprise_id | default(0) | string, '--post-renderer-args', smf_ha_eager_concurrency | default(16) | string] if smf_ha_integration_enabled | default(false) | bool else []) }}"
       environment:
         KUBECONFIG: /var/snap/microk8s/current/credentials/client.config
       args:

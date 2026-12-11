@@ -1,0 +1,12 @@
+FROM golang:1.26.2 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -o /out/smf ./cmd
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates iproute2 iputils-arping && rm -rf /var/lib/apt/lists/*
+WORKDIR /free5gc
+COPY --from=build /out/smf ./smf
+ENTRYPOINT ["./smf"]

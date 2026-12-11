@@ -1,5 +1,9 @@
 # Ansible
 
+For the opt-in shared-VIP integration Draft, see
+[SMF HA integration](smf-ha-integration.md) and
+[`smf-ha-vars.example.yaml`](smf-ha-vars.example.yaml).
+
 ## Prerequisites: `ansible`
 
 ```bash

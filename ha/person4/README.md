@@ -100,3 +100,15 @@ python3 ha/person4/suite.py smf-control --recycle-created --upstream ~/p4-upstre
 ```
 
 ftp-control 保留 FTP 匯出，baseline 僅在暫存副本套用既有 CHF 連線鎖修正。其餘九個 NF 維持原版。每個案例的 ftp.json 紀錄各 UE 的 CHF 匯出成功訊息、503 和傳輸錯誤。此紀錄無法替代帳務端獨立核對。smf-control 僅關閉兩組的 FTP 匯出，保留計費處理。報表會分列這兩組診斷。正式 ab 仍使用未修改的上游原版，不得混入任一診斷結果。
+
+## 單節點分 Pod 接手試驗
+
+使用已通過預檢、沒有容器的專用 VM。以下兩個命令各自建立新的 cndifp-p4 叢集。成功完成量測後會回收該次叢集。若發生部署或量測錯誤，先保留現場與紀錄。每個命令只改變被測 NF 的部署，兩者均為額外診斷，與 pod 四項及正式 ab 分開保存。
+
+```bash
+export PATH="$HOME/.local/p4/go/bin:$PATH"
+python3 ha/person4/suite.py split-relay --inject --recycle-created --output ~/p4-split-relay-results
+python3 ha/person4/suite.py split-upf --inject --recycle-created --output ~/p4-split-upf-results
+```
+
+在同一 kind 節點分開部署主備 Pod，沿用單機檔案鎖。刪除持鎖主 Pod，要求原備援 Pod 接手，保留其 UID 與容器。relay 使用 kind 容器內的網路命名空間，僅對 ha-core 橋上的 relay 至 AMF SCTP 連線保留來源 IP，核對刪除前後兩個 socket 的 inode 與連線紀錄。UPF 各用獨立的次要網路介面與 IPAM 租約（.238 和 .239），持鎖者把 net1 改為服務位址 .8 與固定 MAC。Multus 的原始註解仍是租約位址，探測程式讀取實際介面。只驗證單次整 Pod 刪除，不涵蓋同 Pod 容器重啟、跨機接手或網路分割。判定仍要求兩 UE 有界回覆間隔小於一秒、原 Session 持續、UE2 重建與最後雙 UE 通訊。

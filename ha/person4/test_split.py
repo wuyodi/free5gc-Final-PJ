@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import lab, probe, suite
+import lab, probe, suite, report
 sys.path.insert(0, str(lab.K8))
 import split_slots
 import ha_ownership
@@ -67,6 +67,18 @@ class SplitTests(unittest.TestCase):
         pod = {"metadata": {}, "spec": {"hostNetwork": True}}
         self.assertIsNone(probe.secondary_mac(pod, "10.204.0.19"))
         self.assertEqual(probe.ips(pod), [])
+
+    def test_preserved_standby_and_sockets(self):
+        pair = [["1", "100"], ["2", "200"]]
+        peer = {"relay-standby-0": "unchanged"}
+        r = dict(fault="pod", target="relay", owner_before="active", owner_after="backup",
+                 peer_uids=peer, peer_uids_after=peer, socket_pair_preserved=True,
+                 sockets_before=pair, sockets_after=pair, checkpoint_ready=True,
+                 replacement_session_active=True)
+        self.assertTrue(report.split_pass_evidence(r, "relay"))
+        for change in (dict(owner_after="active"), dict(peer_uids_after={}),
+                       dict(sockets_after=[]), dict(socket_pair_preserved=False)):
+            self.assertFalse(report.split_pass_evidence(dict(r, **change), "relay"))
 
     def test_cases(self):
         for target in ("upf", "relay"):

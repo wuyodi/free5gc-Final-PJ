@@ -74,6 +74,11 @@ def deploy(payload, result):
     split = values.get("splitTarget")
     if split and (split not in ("relay", "upf") or takeover.NODE != "cndifp-p4-control-plane"):
         raise RuntimeError("Requires dedicated P4 cluster")
+    if split:
+        node = json.loads(subprocess.check_output(["docker", "inspect", takeover.NODE]))[0]
+        if (node["Config"]["Labels"].get("io.x-k8s.kind.cluster") != "cndifp-p4"
+                or node["HostConfig"]["NetworkMode"] != "kind"):
+            raise RuntimeError("Split slots require the private P4 kind network")
     stage(["db", "db2", "db3"])
     db_replica.mongo = lambda member, script: takeover.run("exec", member + "-0", "--", "mongo", "--quiet", "--eval", script).strip()
     db_replica.initialize()

@@ -184,6 +184,23 @@ def db_summary(db, ue=True):
     return result
 
 
+def split_pass_evidence(r, target):
+    if target not in ("relay", "upf") or target != r.get("target") or r.get("fault") != "pod":
+        return False
+    if r.get("owner_before") != "active" or r.get("owner_after") != "backup":
+        return False
+    standby = target + "-standby-0"
+    uid = r.get("peer_uids", {}).get(standby)
+    if not uid or uid != r.get("peer_uids_after", {}).get(standby):
+        return False
+    if target == "relay":
+        before = r.get("sockets_before")
+        if not (r.get("socket_pair_preserved") and isinstance(before, list)
+                and len(before) == 2 and before == r.get("sockets_after")):
+            return False
+    return bool(r.get("checkpoint_ready") and r.get("replacement_session_active"))
+
+
 def observation(r):
     prov = r.get("provenance", {})
     if (
@@ -250,6 +267,9 @@ def observation(r):
             else {"active"}
         )
         if set(slots) != required or set(slots.values()) != {digest}:
+            return False
+    if r.get("passed") is True and prov.get("split_target"):
+        if not split_pass_evidence(r, prov["split_target"]):
             return False
     if r.get("passed") is True and (
         not r.get("endpoint_passed")

@@ -1,0 +1,8 @@
+{
+  "scope": "Docker only, no Kubernetes or UE",
+  "image": "sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef",
+  "expected_rounds": 5,
+  "rounds": [],
+  "passed": false,
+  "error": "RuntimeError: replica initialization failed: startup"
+}

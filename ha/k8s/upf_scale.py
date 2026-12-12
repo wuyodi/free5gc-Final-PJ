@@ -12,7 +12,7 @@ import takeover as t
 
 
 def api(method, path, data=None):
-    command = ["docker", "exec", "cndifp-ha-control-plane", "curl", "-sS", "--max-time", "15",
+    command = ["docker", "exec", t.NODE, "curl", "-sS", "--max-time", "15",
                "-w", "\n%{http_code}", "-X", method, "-H", "Content-Type: application/json"]
     if data is not None:
         command += ["-d", json.dumps(data)]
@@ -54,11 +54,11 @@ def measure(result, payload, active):
     spec = second_upf_spec(values["workloads"]["upf"])
     mount = next(m for m in spec["containers"][0]["volumeMounts"] if m["mountPath"] == "/free5gc/config/upfcfg.yaml")
     volume = next(v for v in spec["volumes"] if v["name"] == mount["name"])
-    config = subprocess.check_output(["docker", "exec", "cndifp-ha-control-plane", "cat", volume["hostPath"]["path"]], text=True)
+    config = subprocess.check_output(["docker", "exec", t.NODE, "cat", volume["hostPath"]["path"]], text=True)
     (payload / "upf2.yaml").write_text(config.replace("upf.free5gc.org", "10.204.0.9").replace("10.60.", "10.62.").replace("10.61.", "10.63."))
     nodepath = "/opt/cndifp/releases/" + payload.name
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "test", "!", "-e", nodepath], check=True)
-    subprocess.run(["docker", "cp", str(payload), "cndifp-ha-control-plane:" + nodepath], check=True)
+    subprocess.run(["docker", "exec", t.NODE, "test", "!", "-e", nodepath], check=True)
+    subprocess.run(["docker", "cp", str(payload), t.NODE + ":" + nodepath], check=True)
     volume["hostPath"]["path"] = nodepath + "/upf2.yaml"
     values["workloads"]["upf2"] = spec
     values["networks"]["upf2"] = "10.204.0.9"

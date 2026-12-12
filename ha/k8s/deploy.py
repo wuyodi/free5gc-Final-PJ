@@ -17,7 +17,7 @@ import db_replica
 def preflight():
     if json.loads(takeover.run("get", "statefulsets", "-o", "json"))["items"]:
         raise RuntimeError("existing workloads; deployment refused without changing state")
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "sh", "-ec",
+    subprocess.run(["docker", "exec", takeover.NODE, "sh", "-ec",
                     "test ! -d /opt/cndifp/state || test -z \"$(ls -A /opt/cndifp/state)\""], check=True, capture_output=True)
 
 
@@ -48,16 +48,16 @@ def deploy(payload, result):
         subprocess.run(["docker", "tag", image, tag], check=True)
     archive = subprocess.Popen(["docker", "save", *images], stdout=subprocess.PIPE)
     try:
-        loaded = subprocess.run(["docker", "exec", "-i", "cndifp-ha-control-plane", "ctr", "-n", "k8s.io", "images", "import", "--platform", "linux/amd64", "-"],
+        loaded = subprocess.run(["docker", "exec", "-i", takeover.NODE, "ctr", "-n", "k8s.io", "images", "import", "--platform", "linux/amd64", "-"],
                                 stdin=archive.stdout, stdout=subprocess.DEVNULL)
     finally:
         archive.stdout.close()
     if archive.wait() or loaded.returncode:
         raise RuntimeError("runtime image import failed")
     nodepath = "/opt/cndifp/releases/" + payload.name
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "test", "!", "-e", nodepath], check=True)
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "mkdir", "-p", "/opt/cndifp/releases"], check=True)
-    subprocess.run(["docker", "cp", str(payload), "cndifp-ha-control-plane:" + nodepath], check=True)
+    subprocess.run(["docker", "exec", takeover.NODE, "test", "!", "-e", nodepath], check=True)
+    subprocess.run(["docker", "exec", takeover.NODE, "mkdir", "-p", "/opt/cndifp/releases"], check=True)
+    subprocess.run(["docker", "cp", str(payload), takeover.NODE + ":" + nodepath], check=True)
     selected = set()
 
     def stage(names):

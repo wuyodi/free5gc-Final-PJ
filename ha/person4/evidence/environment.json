@@ -1,0 +1,199 @@
+{
+  "ubuntu": "Ubuntu 22.04 LTS",
+  "kernel": "6.8.0-149-generic",
+  "gtp5g": "0.9.5",
+  "inotify_instances": 128,
+  "kvm": false,
+  "docker_free_bytes": 10842112,
+  "workspace_free_bytes": 7505047552,
+  "runtime_images": {
+    "sha256:03a58093539cb24dcf2fe345a124a6298dce06462054d8faf45cbeaccefc1c40": "sha256:03a58093539cb24dcf2fe345a124a6298dce06462054d8faf45cbeaccefc1c40",
+    "sha256:1305acd439e0c8377c1d0c2142cef617f20dbc2df17e6b967a3afa0a7cea933e": "sha256:1305acd439e0c8377c1d0c2142cef617f20dbc2df17e6b967a3afa0a7cea933e",
+    "sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef": "sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef",
+    "sha256:7929747cabc182d75f7fea408b0f19ed4e64492d6d7e4b3316eb7d10cd33e732": "sha256:7929747cabc182d75f7fea408b0f19ed4e64492d6d7e4b3316eb7d10cd33e732",
+    "sha256:a4a252e1b275070976004a1278b901671218f40d789b1ef34ef9b3aeb508bf17": "sha256:a4a252e1b275070976004a1278b901671218f40d789b1ef34ef9b3aeb508bf17",
+    "sha256:ad4b26551f37a321db0b13cae2a02ff26dfb4321b006ed45771e8e0f49dd994e": "sha256:ad4b26551f37a321db0b13cae2a02ff26dfb4321b006ed45771e8e0f49dd994e",
+    "sha256:af7efb34ee7c614fdb442bfb0922db29b02a5abfd36dd2d607ddd6dc247f83e1": "sha256:af7efb34ee7c614fdb442bfb0922db29b02a5abfd36dd2d607ddd6dc247f83e1",
+    "sha256:bf5f9887fd3abdd243edbfc24484909c30d1bf20906469cdd4b6de54c3f3a834": "sha256:bf5f9887fd3abdd243edbfc24484909c30d1bf20906469cdd4b6de54c3f3a834",
+    "sha256:cc7b8adfe2a74fbc2727fbce8fe486cfd7aade973245c31b161d33aa90318c4a": "sha256:cc7b8adfe2a74fbc2727fbce8fe486cfd7aade973245c31b161d33aa90318c4a",
+    "sha256:dce388942940cecb17abb5b074498dccce469f5ea1966990228c6844324ba464": "sha256:dce388942940cecb17abb5b074498dccce469f5ea1966990228c6844324ba464",
+    "sha256:debb6b6f462f1eb6b372ba5cc465a1f3da3c891c660c357110d965bde54bc535": "sha256:debb6b6f462f1eb6b372ba5cc465a1f3da3c891c660c357110d965bde54bc535",
+    "sha256:ee66089a1220b8dfe4207d7792611bf71386944f37db1d2808c16cca2057a38e": "sha256:ee66089a1220b8dfe4207d7792611bf71386944f37db1d2808c16cca2057a38e",
+    "sha256:f156e55edc125efea818aa895be794fbbe4e59e2f93e39f3fa1f0cbe2e18bb16": "sha256:f156e55edc125efea818aa895be794fbbe4e59e2f93e39f3fa1f0cbe2e18bb16",
+    "sha256:f567806f1170c3ad4cbeb2bc6ce0252d8931d932393c80a95b2fe9e1df425f19": "sha256:f567806f1170c3ad4cbeb2bc6ce0252d8931d932393c80a95b2fe9e1df425f19"
+  },
+  "kind_node_uid": "32943676-f6c3-4d08-9358-d86f9a05ef9a",
+  "kind_config_sha256": "1c2e3a792013a05c6338975e9cf006e5df66795ffffab8744f64381068948859",
+  "tool_versions": {
+    "kind": "kind v0.31.0 go1.25.5 linux/amd64",
+    "helm": "v4.3.3+gcd79a89",
+    "kubectl": "Client Version: v1.35.0\nKustomize Version: v5.7.1"
+  },
+  "go": "go version go1.26.2 linux/amd64",
+  "components": {
+    "coredns-7d764666f9-rv2m6": {
+      "ready": false,
+      "restarts": 0
+    },
+    "coredns-7d764666f9-xbjjs": {
+      "ready": false,
+      "restarts": 0
+    },
+    "etcd-cndifp-p4-control-plane": {
+      "ready": true,
+      "restarts": 0
+    },
+    "kindnet-8kjzg": {
+      "ready": true,
+      "restarts": 0
+    },
+    "kube-apiserver-cndifp-p4-control-plane": {
+      "ready": true,
+      "restarts": 0
+    },
+    "kube-controller-manager-cndifp-p4-control-plane": {
+      "ready": true,
+      "restarts": 0
+    },
+    "kube-multus-ds-zcdj4": {
+      "ready": false,
+      "restarts": 53
+    },
+    "kube-proxy-n4td8": {
+      "ready": false,
+      "restarts": 78
+    },
+    "kube-scheduler-cndifp-p4-control-plane": {
+      "ready": true,
+      "restarts": 0
+    }
+  },
+  "p4-ha": {
+    "workloads": [
+      "amf",
+      "ausf",
+      "chf",
+      "db",
+      "db2",
+      "db3",
+      "gnb",
+      "nrf",
+      "nssf",
+      "pcf",
+      "relay",
+      "smf",
+      "udm",
+      "udr",
+      "ue",
+      "upf",
+      "webui"
+    ],
+    "addresses": {
+      "amf": "10.204.0.18",
+      "db": "10.204.0.3",
+      "db2": "10.204.0.4",
+      "db3": "10.204.0.5",
+      "ausf": "10.204.0.11",
+      "chf": "10.204.0.16",
+      "nrf": "10.204.0.10",
+      "nssf": "10.204.0.15",
+      "pcf": "10.204.0.14",
+      "udm": "10.204.0.12",
+      "udr": "10.204.0.13",
+      "upf": "10.204.0.8",
+      "webui": "10.204.0.17",
+      "gnb": "10.204.0.50",
+      "relay": "10.204.0.19",
+      "smf": "10.204.0.2",
+      "ue": "10.204.0.51"
+    },
+    "values_sha256": "041e776ecda40ff51076a1db82b375ae11f450bd7aa763e027a1abea98dce2a0",
+    "rendered_sha256": "c4fb2bfffd618492317f1890f822374743096fc45550126184fcbec8ddc2bd7a",
+    "nf_hashes": {
+      "amf": "7b0a9bd12e759597f0ca7e6a46f51e33f0b8985ed447d03a9ed57c6eb44b3370",
+      "smf": "3b5ec0611542014fc807e5c2c1d3d3a7a569d383c3f41d02eb32a596f73d46ce",
+      "upf": "d08c51a2f01a27566c4a719646ee7aa3ecd776b295279a03f78709fc4ac26db5",
+      "nrf": "28db775cf4cef4e5d8b13dafedbb784149573055f191e8c238b704b997cfe9fd",
+      "ausf": "386ba173c1fc1ac1d8cb169d469831b3fa7e822b9a894708b0512c45b1656b31",
+      "udm": "0df57d926d5a63c150a40906e07f3813bb50bd93dbe807ffc0ea115de6740add",
+      "udr": "e3bf2c5bc48e12cc823ff445b33302afa3068a68b4ed800921bf5efe3c2c5402",
+      "pcf": "9efa182b44d3cb88eabfd9ecba404bb8d6e9999a2cbda8e3731b449d95bba38f",
+      "nssf": "071bf91e13f5451a4a6e352b6a440ebe6dc395a13214ad97ea50121cfc8772a1",
+      "chf": "26b9ae9c9d6b8110c49f985afc9ac8e12d40beb035aa4413fe8abafdec498003"
+    },
+    "pins": {
+      "amf": "16b976be3e90a9d5dd9fdf16a9933c05133363d8",
+      "smf": "4e531762713ae3a6e79e381b14a9a131bf2488bc",
+      "upf": "616a4ff6cbd2e7de2bccd39399f37425f373bcc8",
+      "nrf": "daceecf54640580d18074479608b9058ca3fbc94",
+      "ausf": "9fa00e31e4731e4f71883d325ffbb924f2efc42f",
+      "udm": "0761bf7248d2e32efcc15028b89371feeba4afbf",
+      "udr": "c86b5e3abb7e8453dfcf9e5ce235ab270145d3bd",
+      "pcf": "8b99dd80c606ee16dc2088fdbec70ed4fe7cb808",
+      "nssf": "ce320cf2e1499ce0ee8ba437ed0546244a467533",
+      "chf": "724a2b9d92b532958df167cba5c5fb94dd116d12"
+    }
+  },
+  "p4-original": {
+    "workloads": [
+      "amf",
+      "ausf",
+      "chf",
+      "db",
+      "gnb",
+      "nrf",
+      "nssf",
+      "pcf",
+      "smf",
+      "udm",
+      "udr",
+      "ue",
+      "ue2",
+      "upf",
+      "webui"
+    ],
+    "addresses": {
+      "db": "10.204.0.3",
+      "amf": "10.204.0.18",
+      "ausf": "10.204.0.11",
+      "chf": "10.204.0.16",
+      "nrf": "10.204.0.10",
+      "nssf": "10.204.0.15",
+      "pcf": "10.204.0.14",
+      "smf": "10.204.0.2",
+      "udm": "10.204.0.12",
+      "udr": "10.204.0.13",
+      "upf": "10.204.0.8",
+      "webui": "10.204.0.17",
+      "gnb": "10.204.0.50",
+      "ue": "10.204.0.51",
+      "ue2": "10.204.0.52"
+    },
+    "values_sha256": "dc787af158516b03d31330224ef456da642314f7fc7427f7e7c9c1d43c0e1f9f",
+    "rendered_sha256": "038eca530cfb18beaeb627f986de7f392ffedcd00f5cd90bb88e3eaa9f090efa",
+    "nf_hashes": {
+      "amf": "b7d38fde40558b2362cb896ce523a1e82c3275dbe4176539fd702bef54f3780b",
+      "smf": "1829e735ac7b8023e0119664ee51c930fa79c740339c767751f9a2c3c214800a",
+      "upf": "20c3f90a8dbdeebad602c55fcb21f5a7f15d0a9ff0072ddf8e14dbf857373dee",
+      "nrf": "61f3f55314a790f5a6e966c35e571189c9e9e0f9983989194b9981ffeb70762f",
+      "ausf": "2f0ab224c69686e79ed02e94fc2349ad77a7acec35cdf71ad6677131c4d54c44",
+      "udm": "f6b4907088142908117991d83222b5bf82b27a406c74a0aa2ade7af73c2ba97f",
+      "udr": "e922dde466dfc42a3853c54c9a80a4a0ee03f7f206fa64f145776c8802c3921f",
+      "pcf": "5ee17b3cfd1dddceb73f29a118bb0df190c5720fa22e6fee20702c2b77fbdc49",
+      "nssf": "788fb08ec824546a9fdc0a1c21ad838b8c0eddd595b4f75586a31a592c7ae4c3",
+      "chf": "b90a2b1a6f4f04bf72e41f622ceb63fd76beb1d7563ddf20fda529aa70aabccd"
+    },
+    "pins": {
+      "amf": "d0af33688af6a747a4f6938d5d753936bbaa52b1",
+      "smf": "245a56b5f239d019293c18c3533fbc94108ccf48",
+      "upf": "dacae19076fa4990ca3227a4ca8ffdfa4e119412",
+      "nrf": "daceecf54640580d18074479608b9058ca3fbc94",
+      "ausf": "9fa00e31e4731e4f71883d325ffbb924f2efc42f",
+      "udm": "0761bf7248d2e32efcc15028b89371feeba4afbf",
+      "udr": "c86b5e3abb7e8453dfcf9e5ce235ab270145d3bd",
+      "pcf": "8570b74eaeab4dab4b592d2d495172f80a340167",
+      "nssf": "ce320cf2e1499ce0ee8ba437ed0546244a467533",
+      "chf": "42fb3bc8d818946d99b1b67d1c4543b9f0f5294e"
+    }
+  }
+}

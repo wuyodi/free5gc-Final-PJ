@@ -1,0 +1,13 @@
+{
+  "scope": "same VM isolated kind; second bootstrap with workspace-backed /var and /opt/cndifp",
+  "passed": false,
+  "network_rollout": "error: timed out waiting for the condition",
+  "components": {
+    "kube-multus-ds": [
+      "2026-12-12T06:39:52Z [error] failed to create the configuration manager for the primary CNI plugin: failed to create new watcher for \"/host/etc/cni/net.d\": too many open files"
+    ],
+    "kube-proxy": [
+      "E1212 06:39:51.735642       1 run.go:72] \"command failed\" err=\"failed complete: too many open files\""
+    ]
+  }
+}

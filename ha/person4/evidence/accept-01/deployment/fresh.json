@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "variant": "ha",
+  "started": "2026-12-12T06:44:36.750856+00:00",
+  "error": "Two kind clusters exhausted inotify at 128 on the lab VM; raise the instance limit or use a separate VM",
+  "finished": "2026-12-12T06:44:36.985182+00:00"
+}

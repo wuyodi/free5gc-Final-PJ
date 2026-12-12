@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "variant": "ha",
+  "started": "2026-12-12T06:45:55.359230+00:00",
+  "error": "Two kind clusters exhausted inotify at 128 on the lab VM; raise the instance limit or use a separate VM | Only 79523840 bytes free on Docker storage; allow space for the node, image imports, binaries and three databases",
+  "finished": "2026-12-12T06:45:55.617559+00:00"
+}

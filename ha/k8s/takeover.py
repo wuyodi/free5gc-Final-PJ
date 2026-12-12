@@ -3,6 +3,8 @@
 import argparse
 import datetime
 import json
+import os
+NODE = "cndifp-p4-control-plane" if os.getenv("P4_CLUSTER") == "cndifp-p4" else "cndifp-ha-control-plane"
 from pathlib import Path
 import re
 import subprocess
@@ -35,7 +37,7 @@ def kill_container(container_status, signal="SIGKILL"):
     cid = container_status["containerID"].removeprefix("containerd://")
     if not re.fullmatch(r"[a-f0-9]{64}", cid):
         raise RuntimeError("unexpected containerd identity")
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "ctr", "-n", "k8s.io", "tasks", "kill", "--signal", signal, cid], check=True, capture_output=True, timeout=15)
+    subprocess.run(["docker", "exec", NODE, "ctr", "-n", "k8s.io", "tasks", "kill", "--signal", signal, cid], check=True, capture_output=True, timeout=15)
 
 
 def valid_snapshot(amf, smf_cp, expected):

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Single-node development cluster only; no changes to the default kubeconfig.
 set -euo pipefail
+cluster=${P4_CLUSTER:-cndifp-ha}
+[[ $cluster == cndifp-ha || $cluster == cndifp-p4 ]] || exit 2
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 umask 077
 mkdir -p tools runtime
@@ -20,12 +22,13 @@ fi
 echo 'aa3a2a5e06dce2711845f61255956373a7360ab3ce4f961e164d15d4e5485d5a  tools/helm' | sha256sum -c -
 tools/helm version --short
 # An existing cluster is inspected, never implicitly deleted or recreated.
-if ! tools/kind get clusters | rg -Fxq cndifp-ha; then
-  tools/kind create cluster --name cndifp-ha --config kind.yaml --kubeconfig runtime/kubeconfig --wait 180s
+if ! tools/kind get clusters | rg -Fxq ${cluster}; then
+  tools/kind create cluster --name ${cluster} --config kind.yaml --kubeconfig runtime/kubeconfig --wait 180s
 else
-  tools/kind export kubeconfig --name cndifp-ha --kubeconfig runtime/kubeconfig
+  [[ $cluster != cndifp-p4 ]] || { echo "Refusing to reuse Person 4 cluster" >&2; exit 1; }
+  tools/kind export kubeconfig --name ${cluster} --kubeconfig runtime/kubeconfig
 fi
-docker cp cndifp-ha-control-plane:/usr/bin/kubectl tools/kubectl
+docker cp ${cluster}-control-plane:/usr/bin/kubectl tools/kubectl
 chmod 600 runtime/kubeconfig
-tools/kubectl --kubeconfig runtime/kubeconfig wait --for=condition=Ready node/cndifp-ha-control-plane --timeout=180s
+tools/kubectl --kubeconfig runtime/kubeconfig wait --for=condition=Ready node/${cluster}-control-plane --timeout=180s
 tools/kubectl --kubeconfig runtime/kubeconfig get pods -A

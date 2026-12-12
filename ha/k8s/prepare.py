@@ -2,6 +2,8 @@
 """Stage the audited integrated Compose inputs for the single kind node; never copy live state."""
 import argparse
 import json
+import os
+NODE = "cndifp-p4-control-plane" if os.getenv("P4_CLUSTER") == "cndifp-p4" else "cndifp-ha-control-plane"
 from pathlib import Path
 import shutil
 import subprocess
@@ -44,7 +46,7 @@ def prepare(target):
         if name in ("amf-endpoint", "smf-endpoint", "seed"):
             continue
         group = rename(name.removesuffix("-backup"))
-        spec = workloads.setdefault(group, {"nodeSelector": {"kubernetes.io/hostname": "cndifp-ha-control-plane"},
+        spec = workloads.setdefault(group, {"nodeSelector": {"kubernetes.io/hostname": NODE},
             "automountServiceAccountToken": False, "hostAliases": aliases, "terminationGracePeriodSeconds": 15,
             "containers": [], "volumes": []})
         image_id = svc["image"]

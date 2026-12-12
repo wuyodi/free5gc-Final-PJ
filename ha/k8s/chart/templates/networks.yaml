@@ -20,6 +20,17 @@ spec:
       "bridge": "ha-core",
       "isGateway": true,
       "ipMasq": false,
+      {{- /* A replacement must still match cached ARP entries on the isolated bridge. */}}
+      {{- if or (eq $name "upf") (eq $name "upf2") (eq $name "relay") }}
+      {{- if not (regexMatch "^10[.]204[.]0[.][0-9]{1,3}$" $ip) }}
+      {{- fail "fixed MAC requires a 10.204.0.x lab address" }}
+      {{- end }}
+      {{- $host := int (last (splitList "." $ip)) }}
+      {{- if or (lt $host 2) (gt $host 254) }}
+      {{- fail "invalid lab host address" }}
+      {{- end }}
+      "args": {"cni": {"mac": {{ printf "02:00:0a:cc:00:%02x" $host | quote }}}},
+      {{- end }}
       "ipam": {
         "type": "host-local",
         "subnet": "10.204.0.0/24",

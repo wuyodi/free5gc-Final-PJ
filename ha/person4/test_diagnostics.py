@@ -43,3 +43,22 @@ class Diagnostics(unittest.TestCase):
         self.assertFalse(any("alternating" in e for e in errors))
         rows[0]["started"] = "2026-12-12T12:01:00"
         self.assertTrue(any("alternating" in e for e in report.verify_design(rows, 1)))
+
+    def test_fixed_bridge_addresses(self):
+        import json
+        import subprocess
+        import shutil
+        helm = lab.K8 / "tools/helm"
+        if not helm.exists() and not shutil.which("helm"):
+            self.skipTest("Helm unavailable")
+        rendered = subprocess.check_output([
+            str(helm) if helm.exists() else "helm", "template", "test", str(lab.K8 / "chart")
+        ], text=True)
+        found = {}
+        for doc in rendered.split("---\n"):
+            if "kind: NetworkAttachmentDefinition" not in doc:
+                continue
+            config = json.loads(doc.split("config: |", 1)[1])
+            if "args" in config:
+                found[config["ipam"]["rangeStart"]] = config["args"]["cni"]["mac"]
+        self.assertEqual(found, {f"10.204.0.{i}": f"02:00:0a:cc:00:{i:02x}" for i in (8, 9, 19)})

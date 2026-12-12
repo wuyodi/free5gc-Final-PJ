@@ -93,6 +93,12 @@ def ips(p):
     )
 
 
+def secondary_mac(p, ip):
+    raw = p["metadata"]["annotations"].get("k8s.v1.cni.cncf.io/network-status", "[]")
+    return next((n.get("mac") for n in json.loads(raw)
+                 if not n.get("default") and ip in n.get("ips", [])), None)
+
+
 def ready(p):
     statuses = slots(p)
     return bool(
@@ -282,6 +288,7 @@ def measure(a, r, out):
     r.update(
         initial_sessions=initial,
         endpoint_before=addr,
+        mac_before=secondary_mac(before, addr[0]),
         pod_uid_before=uid,
         owner_before=active,
         peer_uids=peer_uids,
@@ -401,6 +408,7 @@ def measure(a, r, out):
     r["target_ready"] = bool(after)
     r["pod_uid_after"] = after["metadata"]["uid"] if after else None
     r["endpoint_after"] = ips(after) if after else []
+    r["mac_after"] = secondary_mac(after, addr[0]) if after else None
     r["same_fixed_ip"] = r["endpoint_after"] == addr
     r["endpoint_reachable"] = False
     if after and r["same_fixed_ip"]:

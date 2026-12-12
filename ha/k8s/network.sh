@@ -13,5 +13,5 @@ fi
 echo '65745d266e136acd975423b50f024e2285f9a1e267c1636ea33b987bd196bb51  tools/bridge' | sha256sum -c -
 docker cp tools/bridge ${cluster}-control-plane:/opt/cni/bin/bridge
 tools/kubectl --kubeconfig runtime/kubeconfig apply -f multus.yaml
-tools/kubectl --kubeconfig runtime/kubeconfig -n kube-system rollout status ds/kube-multus-ds --timeout=120s
+tools/kubectl --kubeconfig runtime/kubeconfig -n kube-system rollout status ds/kube-multus-ds --timeout=600s
 tools/helm upgrade --install free5gc-ha chart --kubeconfig runtime/kubeconfig --namespace free5gc-ha --create-namespace

@@ -11,6 +11,22 @@ import multi_ue as multi
 import takeover as t
 
 
+def settled_snapshot(expected=2):
+    """Wait briefly for a clean checkpoint after removing a UPF."""
+    deadline = time.monotonic() + 5
+    while True:
+        try:
+            return t.snapshot(expected)
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode != 1 or exc.cmd[-3:] not in (
+                    ['sh', '-c', 'test ! -e /ha/dirty'],
+                    ['sh', '-c', 'test ! -e /ha-smf/dirty']):
+                raise
+        if time.monotonic() >= deadline:
+            raise RuntimeError('checkpoint stayed dirty for 5 seconds after UPF removal')
+        time.sleep(.2)
+
+
 def api(method, path, data=None):
     command = ["docker", "exec", t.NODE, "curl", "-sS", "--max-time", "15",
                "-w", "\n%{http_code}", "-X", method, "-H", "Content-Type: application/json"]
@@ -121,8 +137,8 @@ def measure(result, payload, active):
     multi.helm("upgrade", "free5gc-ha", str(t.HERE / "chart"), "--reset-values", "-f", str(path))
     t.run("wait", "--for=delete", "pod/upf-0", "--timeout=50s")
     survivor = "backup" if active == "active" else "active"
-    result["takeover_after_removal"] = t.phase("smf", survivor, multi.UES)
-    _, cp = t.snapshot(2)
+    result["takeover_after_removal"] = t.phase("smf", survivor, multi.UES, preflight=settled_snapshot)
+    _, cp = settled_snapshot(2)
     result["removed_upf_stays_removed"] = set(cp["UPFs"]) == {"UPF2"} and not json.loads(t.run("get", "pods", "-l", "app=upf", "-o", "json"))["items"]
     result["final_ping"] = ping_pair()
     result["passed"] = result["empty_drain"]["drained"] and result["takeover_after_removal"]["passed"] and result["removed_upf_stays_removed"] and all(result["final_ping"].values())

@@ -10,10 +10,13 @@ import lab
 import report
 
 
+CONTROLS = ("smf-control", "ftp-control")
+
+
 def cases(name, rounds):
-    if name == "smf-control":
+    if name in CONTROLS:
         return [
-            dict(round=1, target="smf", variant=v, fault="none", run_id="smf-control-" + v)
+            dict(round=1, target="smf", variant=v, fault="none", run_id=name + "-" + v)
             for v in ("baseline", "ha")
         ]
     if name == "pod":
@@ -56,6 +59,7 @@ def trial(args, row):
             upstream=args.upstream,
             upstream_commit=args.upstream_commit,
             diagnostic_no_ftp=args.suite == "smf-control",
+            ftp_control=args.suite == "ftp-control",
         )
     )
     prov = json.loads((deployment / "provenance.json").read_text())
@@ -81,7 +85,7 @@ def trial(args, row):
         if e.code not in (0, 1):
             raise
     result = json.loads((out / "probe/result.json").read_text())
-    if args.suite == "smf-control" or not result["passed"]:
+    if args.suite in CONTROLS or not result["passed"]:
         # Save lab logs before recycling. Collection errors cannot change a verdict.
         for name in sorted({"amf", "smf", "chf", "ue2", "gnb", row["target"]}):
             try:
@@ -90,6 +94,18 @@ def trial(args, row):
             except (subprocess.SubprocessError, OSError) as exc:
                 logs = "Log collection failed: " + str(exc)
             (out / (name + ".log")).write_text(logs)
+    if args.suite == "ftp-control":
+        log = (out / "chf.log").read_text()
+        evidence = {
+            "successful_exports": log.count("SendCDR success:"),
+            "http_503": log.count("| 503 |"),
+            "transfer_errors": sum(log.count(s) for s in (
+                "List entries error", "fail to send CDR", "File size does not match",
+                "CGF Not enable", "File upload failed", "Close CDR upload")),
+        }
+        lab.dump(out / "ftp.json", evidence)
+        if not evidence["successful_exports"] or evidence["http_503"] or evidence["transfer_errors"]:
+            raise RuntimeError("Missing or failed FTP export evidence; retaining the lab")
     if not report.observation(result):
         raise RuntimeError("Invalid measurement; retaining the lab")
     if row["fault"] == "none" and not result["passed"]:
@@ -100,7 +116,7 @@ def trial(args, row):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("suite", choices=["pod", "ab", "smf-control"])
+    p.add_argument("suite", choices=["pod", "ab", *CONTROLS])
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--images", type=Path)
     p.add_argument("--upstream", type=Path)
@@ -116,11 +132,11 @@ def main():
         help="Remove only the new, identity-checked lab created by each completed trial",
     )
     a = p.parse_args()
-    if a.suite == "smf-control" and a.inject:
+    if a.suite in CONTROLS and a.inject:
         p.error("Diagnostic controls cannot inject faults")
-    if a.suite != "smf-control" and not a.inject:
+    if a.suite not in CONTROLS and not a.inject:
         p.error("Pod and A/B suites require --inject")
-    if a.suite in ("ab", "smf-control") and not a.upstream:
+    if a.suite in ("ab", *CONTROLS) and not a.upstream:
         p.error("--upstream required")
     a.output = a.output.resolve()
     a.output.mkdir(parents=True)

@@ -219,6 +219,21 @@ def pins_for(root):
     return pins
 
 
+def locked_ftp_build(source, binary):
+    """Apply only the project's FTP serialization fix to a disposable CHF copy."""
+    patch = ROOT / "ha/contributions/chf-project-snapshot.patch"
+    with tempfile.TemporaryDirectory(prefix="p4-chf-") as folder:
+        copy = Path(folder) / "chf"
+        shutil.copytree(source, copy, ignore=shutil.ignore_patterns(".git"))
+        run("git", "apply", "--include=internal/cgf/cgf.go", patch, cwd=copy)
+        file = Path("internal/cgf/cgf.go")
+        if sha(copy / file) == sha(source / file):
+            raise RuntimeError("CHF serialization patch was not applied")
+        run("env", "CGO_ENABLED=0", "go", "build", "-trimpath", "-mod=readonly",
+            "-o", binary, "./cmd", cwd=copy)
+        return sha(copy / file)
+
+
 def upstream_build(path, commit, out):
     if not re.fullmatch("[0-9a-f]{40}", commit):
         raise RuntimeError("Supply full official free5GC superproject commit")
@@ -324,7 +339,20 @@ def fresh(a):
             build = tempfile.TemporaryDirectory(dir=K8 / "runtime")
             bins = Path(build.name) / "upstream-bin"
             pins = upstream_build(a.upstream.resolve(), a.upstream_commit, bins)
+        ftp_control = getattr(a, "ftp_control", False)
+        if ftp_control and getattr(a, "diagnostic_no_ftp", False):
+            raise ValueError("FTP control requires export enabled")
+        if ftp_control and a.variant == "baseline":
+            original = sha(bins / "chf")
+            patched = locked_ftp_build(a.upstream.resolve() / "NFs/chf", bins / "chf")
         prov = provenance(a.variant, images, bins, pins)
+        if ftp_control:
+            prov["ftp_control"] = True
+            prov["scope"] = "FTP-enabled diagnostic pair with serialized CHF uploads"
+            if a.variant == "baseline":
+                prov["original_chf_sha256"] = original
+                prov["patched_cgf_source_sha256"] = patched
+                prov["chf_patch_sha256"] = sha(ROOT / "ha/contributions/chf-project-snapshot.patch")
         if a.variant == "baseline":
             prov["upstream_superproject"] = a.upstream_commit
         else:
@@ -364,6 +392,7 @@ def fresh(a):
                 "python3",
                 HERE / "baseline.py",
                 *(["--diagnostic-no-ftp"] if diagnostic else []),
+                *(["--ftp-control"] if ftp_control else []),
                 "--bins",
                 bins,
                 "--payload",
@@ -377,10 +406,11 @@ def fresh(a):
                 is not True
             ):
                 raise RuntimeError("Failed " + gate)
-        if diagnostic:
+        if diagnostic or ftp_control:
             [cfg] = (payload / "files").glob("*/chfCfg.yaml")
             live = kub("exec", "chf-0", "--", "cat", "/free5gc/config/chfcfg.yaml")
-            if live.strip() != cfg.read_text().strip() or "  cgf:\n    enable: false\n" not in live:
+            expected = "true" if ftp_control else "false"
+            if live.strip() != cfg.read_text().strip() or f"  cgf:\n    enable: {expected}\n" not in live:
                 raise RuntimeError("Live CHF diagnostic configuration mismatch")
             prov["staged_chf_sha256"] = sha(cfg)
         record(out, prov, payload)

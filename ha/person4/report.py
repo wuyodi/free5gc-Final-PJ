@@ -298,6 +298,8 @@ def verify_design(rs, rounds):
         errors.append("One or more no-fault controls failed")
     ab = [r for r in rs if r.get("fault") in ("none", "container")]
     provs = [r.get("provenance", {}) for r in ab]
+    if any(p.get("ftp_control") for p in provs):
+        errors.append("Diagnostic CHF build with FTP enabled; excluded from formal A/B")
     if any(p.get("diagnostic_no_ftp") for p in provs):
         errors.append("Diagnostic run with FTP export disabled; excluded from formal A/B")
     if ab:

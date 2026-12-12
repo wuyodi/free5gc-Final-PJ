@@ -62,3 +62,11 @@ class Diagnostics(unittest.TestCase):
             if "args" in config:
                 found[config["ipam"]["rangeStart"]] = config["args"]["cni"]["mac"]
         self.assertEqual(found, {f"10.204.0.{i}": f"02:00:0a:cc:00:{i:02x}" for i in (8, 9, 19)})
+
+    def test_ftp_control_is_separate(self):
+        rows = suite.cases("ftp-control", 1)
+        self.assertEqual([r["variant"] for r in rows], ["baseline", "ha"])
+        self.assertTrue(all(r["fault"] == "none" and r["target"] == "smf" for r in rows))
+        for row in rows:
+            row["provenance"] = {"ftp_control": True}
+        self.assertTrue(any("Diagnostic CHF" in e for e in report.verify_design(rows, 1)))

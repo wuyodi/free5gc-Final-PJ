@@ -404,11 +404,14 @@ def main():
     p.add_argument("--payload", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--diagnostic-no-ftp", action="store_true")
+    p.add_argument("--ftp-control", action="store_true")
     a = p.parse_args()
     r = {
         "passed": False,
         "scope": "single VM; all 10 official NF binaries; one DB; no N2 relay or HA overlays; common lab config/runtime; not official stock deployment tooling",
     }
+    if a.ftp_control:
+        r["scope"] = "Diagnostic baseline with serialized CHF FTP uploads and nine original NFs"
     try:
         if a.output.exists():
             raise RuntimeError("Output exists")

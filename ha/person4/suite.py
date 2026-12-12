@@ -79,7 +79,9 @@ def trial(args, row):
             upstream=args.upstream,
             upstream_commit=args.upstream_commit,
             diagnostic_no_ftp=args.suite == "smf-control",
-            ftp_control=args.suite == "ftp-control",
+            ftp_control=args.suite in ("ftp-control", "patched-ab"),
+            patched_ab=args.suite == "patched-ab",
+            network_cache=args.network_cache,
             split_target=row["target"] if args.suite in SPLIT else None,
         )
     )
@@ -106,7 +108,7 @@ def trial(args, row):
         if e.code not in (0, 1):
             raise
     result = json.loads((out / "probe/result.json").read_text())
-    if args.suite in SPLIT or args.suite in CONTROLS or not result["passed"]:
+    if args.suite in (*SPLIT, *CONTROLS, "patched-ab") or not result["passed"]:
         # Save lab logs before recycling. Collection errors cannot change a verdict.
         names = {"amf", "smf", "chf", "ue2", "gnb", row["target"]}
         if args.suite in SPLIT:
@@ -118,11 +120,11 @@ def trial(args, row):
             except (subprocess.SubprocessError, OSError) as exc:
                 logs = "Log collection failed: " + str(exc)
             (out / (name + ".log")).write_text(logs)
-    if args.suite == "ftp-control":
+    if args.suite in ("ftp-control", "patched-ab"):
         log = (out / "chf.log").read_text()
         evidence = ftp_evidence(log)
         lab.dump(out / "ftp.json", evidence)
-        if not evidence["passed"]:
+        if row["fault"] == "none" and not evidence["passed"]:
             raise RuntimeError("Missing or failed FTP export evidence; retaining the lab")
     if not report.observation(result):
         raise RuntimeError("Invalid measurement; retaining the lab")
@@ -134,9 +136,10 @@ def trial(args, row):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("suite", choices=["pod", "ab", *CONTROLS, *SPLIT])
+    p.add_argument("suite", choices=["pod", "ab", "patched-ab", *CONTROLS, *SPLIT])
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--images", type=Path)
+    p.add_argument("--network-cache", type=Path, help="Optional docker save archive of the two pinned network images")
     p.add_argument("--upstream", type=Path)
     p.add_argument(
         "--upstream-commit", default="780b3f35373c8d68853a1fda6b14a58ec88bb46e"
@@ -154,7 +157,7 @@ def main():
         p.error("Diagnostic controls cannot inject faults")
     if a.suite not in CONTROLS and not a.inject:
         p.error("Pod and A/B suites require --inject")
-    if a.suite in ("ab", *CONTROLS) and not a.upstream:
+    if a.suite in ("ab", "patched-ab", *CONTROLS) and not a.upstream:
         p.error("--upstream required")
     a.output = a.output.resolve()
     a.output.mkdir(parents=True)
@@ -166,8 +169,10 @@ def main():
             result = trial(a, row)
             results.append(result)
             row["service_passed"] = result["passed"]
-            if a.suite == "ab" and len(results) % 12 == 0:
-                errors = report.verify_design(results, len(results) // 12)
+            if a.suite == "patched-ab":
+                lab.dump(a.output / f"progress-{len(results):02}.json", status)
+            if a.suite in ("ab", "patched-ab") and len(results) % 12 == 0:
+                errors = report.verify_design(results, len(results) // 12, patched=a.suite == "patched-ab")
                 if errors:
                     raise RuntimeError(str(errors))
         status["completed"] = True

@@ -346,9 +346,13 @@ def fresh(a):
             original = sha(bins / "chf")
             patched = locked_ftp_build(a.upstream.resolve() / "NFs/chf", bins / "chf")
         prov = provenance(a.variant, images, bins, pins)
+        if getattr(a, "patched_ab", False):
+            if not ftp_control:
+                raise ValueError("Patched comparison requires FTP checks")
+            prov["patched_ab"] = True
         if ftp_control:
             prov["ftp_control"] = True
-            prov["scope"] = "FTP-enabled diagnostic pair with serialized CHF uploads"
+            prov["scope"] = "FTP-enabled diagnostic comparison with serialized CHF uploads"
             if a.variant == "baseline":
                 prov["original_chf_sha256"] = original
                 prov["patched_cgf_source_sha256"] = patched
@@ -373,6 +377,13 @@ def fresh(a):
         dump(out / "build.json", prov)
         run("bash", K8 / "bootstrap.sh")
         lab_ready()
+        cache = getattr(a, "network_cache", None)
+        if cache:
+            prov["network_cache_sha256"] = sha(cache)
+            with cache.open("rb") as stream:
+                subprocess.run(["docker", "exec", "-i", NODE, "ctr", "-n", "k8s.io",
+                                "images", "import", "--platform", "linux/amd64", "-"],
+                               stdin=stream, check=True, timeout=150, stdout=subprocess.DEVNULL)
         run("bash", K8 / "network.sh")
         prov["lab_uid"] = json.loads(
             kub("get", "namespace", "free5gc-ha", "-o", "json")

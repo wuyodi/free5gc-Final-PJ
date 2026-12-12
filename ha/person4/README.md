@@ -112,3 +112,11 @@ python3 ha/person4/suite.py split-upf --inject --recycle-created --output ~/p4-s
 ```
 
 在同一 kind 節點分開部署主備 Pod，沿用單機檔案鎖。刪除持鎖主 Pod，要求原備援 Pod 接手，保留其 UID 與容器。relay 使用 kind 容器內的網路命名空間，僅對 ha-core 橋上的 relay 至 AMF SCTP 連線保留來源 IP，核對刪除前後兩個 socket 的 inode 與連線紀錄。UPF 各用獨立的次要網路介面與 IPAM 租約（.238 和 .239），持鎖者把 net1 改為服務位址 .8 與固定 MAC。Multus 的原始註解仍是租約位址，探測程式讀取實際介面。只驗證單次整 Pod 刪除，不涵蓋同 Pod 容器重啟、跨機接手或網路分割。判定仍要求兩 UE 有界回覆間隔小於一秒、原 Session 持續、UE2 重建與最後雙 UE 通訊。
+
+### FTP-enabled patched comparison
+
+Use `suite.py patched-ab` with the same arguments as `ab` in a fresh output directory.
+The baseline builds CHF with the upload lock in a temporary checkout. Both variants
+keep FTP enabled. Each control requires successful exports for both UEs.
+Use `report.py report --patched-ab` on that directory alone. Only
+`patched_ab_complete` can be true for this comparison. The original A/B remains separate.

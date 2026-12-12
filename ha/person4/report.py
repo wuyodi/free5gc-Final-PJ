@@ -290,7 +290,7 @@ def observation(r):
     return bool(prov.get("payload_sha256") and prov.get("lab_uid"))
 
 
-def verify_design(rs, rounds):
+def verify_design(rs, rounds, patched=False):
     expected = {
         (r["round"], r["target"], r["fault"], r["variant"]) for r in plan(rounds)
     }
@@ -318,7 +318,23 @@ def verify_design(rs, rounds):
         errors.append("One or more no-fault controls failed")
     ab = [r for r in rs if r.get("fault") in ("none", "container")]
     provs = [r.get("provenance", {}) for r in ab]
-    if any(p.get("ftp_control") for p in provs):
+    if patched:
+        if any(p.get("patched_ab") is not True or p.get("ftp_control") is not True
+               or p.get("split_target") for p in provs):
+            errors.append("Mixed or missing patched comparison provenance")
+        for variant in ("baseline", "ha"):
+            subset = [p for p in provs if p.get("variant") == variant]
+            keys = ["staged_chf_sha256", "chf_patch_sha256"]
+            if variant == "baseline":
+                keys.extend(["original_chf_sha256", "patched_cgf_source_sha256"])
+                if any(p.get("original_chf_sha256") == p.get("binary_sha256", {}).get("chf") for p in subset):
+                    errors.append("Baseline CHF unchanged")
+            for key in keys:
+                if subset and (len({p.get(key) for p in subset}) != 1 or not subset[0].get(key)):
+                    errors.append("Inconsistent patched evidence: " + key)
+        if len({p.get("network_cache_sha256") for p in provs}) > 1:
+            errors.append("Mixed network caches")
+    elif any(p.get("ftp_control") or p.get("patched_ab") for p in provs):
         errors.append("Diagnostic CHF build with FTP enabled; excluded from formal A/B")
     if any(p.get("diagnostic_no_ftp") for p in provs):
         errors.append("Diagnostic run with FTP export disabled; excluded from formal A/B")
@@ -488,12 +504,21 @@ def generate(a):
                         validated=db_valid(trial, ue),
                     )
                 )
+    patched = getattr(a, "patched_ab", False)
     diagnostics = []
     formal = []
     for r in rs:
         prov = r.get("provenance", {})
         split = prov.get("split_target")
-        if split or prov.get("ftp_control") or prov.get("diagnostic_no_ftp"):
+        if patched:
+            if not prov.get("patched_ab"):
+                issues.append("Unexpected non-comparison result: " + r["_source"])
+                continue
+            ftp = load(a.input.resolve() / Path(r["_source"]).parents[1] / "ftp.json")
+            if r["fault"] == "none" and not ftp.get("passed"):
+                issues.append("Control missing successful FTP evidence: " + r["_source"])
+            formal.append(r)
+        elif split or prov.get("ftp_control") or prov.get("diagnostic_no_ftp") or prov.get("patched_ab"):
             diagnostics.append(dict(
                 source=r["_source"], variant=r.get("variant"),
                 mode=("Separate Pods: " + split if split else
@@ -503,7 +528,7 @@ def generate(a):
         else:
             formal.append(r)
     rs = formal
-    errors = issues + verify_design(rs, a.rounds)
+    errors = issues + verify_design(rs, a.rounds, patched=patched)
     detail = metric_rows(rs)
     summary = groups(rs)
     csvwrite(
@@ -587,7 +612,9 @@ def generate(a):
         "planned_ab_cases": len(plan(a.rounds)),
         "measurement_results": len(rs),
         "diagnostics": diagnostics,
-        "ab_complete": not errors,
+        "ab_complete": not patched and not errors,
+        "patched_ab_complete": patched and not errors,
+        "patched_ab": patched,
         "blockers": errors,
         "database": dbs,
     }
@@ -618,11 +645,11 @@ def generate(a):
         return "—" if x is None else str(x)
 
     lines = [
-        "# Person 4 — 實驗結果",
+        "# Person 4 — CHF 修補版 A/B（基準組 CHF 已修改，FTP 開啟）" if patched else "# Person 4 — 實驗結果",
         "",
         f"實際讀取 {len(rs)} 份 NF 探測結果；預計 A/B {len(plan(a.rounds))} 組。",
         "",
-        f'**完整 A/B 驗收：{"完成" if not errors else "尚未完成"}**',
+        f'**{"修補版比較" if patched else "完整 A/B 驗收"}：{"完成" if not errors else "尚未完成"}**',
         "",
         *["- " + e for e in errors],
         "",
@@ -686,6 +713,7 @@ def main():
     q.add_argument("--output", type=Path, required=True)
     q = s.add_parser("report")
     q.add_argument("--rounds", type=int, default=5, choices=range(1, 21))
+    q.add_argument("--patched-ab", action="store_true")
     q.add_argument("--input", type=Path, required=True)
     q.add_argument("--output", type=Path, required=True)
     a = p.parse_args()

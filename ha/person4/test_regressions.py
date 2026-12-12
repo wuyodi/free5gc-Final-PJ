@@ -173,6 +173,15 @@ class Safety(unittest.TestCase):
                 },
             )
         self.assertEqual(report.verify_design(rows, 1), [])
+        modified = json.loads(json.dumps(rows))
+        for row in modified:
+            row["provenance"].update(patched_ab=True, ftp_control=True,
+                original_chf_sha256="0"*64, patched_cgf_source_sha256="1"*64,
+                staged_chf_sha256="2"*64)
+        self.assertFalse(report.verify_design(modified, 1, patched=True))
+        self.assertTrue(report.verify_design(modified, 1))
+        modified[0]["provenance"].pop("patched_ab")
+        self.assertTrue(report.verify_design(modified, 1, patched=True))
         self.assertTrue(report.verify_design(rows + [rows[0]], 1))
         rows[1]["provenance"]["lab_uid"] = "0"
         self.assertTrue(report.verify_design(rows, 1))

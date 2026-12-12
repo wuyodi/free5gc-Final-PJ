@@ -63,6 +63,11 @@ class SplitTests(unittest.TestCase):
             with patch.object(ha_ownership.t, "run", side_effect=["waiting 1", "owner 1"]):
                 self.assertEqual(ha_ownership.owner("relay", True), "backup")
 
+    def test_host_network_has_no_multus_metadata(self):
+        pod = {"metadata": {}, "spec": {"hostNetwork": True}}
+        self.assertIsNone(probe.secondary_mac(pod, "10.204.0.19"))
+        self.assertEqual(probe.ips(pod), [])
+
     def test_cases(self):
         for target in ("upf", "relay"):
             [r] = suite.cases("split-" + target, 1)

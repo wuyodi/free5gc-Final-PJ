@@ -82,7 +82,7 @@ def pod(n):
 
 
 def ips(p):
-    raw = p["metadata"]["annotations"].get("k8s.v1.cni.cncf.io/network-status", "[]")
+    raw = p["metadata"].get("annotations", {}).get("k8s.v1.cni.cncf.io/network-status", "[]")
     return sorted(
         {
             ip
@@ -94,7 +94,7 @@ def ips(p):
 
 
 def secondary_mac(p, ip):
-    raw = p["metadata"]["annotations"].get("k8s.v1.cni.cncf.io/network-status", "[]")
+    raw = p["metadata"].get("annotations", {}).get("k8s.v1.cni.cncf.io/network-status", "[]")
     return next((n.get("mac") for n in json.loads(raw)
                  if not n.get("default") and ip in n.get("ips", [])), None)
 

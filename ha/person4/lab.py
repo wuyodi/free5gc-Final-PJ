@@ -275,6 +275,16 @@ def provenance(variant, images, binaries, pins):
     }
 
 
+def disable_staged_ftp(payload):
+    """Change only the staged CHF gateway setting for diagnostic runs."""
+    [path] = (payload / "files").glob("*/chfCfg.yaml")
+    text = path.read_text()
+    key = "  cgf:\n    enable: true\n"
+    if text.count(key) != 1:
+        raise RuntimeError("Unexpected CHF gateway configuration")
+    path.write_text(text.replace(key, "  cgf:\n    enable: false\n"))
+
+
 def fresh(a):
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -323,6 +333,9 @@ def fresh(a):
             )
         if a.variant == "ha":
             prov["relay_sha256"] = sha(bins / "n2relay")
+        diagnostic = getattr(a, "diagnostic_no_ftp", False)
+        if diagnostic:
+            prov["diagnostic_no_ftp"] = True
         dump(out / "build.json", prov)
         run("bash", K8 / "bootstrap.sh")
         lab_ready()
@@ -336,6 +349,8 @@ def fresh(a):
         payload = K8 / "runtime" / ("person4-" + str(time.time_ns()))
         if a.variant == "ha":
             run("python3", K8 / "prepare.py", "--output", payload)
+            if diagnostic:
+                disable_staged_ftp(payload)
             run(
                 "python3",
                 K8 / "deploy.py",
@@ -348,6 +363,7 @@ def fresh(a):
             run(
                 "python3",
                 HERE / "baseline.py",
+                *(["--diagnostic-no-ftp"] if diagnostic else []),
                 "--bins",
                 bins,
                 "--payload",
@@ -361,6 +377,12 @@ def fresh(a):
                 is not True
             ):
                 raise RuntimeError("Failed " + gate)
+        if diagnostic:
+            [cfg] = (payload / "files").glob("*/chfCfg.yaml")
+            live = kub("exec", "chf-0", "--", "cat", "/free5gc/config/chfcfg.yaml")
+            if live.strip() != cfg.read_text().strip() or "  cgf:\n    enable: false\n" not in live:
+                raise RuntimeError("Live CHF diagnostic configuration mismatch")
+            prov["staged_chf_sha256"] = sha(cfg)
         record(out, prov, payload)
         shutil.rmtree(payload)  # Payload was copied into the dedicated node.
         state["passed"] = True

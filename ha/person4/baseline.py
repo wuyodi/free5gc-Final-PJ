@@ -226,7 +226,7 @@ def stage_payload(target, bins):
     return values, images
 
 
-def deploy(target, bins, result):
+def deploy(target, bins, result, diagnostic_no_ftp=False):
     lab.lab_ready()
     if json.loads(lab.kub("get", "statefulsets", "-o", "json"))["items"]:
         raise RuntimeError("Existing workloads: refused")
@@ -239,6 +239,8 @@ def deploy(target, bins, result):
         'test ! -d /opt/cndifp/state || test -z "$(ls -A /opt/cndifp/state)"',
     )
     values, images = stage_payload(target, bins)
+    if diagnostic_no_ftp:
+        lab.disable_staged_ftp(target)
     for tag, image in images.items():
         lab.run("docker", "tag", image, tag)
     archive = subprocess.Popen(["docker", "save", *images], stdout=subprocess.PIPE)
@@ -401,6 +403,7 @@ def main():
     p.add_argument("--bins", type=Path, required=True)
     p.add_argument("--payload", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--diagnostic-no-ftp", action="store_true")
     a = p.parse_args()
     r = {
         "passed": False,
@@ -409,7 +412,7 @@ def main():
     try:
         if a.output.exists():
             raise RuntimeError("Output exists")
-        deploy(a.payload.resolve(), a.bins.resolve(), r)
+        deploy(a.payload.resolve(), a.bins.resolve(), r, a.diagnostic_no_ftp)
     except Exception as e:
         r["passed"] = False
         r["error"] = str(e)

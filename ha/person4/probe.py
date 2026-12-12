@@ -115,11 +115,23 @@ def exec_ue(n, *cmd):
     return lab.kub("exec", n + "-0", "--", *cmd)
 
 
+def current_session(n):
+    return session(exec_ue(n, "./nr-cli", UES[n], "-e", "ps-list"))
+
+
 def sessions():
-    return {
-        n: session(exec_ue(n, "./nr-cli", imsi, "-e", "ps-list"))
-        for n, imsi in UES.items()
-    }
+    return {n: current_session(n) for n in UES}
+
+
+def final_sessions(initial):
+    # One absent session must not invalidate the other UE's observation.
+    observed = {}
+    for n in UES:
+        try:
+            observed[n] = current_session(n)
+        except (ValueError, subprocess.CalledProcessError):
+            observed[n] = None
+    return observed["ue"] == initial["ue"], observed["ue2"] is not None
 
 
 def ping(n, count=3):
@@ -489,10 +501,7 @@ def measure(a, r, out):
             r["final_ping"][n] = ping(n, 5)
         except subprocess.CalledProcessError:
             r["final_ping"][n] = False
-    try:
-        r["other_session_preserved"] = sessions()["ue"] == initial["ue"]
-    except (ValueError, subprocess.CalledProcessError):
-        pass
+    r["other_session_preserved"], r["replacement_session_active"] = final_sessions(initial)
     r["completed"] = bool(
         set(r["traffic"]) == set(UES)
         and all(v["valid"] for v in r["traffic"].values())
@@ -502,7 +511,8 @@ def measure(a, r, out):
         try:
             t.snapshot(2)
             r["checkpoint_ready"] = True
-        except (RuntimeError, subprocess.CalledProcessError, ValueError):
+        except (RuntimeError, subprocess.CalledProcessError, ValueError) as exc:
+            r["checkpoint_error"] = str(exc)
             r["checkpoint_ready"] = False
     r["endpoint_passed"] = bool(
         after
@@ -530,6 +540,7 @@ def measure(a, r, out):
         and r["release"]["replacement_established"]
         and all(r["final_ping"].values())
         and r["other_session_preserved"]
+        and r["replacement_session_active"]
     )
     r["passed"] = r["service_passed"]
 

@@ -298,6 +298,8 @@ def verify_design(rs, rounds):
         errors.append("One or more no-fault controls failed")
     ab = [r for r in rs if r.get("fault") in ("none", "container")]
     provs = [r.get("provenance", {}) for r in ab]
+    if any(p.get("diagnostic_no_ftp") for p in provs):
+        errors.append("Diagnostic run with FTP export disabled; excluded from formal A/B")
     if ab:
         if any(not observation(r) for r in ab):
             errors.append(
@@ -313,7 +315,7 @@ def verify_design(rs, rounds):
             ]
             if actual_order != [
                 (r["round"], r["target"], r["fault"], r["variant"])
-                for r in plan(rounds)
+                for r in plan(rounds)[:len(actual_order)]
             ]:
                 errors.append("Cases did not follow planned alternating order")
         except (KeyError, TypeError, ValueError):

@@ -55,7 +55,3 @@ From the repository root, run:
 
 The active SMF reports Ready through `/readyz`. The standby pod stays
 Running and reports unready while it waits to take over.
-## Single-VM SMF/N4 process validation
-
-The updated SMF image and [process-recovery measurements](smf-process-ha.md)
-cover established-session recovery on one VM. AMF/N2 and UPF remain unchanged.

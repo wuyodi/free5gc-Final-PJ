@@ -14,7 +14,7 @@ free5gc_helm_values:
       sset:
         enabled: true
         setId: smf-set.example.net
-        image: registry.example.net/smf:ha-integration
+        image: registry.example.net/smf:process-ha-ed5c575
         backupN4Address: 10.100.50.245
         externalN4VIP: 10.100.50.242
         podLocalVIP: true

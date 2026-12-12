@@ -10,10 +10,13 @@ import lab
 import report
 
 
+SPLIT = ("split-relay", "split-upf")
 CONTROLS = ("smf-control", "ftp-control")
 
 
 def cases(name, rounds):
+    if name in SPLIT:
+        return [dict(round=1, target=name[6:], variant="ha", fault="pod", run_id=name)]
     if name in CONTROLS:
         return [
             dict(round=1, target="smf", variant=v, fault="none", run_id=name + "-" + v)
@@ -77,6 +80,7 @@ def trial(args, row):
             upstream_commit=args.upstream_commit,
             diagnostic_no_ftp=args.suite == "smf-control",
             ftp_control=args.suite == "ftp-control",
+            split_target=row["target"] if args.suite in SPLIT else None,
         )
     )
     prov = json.loads((deployment / "provenance.json").read_text())
@@ -102,9 +106,12 @@ def trial(args, row):
         if e.code not in (0, 1):
             raise
     result = json.loads((out / "probe/result.json").read_text())
-    if args.suite in CONTROLS or not result["passed"]:
+    if args.suite in SPLIT or args.suite in CONTROLS or not result["passed"]:
         # Save lab logs before recycling. Collection errors cannot change a verdict.
-        for name in sorted({"amf", "smf", "chf", "ue2", "gnb", row["target"]}):
+        names = {"amf", "smf", "chf", "ue2", "gnb", row["target"]}
+        if args.suite in SPLIT:
+            names.add(row["target"] + "-standby")
+        for name in sorted(names):
             try:
                 logs = lab.kub("logs", name + "-0", "--all-containers=true",
                                "--prefix", "--timestamps", "--limit-bytes=1048576")
@@ -127,7 +134,7 @@ def trial(args, row):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("suite", choices=["pod", "ab", *CONTROLS])
+    p.add_argument("suite", choices=["pod", "ab", *CONTROLS, *SPLIT])
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--images", type=Path)
     p.add_argument("--upstream", type=Path)
@@ -170,7 +177,7 @@ def main():
         raise
     finally:
         lab.dump(a.output / "suite.json", status)
-    if a.suite == "pod" and not status["all_services_passed"]:
+    if a.suite in ("pod", *SPLIT) and not status["all_services_passed"]:
         raise SystemExit(1)
 
 

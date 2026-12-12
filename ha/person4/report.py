@@ -472,10 +472,12 @@ def generate(a):
     formal = []
     for r in rs:
         prov = r.get("provenance", {})
-        if prov.get("ftp_control") or prov.get("diagnostic_no_ftp"):
+        split = prov.get("split_target")
+        if split or prov.get("ftp_control") or prov.get("diagnostic_no_ftp"):
             diagnostics.append(dict(
                 source=r["_source"], variant=r.get("variant"),
-                mode="FTP enabled, patched CHF" if prov.get("ftp_control") else "FTP disabled",
+                mode=("Separate Pods: " + split if split else
+                      "FTP enabled, patched CHF" if prov.get("ftp_control") else "FTP disabled"),
                 service=r.get("passed"), completed=r.get("completed"),
             ))
         else:

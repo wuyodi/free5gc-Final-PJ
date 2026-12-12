@@ -176,9 +176,47 @@ def wait_until(fn, seconds=90):
     return None
 
 
+def slot_name(nf, slot, split):
+    return nf + ("-standby" if nf == split and slot == "backup" else "")
+
+
+def split_address(target, slot):
+    if target == "relay":
+        output = lab.read("docker", "exec", lab.NODE, "ip", "-o", "-4", "addr", "show", "dev", "ha-core")
+        return re.findall(r"inet (10\.204\.0\.19)/32\b", output)
+    output = lab.kub("exec", slot_name(target, slot, target) + "-0", "-c", slot,
+                     "--", "ip", "-4", "addr", "show", "dev", "net1")
+    return re.findall(r"inet (10\.204\.0\.8)/24\b", output)
+
+
+def retained_sockets():
+    """Check that both processes hold the same two established SCTP sockets."""
+    from n2_partition import associations
+    from relay_takeover import SOCKETS
+
+    records = associations(lab.kub("exec", "relay-0", "-c", "active", "--", "cat", "/proc/net/sctp/assocs"))
+    inodes = {row[1] for row in records}
+    if len(inodes) != 2:
+        return None
+    for slot in ("active", "backup"):
+        fds = lab.kub("exec", slot_name("relay", slot, "relay") + "-0",
+                      "-c", slot, "--", "sh", "-ec", SOCKETS)
+        if not inodes <= set(re.findall(r"socket:\[(\d+)\]", fds)):
+            return None
+    return records
+
+
 def check_versions(prov, variant):
     # Full stack provenance, not just a target binary; validate all core NF mounts.
+    split = prov.get("split_target")
     names = set(lab.NF)
+    if split:
+        for slot in ("active", "backup"):
+            item = pod(slot_name(split, slot, split))
+            if not ready(item) or set(slots(item)) != {slot}:
+                raise RuntimeError("Split slot unavailable: " + slot)
+            if bool(item["spec"].get("hostNetwork")) != (split == "relay"):
+                raise RuntimeError("Unexpected network isolation for " + slot)
     actual = {}
     for n in sorted(names):
         name = n
@@ -190,12 +228,12 @@ def check_versions(prov, variant):
             if variant == "ha" and n in ("amf", "smf", "upf")
             else {"active"}
         )
-        if {c["name"] for c in p["spec"]["containers"]} != expected:
+        if {c["name"] for c in p["spec"]["containers"]} != ({"active"} if n == split else expected):
             raise RuntimeError("Unexpected layout: " + name)
         actual[n] = {}
         for slot in sorted(expected):
             value = lab.kub(
-                "exec", name + "-0", "-c", slot, "--", "sha256sum", "./" + n
+                "exec", slot_name(name, slot, split) + "-0", "-c", slot, "--", "sha256sum", "./" + n
             ).split()[0]
             if value != prov["binary_sha256"][n]:
                 raise RuntimeError("Binary hash mismatch: " + name + "/" + slot)
@@ -208,18 +246,20 @@ def check_versions(prov, variant):
     wanted = set(lab.NF) | {"db", "ue", "ue2", "webui", "gnb"}
     if variant == "ha":
         wanted |= {"db2", "db3", "relay"}
+    if split:
+        wanted.add(split + "-standby")
     if names != wanted:
         raise RuntimeError("Unexpected trial topology")
     if variant == "ha":
         from ha_ownership import owner
 
         for n in ("amf", "smf", "upf", "relay"):
-            owner(n)
+            owner(n, split=n == split)
     if variant == "ha":
         for slot in ("active", "backup"):
             if (
                 lab.kub(
-                    "exec", "relay-0", "-c", slot, "--", "sha256sum", "/free5gc/n2relay"
+                    "exec", slot_name("relay", slot, split) + "-0", "-c", slot, "--", "sha256sum", "/free5gc/n2relay"
                 ).split()[0]
                 != prov["relay_sha256"]
             ):
@@ -227,11 +267,11 @@ def check_versions(prov, variant):
     return actual
 
 
-def observed_owner(target):
+def observed_owner(target, split=False):
     from ha_ownership import owner
 
     try:
-        return owner(target)
+        return owner(target, split=True) if split else owner(target)
     except RuntimeError:
         return None
 
@@ -263,7 +303,10 @@ def measure(a, r, out):
         raise RuntimeError("Baseline traffic/identity gate failed; no fault injected")
     before = pod(a.target)
     uid = before["metadata"]["uid"]
-    addr = ips(before)
+    split = prov.get("split_target")
+    if split and (a.target != split or a.fault != "pod" or variant != "ha"):
+        raise RuntimeError("Split lab requires its matching whole-Pod case")
+    addr = split_address(split, "active") if split else ips(before)
     if addr != [
         "10.204.0."
         + {"amf": "18", "smf": "2", "upf": "8", "upf2": "9", "relay": "19"}[a.target]
@@ -280,7 +323,14 @@ def measure(a, r, out):
     import takeover as t
 
     active = "active"
-    if "backup" in slots(before):
+    if split:
+        if observed_owner(split, True) != "active":
+            raise RuntimeError("Refusing to delete a non-owner Pod")
+        if split == "relay":
+            r["sockets_before"] = wait_until(retained_sockets, 10)
+            if not r["sockets_before"]:
+                raise RuntimeError("Relay standby did not retain both sockets")
+    elif "backup" in slots(before):
         from ha_ownership import owner
 
         active = owner(a.target)
@@ -356,6 +406,8 @@ def measure(a, r, out):
             raise RuntimeError("Target changed before injection")
         if any(p.poll() is not None for p in processes.values()):
             raise RuntimeError("Probe exited early; no fault injected")
+        if split and observed_owner(split, True) != "active":
+            raise RuntimeError("Split owner changed before injection")
         if a.inject:
             epoch = time.time()
             r["fault_at_epoch"] = epoch
@@ -407,7 +459,10 @@ def measure(a, r, out):
     after = wait_until(recovered, 90)
     r["target_ready"] = bool(after)
     r["pod_uid_after"] = after["metadata"]["uid"] if after else None
-    r["endpoint_after"] = ips(after) if after else []
+    if split and after:
+        r["endpoint_after"] = split_address(split, "backup")
+    else:
+        r["endpoint_after"] = ips(after) if after else []
     r["mac_after"] = secondary_mac(after, addr[0]) if after else None
     r["same_fixed_ip"] = r["endpoint_after"] == addr
     r["endpoint_reachable"] = False
@@ -471,7 +526,10 @@ def measure(a, r, out):
         )
     )
     if variant == "ha" and after:
-        r["owner_after"] = wait_until(lambda: observed_owner(a.target), 12)
+        r["owner_after"] = wait_until(lambda: observed_owner(a.target, bool(split)), 12)
+        if split == "relay":
+            r["sockets_after"] = wait_until(retained_sockets, 10)
+            r["socket_pair_preserved"] = r["sockets_before"] == r["sockets_after"]
     logs = {n: lab.kub("logs", n + "-0", "--since-time", since) for n in UES}
     r["unexpected_events"] = {n: {e: logs[n].count(e) for e in EVENTS} for n in UES}
     try:
@@ -532,6 +590,8 @@ def measure(a, r, out):
         r["completed"]
         and r["endpoint_passed"]
         and r["peer_containers_preserved"]
+        and (not split or r.get("owner_after") == "backup")
+        and (split != "relay" or r.get("socket_pair_preserved"))
         and (variant != "ha" or (r.get("owner_after") and r.get("checkpoint_ready")))
         and r["sessions_preserved"]
         and not any(

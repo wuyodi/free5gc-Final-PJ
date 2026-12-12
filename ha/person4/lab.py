@@ -364,6 +364,12 @@ def fresh(a):
         diagnostic = getattr(a, "diagnostic_no_ftp", False)
         if diagnostic:
             prov["diagnostic_no_ftp"] = True
+        split = getattr(a, "split_target", None)
+        if split:
+            if a.variant != "ha" or split not in ("upf", "relay"):
+                raise ValueError("Invalid split experiment")
+            prov["split_target"] = split
+            prov["scope"] = "Single-node split Pod diagnostic: " + split
         dump(out / "build.json", prov)
         run("bash", K8 / "bootstrap.sh")
         lab_ready()
@@ -377,6 +383,10 @@ def fresh(a):
         payload = K8 / "runtime" / ("person4-" + str(time.time_ns()))
         if a.variant == "ha":
             run("python3", K8 / "prepare.py", "--output", payload)
+            if split:
+                sys.path.insert(0, str(K8))
+                from split_slots import configure
+                configure(payload, split)
             if diagnostic:
                 disable_staged_ftp(payload)
             run(

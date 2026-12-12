@@ -4,5 +4,16 @@ set -eu
 echo 'UPF HA waiting for local owner'
 exec flock --no-fork --exclusive /ha-upf/owner.lock /bin/sh -ec '
     echo "UPF HA owner acquired"
+    # Only the lock holder can claim the service IP and advertise the common MAC.
+    if [ -n "${P4_SLOT_IP:-}" ]; then
+        case "$P4_SLOT_IP" in 10.204.0.238|10.204.0.239) ;; *) exit 1 ;; esac
+        ip link set net1 down
+        ip addr del "$P4_SLOT_IP/24" dev net1
+        ip link set net1 address 02:00:0a:cc:00:08
+        ip link set net1 up
+        ip addr add 10.204.0.8/24 dev net1
+        # Teach the bridge the new port before PFCP setup.
+        ping -I net1 -c 1 -W 1 10.204.0.1
+    fi
     exec /bin/sh /ha-upf-entrypoint.sh "$@"
 ' sh "$@"

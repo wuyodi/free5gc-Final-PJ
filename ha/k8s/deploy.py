@@ -71,19 +71,34 @@ def deploy(payload, result):
             wait_for(lambda: all(s.get("ready") for s in takeover.pod(name)["status"].get("containerStatuses", []))
                      and bool(takeover.pod(name)["status"].get("containerStatuses")), name + " containers")
 
+    split = values.get("splitTarget")
+    if split and (split not in ("relay", "upf") or takeover.NODE != "cndifp-p4-control-plane"):
+        raise RuntimeError("Requires dedicated P4 cluster")
     stage(["db", "db2", "db3"])
     db_replica.mongo = lambda member, script: takeover.run("exec", member + "-0", "--", "mongo", "--quiet", "--eval", script).strip()
     db_replica.initialize()
     stage(["nrf"])
     wait_for(lambda: takeover.run("exec", "nrf-0", "--", "nc", "-z", "10.204.0.10", "8000") == "", "NRF SBI")
-    stage([n for n in values["workloads"] if n not in selected and n not in ("relay", "gnb", "ue")])
+    stage([n for n in values["workloads"] if n not in selected and n not in ("relay", "gnb", "ue", "relay-standby", "upf-standby")])
+    if split == "upf":
+        wait_for(lambda: owner("upf") == "active", "primary UPF holds lock")
+        stage(["upf-standby"])
+        wait_for(lambda: owner("upf", True) == "active", "separate UPF standby")
     for nf in ("amf", "smf"):
         wait_for(lambda: owners_ready(nf), nf + " single owner and standby")
     if any(c["name"] == "backup" for c in values["workloads"]["upf"]["containers"]):
         wait_for(lambda: owner("upf") in ("active", "backup"), "UPF single fenced owner")
+    if split == "relay":
+        # This network is inside the disposable kind node, never the VM host.
+        subprocess.run(["docker", "exec", takeover.NODE, "ip", "addr", "add",
+                        "10.204.0.19/32", "dev", "ha-core"], check=True)
     stage(["relay"])
     relay_ha = len(values["workloads"]["relay"]["containers"]) == 2
-    if relay_ha:
+    if split == "relay":
+        wait_for(lambda: "N2 HA listening at" in takeover.run("logs", "relay-0", "-c", "active"),
+                 "primary relay SCTP listener")
+        stage(["relay-standby"])
+    elif relay_ha:
         wait_for(lambda: any("N2 HA listening at" in takeover.run("logs", "relay-0", "-c", slot) for slot in ("active", "backup")), "relay HA SCTP listener")
     else:
         wait_for(lambda: "N2 relay listening at" in takeover.run("logs", "relay-0"), "relay SCTP listener")
@@ -91,7 +106,9 @@ def deploy(payload, result):
     takeover.run("wait", "--for=condition=complete", "job/seed", "--timeout=50s")
     stage(["gnb"])
     wait_for(lambda: "NG Setup procedure is successful" in takeover.run("logs", "gnb-0"), "NG Setup")
-    if relay_ha:
+    if split == "relay":
+        wait_for(lambda: owner("relay", True) == "active", "separate relay standby")
+    elif relay_ha:
         wait_for(lambda: owner("relay") in ("active", "backup"), "relay single socket owner")
     stage(["ue"])
     wait_for(lambda: bool(takeover.snapshot()), "UE registration and checkpoint")

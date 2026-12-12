@@ -1,0 +1,65 @@
+# Set the registry and network values for images built from the pinned sources.
+# Label two workers smf-ha-role=smf and the surviving core node smf-ha-role=core.
+# Set the inventory work_node to the core node that hosts the MongoDB local volume.
+smf_ha_integration_enabled: true
+free5gc_helm_values:
+  global:
+    userPlaneArchitecture: single
+    uesubnet: 10.60.0.0/17
+    smf:
+      multus:
+        enabled: true
+        n4if:
+          ipAddress: 10.100.50.244
+      sset:
+        enabled: true
+        setId: smf-set.example.net
+        image: registry.example.net/smf:process-ha-ed5c575
+        backupN4Address: 10.100.50.245
+        externalN4VIP: 10.100.50.242
+        podLocalVIP: true
+        takeoverEnterpriseId: 4242 # Use your assigned enterprise ID outside the lab.
+        eagerTakeover:
+          enabled: true
+          concurrency: 16
+        sharedNfInstanceId: 8f0a0f7a-4718-4d16-b8ea-2b93a84cec68
+        mongoSecretName: smf-mongo
+        mongoDatabase: free5gc_smf_ha
+        activeSetTimers:
+          leaseDuration: 5s
+          renewDeadline: 3s
+          retryPeriod: 500ms
+    upf:
+      multus:
+        enabled: true
+  free5gc-smf:
+    smf:
+      nodeSelector:
+        smf-ha-role: smf
+  free5gc-amf:
+    amf:
+      image:
+        name: registry.example.net/amf
+        tag: ha-integration
+      nodeSelector:
+        smf-ha-role: core
+  free5gc-nrf:
+    nrf:
+      nodeSelector:
+        smf-ha-role: core
+  mongodb:
+    nodeSelector:
+      smf-ha-role: core
+  free5gc-upf:
+    upf:
+      nodeSelector:
+        smf-ha-role: core
+      image:
+        name: registry.example.net/upf
+        tag: ha-integration
+      configuration:
+        dnnList:
+          - dnn: internet
+            cidr: 10.60.0.0/16
+            # Keep this reserved subnet out of the SMF's UE address pool.
+            ueIPv4Pool: 10.60.128.0/17

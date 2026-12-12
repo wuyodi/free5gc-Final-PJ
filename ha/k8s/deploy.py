@@ -92,6 +92,14 @@ def deploy(payload, result):
         # This network is inside the disposable kind node, never the VM host.
         subprocess.run(["docker", "exec", takeover.NODE, "ip", "addr", "add",
                         "10.204.0.19/32", "dev", "ha-core"], check=True)
+        # kind masquerades non-Pod destinations. Preserve the configured peer
+        # identity only for this single internal NGAP connection.
+        subprocess.run(["docker", "exec", takeover.NODE, "ip", "route", "add",
+                        "10.204.0.18/32", "dev", "ha-core", "src", "10.204.0.19"], check=True)
+        subprocess.run(["docker", "exec", takeover.NODE, "iptables", "-t", "nat",
+                        "-I", "POSTROUTING", "1", "-o", "ha-core", "-s", "10.204.0.19/32",
+                        "-d", "10.204.0.18/32", "-p", "sctp", "--dport", "38412",
+                        "-j", "ACCEPT"], check=True)
     stage(["relay"])
     relay_ha = len(values["workloads"]["relay"]["containers"]) == 2
     if split == "relay":

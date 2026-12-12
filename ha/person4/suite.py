@@ -48,6 +48,23 @@ def recycle(prov):
         (lab.K8 / "runtime" / name).unlink(missing_ok=True)
 
 
+def ftp_evidence(log):
+    counts = {ue: log.count("SendCDR success: " + imsi)
+              for ue, imsi in probe.UES.items()}
+    errors = sum(log.count(marker) for marker in (
+        "List entries error", "fail to send CDR", "File size does not match",
+        "CGF Not enable", "File upload failed", "Close CDR upload",
+        "FTP Re-Login", "Login FTP server fail", "Faile to ping FTP server"))
+    busy = log.count("| 503 |")
+    return {
+        "exports_by_ue": counts,
+        "successful_exports": sum(counts.values()),
+        "http_503": busy,
+        "transfer_errors": errors,
+        "passed": all(counts.values()) and not busy and not errors,
+    }
+
+
 def trial(args, row):
     out = args.output / row["run_id"]
     deployment = out / "deployment"
@@ -96,15 +113,9 @@ def trial(args, row):
             (out / (name + ".log")).write_text(logs)
     if args.suite == "ftp-control":
         log = (out / "chf.log").read_text()
-        evidence = {
-            "successful_exports": log.count("SendCDR success:"),
-            "http_503": log.count("| 503 |"),
-            "transfer_errors": sum(log.count(s) for s in (
-                "List entries error", "fail to send CDR", "File size does not match",
-                "CGF Not enable", "File upload failed", "Close CDR upload")),
-        }
+        evidence = ftp_evidence(log)
         lab.dump(out / "ftp.json", evidence)
-        if not evidence["successful_exports"] or evidence["http_503"] or evidence["transfer_errors"]:
+        if not evidence["passed"]:
             raise RuntimeError("Missing or failed FTP export evidence; retaining the lab")
     if not report.observation(result):
         raise RuntimeError("Invalid measurement; retaining the lab")

@@ -70,3 +70,23 @@ class Diagnostics(unittest.TestCase):
         for row in rows:
             row["provenance"] = {"ftp_control": True}
         self.assertTrue(any("Diagnostic CHF" in e for e in report.verify_design(rows, 1)))
+
+    def test_exports_required_for_each_ue(self):
+        first, second = ["SendCDR success: " + imsi + "\n" for imsi in probe.UES.values()]
+        self.assertFalse(suite.ftp_evidence(first * 5)["passed"])
+        self.assertTrue(suite.ftp_evidence(first + second)["passed"])
+        for error in ("| 503 |", "CGF Not enable", "List entries error"):
+            self.assertFalse(suite.ftp_evidence(first + second + error)["passed"])
+
+    def test_diagnostics_excluded_from_report_totals(self):
+        import json
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            row = dict(round=1, target="smf", fault="none", variant="baseline",
+                       provenance={"ftp_control": True})
+            (root / "result.json").write_text(json.dumps(row))
+            report.generate(lab.argparse.Namespace(input=root, output=root / "report", rounds=5))
+            state = json.loads((root / "report/status.json").read_text())
+            self.assertEqual(state["measurement_results"], 0)
+            self.assertEqual(len(state["diagnostics"]), 1)
+            self.assertFalse(state["ab_complete"])

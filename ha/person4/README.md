@@ -88,3 +88,15 @@ python3 ha/person4/report.py report --rounds 5 --input /tmp/p4-results --output 
 ```
 
 報告目錄須不存在。無資料時會產生未完成標示，產檔成功不代表驗收成功。核對 status.json、每輪 JSON 與各項失敗原因。歷史結果、smoke、單元測試和正式 A/B 應存放在不同目錄。若只要重建此次報表，將 --input 改為 ha/person4/evidence。
+
+## CHF 診斷
+
+在空白且通過預檢的專用 VM 使用以下指令。每次使用新的輸出目錄。兩個模式均使用兩個 UE，各部署一次 baseline 和 HA，沒有故障注入。每個成功案例會回收該案建立的叢集。失敗時先保留實驗環境及證據。
+
+```bash
+export PATH="$HOME/.local/p4/go/bin:$PATH"
+python3 ha/person4/suite.py ftp-control --recycle-created --upstream ~/p4-upstream --output ~/p4-ftp-control
+python3 ha/person4/suite.py smf-control --recycle-created --upstream ~/p4-upstream --output ~/p4-ftp-disabled
+```
+
+ftp-control 保留 FTP 匯出，baseline 僅在暫存副本套用既有 CHF 連線鎖修正。其餘九個 NF 維持原版。每個案例的 ftp.json 紀錄各 UE 的 CHF 匯出成功訊息、503 和傳輸錯誤。此紀錄無法替代帳務端獨立核對。smf-control 僅關閉兩組的 FTP 匯出，保留計費處理。報表會分列這兩組診斷。正式 ab 仍使用未修改的上游原版，不得混入任一診斷結果。

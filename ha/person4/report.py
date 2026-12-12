@@ -468,6 +468,19 @@ def generate(a):
                         validated=db_valid(trial, ue),
                     )
                 )
+    diagnostics = []
+    formal = []
+    for r in rs:
+        prov = r.get("provenance", {})
+        if prov.get("ftp_control") or prov.get("diagnostic_no_ftp"):
+            diagnostics.append(dict(
+                source=r["_source"], variant=r.get("variant"),
+                mode="FTP enabled, patched CHF" if prov.get("ftp_control") else "FTP disabled",
+                service=r.get("passed"), completed=r.get("completed"),
+            ))
+        else:
+            formal.append(r)
+    rs = formal
     errors = issues + verify_design(rs, a.rounds)
     detail = metric_rows(rs)
     summary = groups(rs)
@@ -551,6 +564,7 @@ def generate(a):
     status = {
         "planned_ab_cases": len(plan(a.rounds)),
         "measurement_results": len(rs),
+        "diagnostics": diagnostics,
         "ab_complete": not errors,
         "blockers": errors,
         "database": dbs,
@@ -590,6 +604,14 @@ def generate(a):
         "",
         *["- " + e for e in errors],
         "",
+    ]
+    if diagnostics:
+        lines += [
+            "## 診斷結果（獨立列示，未計入 A/B）", "",
+            *[f"- {d['mode']} / {d['variant']} / service={d['service']} / {d['source']}"
+              for d in diagnostics], "",
+        ]
+    lines += [
         "## NF 結果",
         "",
         "![實測丟包率](packet-loss.svg)",

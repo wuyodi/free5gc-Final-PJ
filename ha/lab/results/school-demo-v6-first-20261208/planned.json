@@ -1,0 +1,62 @@
+{
+  "passed": false,
+  "scope": "normal owner container termination; two UEs; same Pod and live relay; not permanent scale-in",
+  "amf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 112.785,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.059,
+        "rtt_max_ms": 8.095,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 118.901,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.111,
+        "rtt_max_ms": 7.799,
+        "all_received": true
+      }
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    },
+    "passed": true,
+    "signal": "SIGTERM",
+    "fault_command_window": [
+      50533.141559786,
+      50533.199983631
+    ],
+    "normal_exit": true
+  },
+  "error": "Command '['/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/tools/kubectl', '--kubeconfig', '/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/runtime/kubeconfig', '-n', 'free5gc-ha', 'exec', 'smf-0', '-c', 'backup', '--', 'sh', '-c', 'test ! -e /ha-smf/dirty']' returned non-zero exit status 1.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 32.045,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

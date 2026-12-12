@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "isolated Linux loopback two-leg SCTP descriptor transfer; not deployed relay HA",
+  "source_sha256": {
+    "internal/n2relay/handoff_linux.go": "1e4fe2b9d06c57afb9316dfc8afa1a366131a8f5aefca96475faef42bd2389af",
+    "internal/n2relay/handoff_linux_test.go": "c1944f24c9c579452101551ee99c10e2ac40b72c8cbe9af842fd16ca5b297ea5"
+  },
+  "command": "GOMODCACHE=/home/user/go/pkg/mod GOCACHE=/tmp/cndifp-review-cache go test -race ./internal/n2relay -count=3",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t1.743s\n",
+  "verified": [
+    "SCM_RIGHTS transfers two connected IPv4 SCTP sockets and NG Setup request/response",
+    "received descriptor inode matches original and FD_CLOEXEC is set",
+    "releasing received FD references leaves original socket alive",
+    "independent owner creates SCTP sockets after exec and transfers them over inherited Unix control channel",
+    "owner forwards both directions then is verified killed by SIGKILL",
+    "replacement forwards both directions on same two associations without reconnect",
+    "rejects non-SCTP descriptors, missing/excess rights, short header, wrong version, length mismatch, oversized packet without pipe FD leaks",
+    "rejects aliased socket pair and wrong/missing/oversized setup state"
+  ],
+  "remaining": [
+    "connect handoff to production relay",
+    "ACK/versioned registry and fencing with unique reader",
+    "active/backup lifecycle and standby reconstruction",
+    "pending-message failure boundaries and backend reconnect state updates",
+    "live free5GC two-UE failover acceptance"
+  ],
+  "limits": [
+    "same-host descriptor retention cannot survive loss of every holder or network namespace",
+    "current production relay remains unchanged"
+  ]
+}

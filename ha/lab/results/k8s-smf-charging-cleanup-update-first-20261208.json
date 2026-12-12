@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "scope": "planned same-node SMF Pod update, v3 to v3, existing two Sessions; not dirty failover",
+  "candidate_sha256": "9ca8dcd62c415f0df50dec3d8eadc361da5322662d3938b1f3e479641f3ac5bd",
+  "before_checkpoint_version": 3,
+  "before_journal_records": 159,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 120.979,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.159,
+      "rtt_max_ms": 17.45,
+      "all_received": true
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 119.893,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.171,
+      "rtt_max_ms": 13.638,
+      "all_received": true
+    }
+  },
+  "observed_checkpoint_recovery_ms": 3658.227,
+  "new_pod": true,
+  "fixed_endpoint_preserved": true,
+  "peers_preserved": true,
+  "restored": true,
+  "amf_refs_preserved": true,
+  "nas_counts_preserved": true,
+  "smf_identities_preserved": true,
+  "unexpected_ue_events": {
+    "ue": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    },
+    "ue2": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    }
+  },
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "after_checkpoint_version": 3,
+  "mounted_candidate_verified": true,
+  "journal_records": 0,
+  "journal_count_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 41.375,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

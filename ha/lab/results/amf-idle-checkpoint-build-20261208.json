@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "command": "go test -race ./internal/context ./internal/ngap ./internal/gmm",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/context\t6.155s\nok  \tgithub.com/free5gc/amf/internal/ngap\t7.173s\nok  \tgithub.com/free5gc/amf/internal/gmm\t2.305s\n",
+  "scope": "checkpoint v4 mixed connected/idle roundtrip, invalid idle state refusal, existing v3 load, context/NGAP/GMM regressions",
+  "amf_sha256": "c9bf2521bfcdc2e4a655f4ef1aa94ee8cdc55810d8b2dffcec2e447ae0f348b1"
+}

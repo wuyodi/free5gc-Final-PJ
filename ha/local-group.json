@@ -1,0 +1,5 @@
+{
+  "upf": ["./bin/upf", "-c", "./config/upfcfg.yaml"],
+  "smf": ["./bin/smf", "-c", "./config/smfcfg.yaml", "-u", "./config/uerouting.yaml"],
+  "amf": ["./bin/amf", "-c", "./config/amfcfg.yaml"]
+}

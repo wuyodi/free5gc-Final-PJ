@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "started": "2026-12-08T13:06:15.814463+00:00",
+  "scope": "single VM, two UEs; AMF/SMF graceful handoff, UPF and relay owner faults; each stage includes post-fault control operation; not complete proposal certification",
+  "stages": [
+    {
+      "name": "planned",
+      "passed": true,
+      "exit_code": 0,
+      "result": "planned.json"
+    },
+    {
+      "name": "upf_two_ue",
+      "passed": true,
+      "exit_code": 0,
+      "result": "upf_two_ue.json"
+    },
+    {
+      "name": "relay_takeover",
+      "passed": true,
+      "exit_code": 0,
+      "result": "relay_takeover.json"
+    }
+  ],
+  "finished": "2026-12-08T13:09:01.193022+00:00"
+}

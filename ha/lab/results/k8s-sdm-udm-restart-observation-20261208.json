@@ -1,0 +1,10 @@
+{
+  "scope": "interpretation of k8s-sdm-udm-restart-second-20261208.json; no additional injection",
+  "functional_passed": true,
+  "observed_delete_responses": [
+    204,
+    204
+  ],
+  "http_404_exercised": false,
+  "note": "Original test result retained as failed because its required HTTP 404 was not observed. UDM restart alone did not reproduce missing subscription; historical leak cause remains unconfirmed."
+}

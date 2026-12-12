@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "confirmed SMF user-plane deactivation prerequisite for idle checkpoints; not deployed",
+  "command": "go test -race ./internal/context ./internal/ngap ./internal/gmm",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/context\t(cached)\nok  \tgithub.com/free5gc/amf/internal/ngap\t7.074s\nok  \tgithub.com/free5gc/amf/internal/gmm\t(cached)\n",
+  "cases": [
+    "200 accepted",
+    "204 accepted",
+    "403 rejected",
+    "500 rejected",
+    "uncertain callback not settled",
+    "released connection cannot reactivate",
+    "stale release cannot affect replacement connection"
+  ],
+  "earlier_failures": [
+    "second run: removed logger field still referenced by panic handler; reference corrected",
+    "third run: fixture returns 200 for unsupported 400/503 configuration; switched to fixture-supported 403/500 error responses"
+  ]
+}

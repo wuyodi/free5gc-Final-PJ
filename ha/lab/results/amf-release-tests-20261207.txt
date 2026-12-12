@@ -1,0 +1,44 @@
+Final verification (2026-12-07). AMF HA schema 3; release mode opt-in.
+
+release-amf-verified.log
+ok  	github.com/free5gc/amf/internal/context	(cached)
+ok  	github.com/free5gc/amf/internal/gmm	2.900s
+ok  	github.com/free5gc/amf/internal/nas	1.236s
+ok  	github.com/free5gc/amf/internal/nas/nas_security	3.208s
+ok  	github.com/free5gc/amf/internal/nas/testing	(cached)
+ok  	github.com/free5gc/amf/internal/ngap	8.931s
+ok  	github.com/free5gc/amf/internal/ngap/convert	(cached)
+ok  	github.com/free5gc/amf/internal/ngap/message	1.120s
+ok  	github.com/free5gc/amf/internal/ngap/service	1.101s
+?   	github.com/free5gc/amf/internal/ngap/testing	[no test files]
+ok  	github.com/free5gc/amf/internal/sbi	1.085s
+ok  	github.com/free5gc/amf/internal/sbi/consumer	1.196s
+ok  	github.com/free5gc/amf/internal/sbi/processor	1.436s
+?   	github.com/free5gc/amf/internal/sbi/processor/notifier	[no test files]
+ok  	github.com/free5gc/amf/pkg/service	1.171s
+
+release-smf-final-tests.log
+ok  	github.com/free5gc/smf/internal/sbi	1.165s
+ok  	github.com/free5gc/smf/internal/sbi/consumer	(cached)
+ok  	github.com/free5gc/smf/internal/sbi/processor	(cached)
+
+release-python-tests.log
+........
+----------------------------------------------------------------------
+Ran 8 tests in 1.588s
+
+OK
+
+Earlier attempts: existing TestTimerStartAndStop expected 3 expiries after 350 ms but observed 2 under load; context rerun passed. Race detector exposed activeHA publication vs timer callback; fixed with atomic.Pointer before final verification.
+
+Final lab state: backup owns AMF endpoint; restarted former active logs HA waiting for local ownership.
+PING 10.203.0.1 (10.203.0.1) from 10.60.0.2 uesimtun0: 56(84) bytes of data.
+64 bytes from 10.203.0.1: icmp_seq=1 ttl=63 time=2.51 ms
+64 bytes from 10.203.0.1: icmp_seq=2 ttl=63 time=2.04 ms
+64 bytes from 10.203.0.1: icmp_seq=3 ttl=63 time=1.20 ms
+64 bytes from 10.203.0.1: icmp_seq=4 ttl=63 time=2.10 ms
+64 bytes from 10.203.0.1: icmp_seq=5 ttl=63 time=1.70 ms
+
+--- 10.203.0.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4017ms
+rtt min/avg/max/mdev = 1.200/1.909/2.505/0.437 ms

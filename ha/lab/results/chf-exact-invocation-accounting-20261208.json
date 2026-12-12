@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "scope": "real CHF processor, Mongo account ledger and dropped HTTP response in one CHF process; not full SMF-to-CHF deployment",
+  "source_sha256": {
+    "internal/sbi/processor/charging_response_loss_test.go": "5054497aa1929e0f018021269f3588af923f359be7e011fa5d315d937b3e8348",
+    "internal/sbi/processor/charging_requests.go": "06742a81459994d4101266c09f676c892c720915fdd6218e72f7f83a00e95cdb",
+    "internal/sbi/processor/charging_helpers_test.go": "eb9a37857c42dc8be0d7289d94093dafba3bed682c8fe8061b678eb6bea36a45",
+    "internal/charging/accounts.go": "ca3c32d18cabe33dcaef49e90cdaddb9df6e69cb2b5075c3a8a933d48e5728d3",
+    "internal/charging/requests.go": "bd645aded246cdb91007214db0b357300047a5650a7b60e30bcd8fbff543f9c1"
+  },
+  "mongo": {
+    "container_id": "5249fb34a9ca100a8279721517b8e7fe7108c9f8f7eeb467906c03fb6df46319",
+    "image_id": "sha256:db616c3ceb0a82837d8ad6382ee93aff4fae89f9b7ad37b3e6c07f35f1559345",
+    "published_address": "127.0.0.1:32768",
+    "isolated_database_prefix": "chf_test_",
+    "version": "6.0.3",
+    "test_databases_cleaned": true,
+    "owned_container_removed": true
+  },
+  "checks": {
+    "lost_http_and_account_reply_repeat": 3,
+    "operations": [
+      "update",
+      "release"
+    ],
+    "balance_before": 100,
+    "balance_after_first_and_replay": 60,
+    "http_calls": 2,
+    "debit_calls": 1,
+    "cdr_writer_calls": 1,
+    "cdr_volume": 40,
+    "full_processor_top_level_pass": 50,
+    "full_processor_skips": 0
+  },
+  "log_sha256": {
+    "cndifp-chf-exact-replay.log": "574f85ad317d8d0399d806da74c95a0bd05b3630f06ca7aaf21bb5e4ee9c4206",
+    "cndifp-chf-replay-full.log": "ed4d8c0a00236d31fc3d2a2f556bf4c8b52ff6c17e803e7d14f116f20c2ee218"
+  },
+  "limits": [
+    "CHF was not restarted; its in-memory invocation cache remained available.",
+    "CDR output was captured in a test writer; FTP durability not tested.",
+    "Real production router/authentication and SMF binary are not part of this fixture."
+  ]
+}

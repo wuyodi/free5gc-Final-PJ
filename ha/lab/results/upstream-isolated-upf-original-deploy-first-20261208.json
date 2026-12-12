@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "isolated namespace and network, pristine single UPF target with unchanged HA AMF/SMF peers; same stale-device cleanup wrapper",
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

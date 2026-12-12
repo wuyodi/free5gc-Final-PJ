@@ -1,0 +1,538 @@
+{
+  "passed": false,
+  "scope": "single VM UE population and low-rate concurrent ICMP; not saturation capacity or NF horizontal scaling",
+  "fault_takeovers_requested": true,
+  "total": 16,
+  "enrollment": [
+    {
+      "ue": "ue3",
+      "observed_add_seconds": 6.224
+    },
+    {
+      "ue": "ue4",
+      "observed_add_seconds": 6.122
+    },
+    {
+      "ue": "ue5",
+      "observed_add_seconds": 6.08
+    },
+    {
+      "ue": "ue6",
+      "observed_add_seconds": 6.013
+    },
+    {
+      "ue": "ue7",
+      "observed_add_seconds": 5.966
+    },
+    {
+      "ue": "ue8",
+      "observed_add_seconds": 6.097
+    },
+    {
+      "ue": "ue9",
+      "observed_add_seconds": 6.091
+    },
+    {
+      "ue": "ue10",
+      "observed_add_seconds": 5.955
+    },
+    {
+      "ue": "ue11",
+      "observed_add_seconds": 6.063
+    },
+    {
+      "ue": "ue12",
+      "observed_add_seconds": 6.097
+    },
+    {
+      "ue": "ue13",
+      "observed_add_seconds": 5.81
+    },
+    {
+      "ue": "ue14",
+      "observed_add_seconds": 6.228
+    },
+    {
+      "ue": "ue15",
+      "observed_add_seconds": 6.233
+    },
+    {
+      "ue": "ue16",
+      "observed_add_seconds": 5.894
+    }
+  ],
+  "cleanup_pending": true,
+  "distinct_resources": {
+    "ip": true,
+    "teid": true,
+    "cp_seid": true,
+    "up_seid": true,
+    "pdr": true,
+    "far": true,
+    "qer": true,
+    "charging_id": true
+  },
+  "sdm_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "serialized_smf_payload_bytes": 361769,
+  "baseline_sessions_preserved": true,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 120.635,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.609,
+      "rtt_max_ms": 21.431,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 120.635
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 112.542,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.775,
+      "rtt_max_ms": 10.789,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 112.542
+    },
+    "ue3": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 112.143,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.878,
+      "rtt_max_ms": 30.06,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 112.143
+    },
+    "ue4": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 124.378,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.663,
+      "rtt_max_ms": 16.671,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 124.378
+    },
+    "ue5": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 115.373,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.599,
+      "rtt_max_ms": 15.872,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 115.373
+    },
+    "ue6": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 114.92,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.577,
+      "rtt_max_ms": 16.701,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 114.92
+    },
+    "ue7": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 125.45,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.588,
+      "rtt_max_ms": 22.462,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 125.45
+    },
+    "ue8": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 122.977,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.556,
+      "rtt_max_ms": 22.994,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 122.977
+    },
+    "ue9": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 120.381,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.62,
+      "rtt_max_ms": 21.211,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 120.381
+    },
+    "ue10": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 156.961,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.769,
+      "rtt_max_ms": 57.89,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 156.961
+    },
+    "ue11": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 113.639,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.653,
+      "rtt_max_ms": 13.646,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 113.639
+    },
+    "ue12": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 119.972,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.668,
+      "rtt_max_ms": 21.646,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 119.972
+    },
+    "ue13": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 117.47,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.749,
+      "rtt_max_ms": 21.316,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 117.47
+    },
+    "ue14": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 116.154,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.483,
+      "rtt_max_ms": 9.879,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 116.154
+    },
+    "ue15": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 120.992,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.737,
+      "rtt_max_ms": 21.58,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 120.992
+    },
+    "ue16": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 113.697,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.572,
+      "rtt_max_ms": 8.698,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 113.697
+    }
+  },
+  "traffic_passed": true,
+  "takeovers": {
+    "amf": {
+      "victim": "backup",
+      "survivor": "active",
+      "restored": true,
+      "traffic": {
+        "ue": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 115.238,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 2.242,
+          "rtt_max_ms": 145.476,
+          "all_received": true
+        },
+        "ue2": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 117.739,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.629,
+          "rtt_max_ms": 13.802,
+          "all_received": true
+        },
+        "ue3": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 121.495,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.599,
+          "rtt_max_ms": 17.114,
+          "all_received": true
+        },
+        "ue4": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 112.583,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.666,
+          "rtt_max_ms": 20.026,
+          "all_received": true
+        },
+        "ue5": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 116.638,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.702,
+          "rtt_max_ms": 23.07,
+          "all_received": true
+        },
+        "ue6": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 115.534,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.573,
+          "rtt_max_ms": 22.631,
+          "all_received": true
+        },
+        "ue7": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 115.556,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.558,
+          "rtt_max_ms": 15.019,
+          "all_received": true
+        },
+        "ue8": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 131.904,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.647,
+          "rtt_max_ms": 23.056,
+          "all_received": true
+        },
+        "ue9": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 125.686,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.907,
+          "rtt_max_ms": 35.897,
+          "all_received": true
+        },
+        "ue10": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 119.019,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.607,
+          "rtt_max_ms": 15.882,
+          "all_received": true
+        },
+        "ue11": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 114.308,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.572,
+          "rtt_max_ms": 22.148,
+          "all_received": true
+        },
+        "ue12": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 114.896,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.555,
+          "rtt_max_ms": 18.403,
+          "all_received": true
+        },
+        "ue13": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 114.019,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.636,
+          "rtt_max_ms": 8.273,
+          "all_received": true
+        },
+        "ue14": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 125.56,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.583,
+          "rtt_max_ms": 21.032,
+          "all_received": true
+        },
+        "ue15": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 109.71,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.513,
+          "rtt_max_ms": 6.325,
+          "all_received": true
+        },
+        "ue16": {
+          "reply_window_bounded": true,
+          "max_observed_reply_gap_ms": 120.084,
+          "max_consecutive_missing_replies": 0,
+          "rtt_avg_ms": 1.674,
+          "rtt_max_ms": 25.412,
+          "all_received": true
+        }
+      },
+      "all_received": true,
+      "same_pod": true,
+      "same_standby_container": true,
+      "victim_restarted_waiting": true,
+      "amf_refs_preserved": true,
+      "nas_counts_preserved": true,
+      "smf_identities_preserved": true,
+      "unexpected_ue_events": {
+        "ue": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue2": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue3": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue4": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue5": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue6": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue7": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue8": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue9": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue10": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue11": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue12": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue13": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue14": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue15": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        },
+        "ue16": {
+          "registration": 0,
+          "authentication": 0,
+          "session_establishment": 0,
+          "radio_failure": 0
+        }
+      },
+      "passed": true,
+      "signal": "SIGKILL",
+      "fault_command_window": [
+        37105.299549493,
+        37105.454977301
+      ],
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "peer_containers_preserved": true
+    }
+  },
+  "error": "checkpoint stayed dirty for 5 seconds; no further release issued",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 63.235,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

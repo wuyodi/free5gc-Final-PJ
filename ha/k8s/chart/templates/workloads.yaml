@@ -1,0 +1,23 @@
+{{- range $name, $spec := .Values.workloads }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $name }}
+spec:
+  serviceName: {{ $name }}
+  replicas: 1
+  updateStrategy:
+    type: OnDelete
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+      annotations:
+        k8s.v1.cni.cncf.io/networks: {{ $name | quote }}
+    spec:
+      {{- toYaml $spec | nindent 6 }}
+{{- end }}

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-08T11:07:05.183280+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "packet accounting: preserve chosen counter across clock boundary, coalesce simultaneous URR triggers into one report",
+  "supersedes_candidate": "gtp5g-current-counter-candidate-20261208.json",
+  "regression_before": "FAIL period=10 parity=0 cross=1 reported=17 remaining=1008\nFAIL period=10 parity=1 cross=1 reported=17 remaining=1008\nTraceback (most recent call last):\n  File \"/home/user/cndiFP/free5gc-Final-PJ/ha/contributions/gtp5g-counter/check_counter.py\", line 104, in <module>\n    check(parser.parse_args().source)\n  File \"/home/user/cndiFP/free5gc-Final-PJ/ha/contributions/gtp5g-counter/check_counter.py\", line 97, in check\n    subprocess.run([str(binary)], check=True)\n  File \"/usr/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/tmp/tmpbzszg9yr/counter']' returned non-zero exit status 1.\n",
+  "regression_after": "PASS: packet-triggered usage reports use and clear the current counter for both period phases and period zero\n",
+  "packet_before_summary": "=================================================================\n==660095==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000074 at pc 0x5cde8c84dd83 bp 0x7ffc3ee17e80 sp 0x7ffc3ee17e70\nWRITE of size 4 at 0x502000000074 thread T0\n    #0 0x5cde8c84dd82 in update_urr_counter_and_send_report /tmp/tmp0rmc584t/packet.c:219\n    #1 0x5cde8c84e777 in main /tmp/tmp0rmc584t/packet.c:295\n    #2 0x76bf8b629d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #3 0x76bf8b629e3f in __libc_start_main_impl ../csu/libc-start.c:392\n    #4 0x5cde8c84b3a4 in _start (/tmp/tmp0rmc584t/packet+0x63a4)\n\n0x502000000074 is located 0 bytes to the right of 4-byte region [0x502000000070,0x502000000074)\n",
+  "packet_after": "PASS: actual packet path, both period phases, crossing clock, combined threshold/quota, one report without duplicate accounting\n",
+  "build_log": "/tmp/cndifp-gtp5g-counter-second-build.log",
+  "candidate_module_sha256": "49840b5fbdaa196d5accf2a029ac98d08abea37d9b10bd98abb8695cc51fd73f",
+  "patch_clean_apply": true,
+  "artifact_sha256": {
+    "ha/contributions/gtp5g-counter/packet-counter-boundary.patch": "ad6d864a280700b636578060b78ffae814e625e439545b6d2de463eef78e02be",
+    "ha/contributions/gtp5g-counter/check_counter.py": "17ecc48c252f3d9d41573ea1c1adf0476644da45c93dfd61dfdcc1a2e8d41257",
+    "ha/contributions/gtp5g-counter/check_packet.py": "221e968a3b25b9bbc9d5acc1773f67aca8effdd2dd545d8163e8c18a7d4c01df",
+    "ha/contributions/gtp5g-counter/packet_fixture.c": "9d90c150b4de8425e28bea70735d07f8c4725297c64e6d0061596fa7503ee3bb"
+  },
+  "limits": [
+    "No live kernel replacement",
+    "No parallel CPU packet/query/reset test; existing synchronization remains unresolved",
+    "Existing query and deletion previous-counter semantics retained, not certified complete accounting",
+    "Combined trigger report verified at kernel fixture only; SMF maps usage triggers to one charging trigger, follow-up integration needed",
+    "Sanitizer fixture stubs kernel I/O and quota actions; no claim of kernel runtime safety"
+  ]
+}

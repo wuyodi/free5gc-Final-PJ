@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "independent recovery postflight; two newly established Sessions",
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "amf_ready": true,
+  "sessions": 2,
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "values_restored": true,
+  "extra_ue_pods_absent": true
+}

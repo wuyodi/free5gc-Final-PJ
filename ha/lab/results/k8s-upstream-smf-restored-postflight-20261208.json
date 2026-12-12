@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "independent postflight after upstream SMF compatibility experiment and planned HA restoration",
+  "amf_ready": true,
+  "sessions": 2,
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "upfs": [
+    "UPF2"
+  ],
+  "charging_refs_present": true,
+  "owners": {
+    "amf": "backup",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "relay_pair_held": {
+    "active": true,
+    "backup": true
+  },
+  "smf_binary_sha256": {
+    "active": "5d4d055a57bdbc649e010cf719167ca6c2505d8cce15b12d563feca1a61d708e",
+    "backup": "5d4d055a57bdbc649e010cf719167ca6c2505d8cce15b12d563feca1a61d708e"
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

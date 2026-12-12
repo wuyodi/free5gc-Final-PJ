@@ -1,0 +1,463 @@
+{
+  "passed": true,
+  "scope": "single VM; UPF restart restoration, sequential AMF/SMF takeover, then Mongo primary failure; intentional fresh UE during DB test",
+  "upf": {
+    "passed": true,
+    "started_at": "2026-12-07T17:47:56.555181+00:00",
+    "fault_at": "2026-12-07T17:47:57.561490+00:00",
+    "upf_process_restarted": true,
+    "ping_transmitted": 300,
+    "ping_received": 296,
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 520.546,
+    "max_consecutive_missing_replies": 4,
+    "rtt_avg_ms": 1.256,
+    "rtt_max_ms": 7.397,
+    "ue_ip_unchanged": true,
+    "session_references_preserved": true,
+    "nas_counts_unchanged": true,
+    "new_registration_attempts": 0,
+    "new_authentication_requests": 0,
+    "new_session_establishment_requests": 0,
+    "radio_link_failures": 0,
+    "gnb_sctp_connections": 0,
+    "upf_restoration_completed": true,
+    "post_recovery_ping": true,
+    "session_release_completed": true,
+    "functional_checks_passed": true,
+    "sampled_reply_gap_below_1s": true
+  },
+  "core": {
+    "passed": true,
+    "allocations": {
+      "distinct_resources": {
+        "ip": true,
+        "teid": true,
+        "cp_seid": true,
+        "up_seid": true,
+        "pdr": true,
+        "far": true,
+        "qer": true,
+        "charging_id": true
+      },
+      "original_identity_preserved": true,
+      "both_session_ping": true,
+      "original_remains_after_second_release": true,
+      "original_ping_after_second_release": true,
+      "passed": true
+    },
+    "amf_ready_after_second_release": true,
+    "amf_takeover": {
+      "ping_transmitted": 300,
+      "ping_received": 300,
+      "new_registration_attempts": 0,
+      "new_authentication_requests": 0,
+      "new_session_establishment_requests": 0,
+      "gnb_sctp_connections": 0,
+      "relay_backend_reconnected": true,
+      "session_release_completed": true,
+      "passed": true,
+      "started_at": "2026-12-07T17:49:06.553038+00:00",
+      "backup_rebound_existing_ue": true,
+      "ue_ip_unchanged": true,
+      "nas_counts_unchanged_at_takeover": true,
+      "nas_counts_unchanged_at_probe_end": true,
+      "status_subscriptions_preserved": true,
+      "session_references_preserved": true,
+      "previous_active_waiting": true,
+      "observed_rebind_ms": 343,
+      "scope": "single VM; stable PDU session; matched control/SIGKILL probe; polling and reply gaps are not outage latency",
+      "mode": "failover",
+      "fault_at": "2026-12-07T17:49:07.053721+00:00",
+      "radio_link_failures": 0,
+      "signal_losses": 0,
+      "service_requests": 0,
+      "radio_events": [],
+      "post_probe_radio_link_failures": 0,
+      "post_probe_registration_attempts": 0,
+      "post_probe_authentication_requests": 0,
+      "probe_completed_at": "2026-12-07T17:49:37.504584+00:00",
+      "release_radio_events": [
+        "ue-1  | [2026-12-07 17:49:38.708] [nas] [debug] Sending PDU Session Release Request for PSI[1]",
+        "ue-1  | [2026-12-07 17:49:38.735] [nas] [debug] PDU Session Release Command received"
+      ],
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 133.984,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.207,
+      "rtt_max_ms": 5.89,
+      "diagnostic_version": 2,
+      "scheduling": {
+        "sample_period_ms": 20,
+        "max_sample_gap_ms": 59.025,
+        "execution_gaps": [],
+        "clock_steps": []
+      },
+      "environment_stall_observed": false
+    },
+    "smf_takeover": {
+      "amf_checkpoint_ready_before": true,
+      "started_at": "2026-12-07T17:49:43.153859+00:00",
+      "victim": "free5gc-smf",
+      "survivor": "free5gc-smf-backup",
+      "fault_at": "2026-12-07T17:49:44.156536+00:00",
+      "ping_transmitted": 300,
+      "ping_received": 300,
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 127.186,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.237,
+      "rtt_max_ms": 5.935,
+      "backup_restored": true,
+      "association_resumed": true,
+      "new_association_setup": false,
+      "original_process_stopped": true,
+      "smf_session_preserved": true,
+      "amf_session_reference_unchanged": true,
+      "nas_counts_unchanged": true,
+      "ue_ip_unchanged": true,
+      "new_registration_attempts": 0,
+      "new_authentication_requests": 0,
+      "new_session_establishment_requests": 0,
+      "radio_link_failures": 0,
+      "original_session_released": true,
+      "replacement_session_established": true,
+      "smf_context_not_found": false,
+      "charging_release_completed": true,
+      "charging_http_errors": 0,
+      "replacement_ping": true,
+      "functional_checks_passed": true,
+      "scheduling": {
+        "sample_period_ms": 20,
+        "max_sample_gap_ms": 44.769,
+        "execution_gaps": [],
+        "clock_steps": []
+      },
+      "environment_stall_observed": false,
+      "passed": true
+    }
+  },
+  "database": {
+    "passed": true,
+    "primary_before": "db",
+    "observer": "db2",
+    "started_at": "2026-12-07T17:50:22.362299+00:00",
+    "fault_at_epoch_ms": 1796665822968.2568,
+    "primary_after": "db3:27017",
+    "observed_write_recovery_ms": 11111.743,
+    "existing_session_ping": true,
+    "unplanned_registration_attempts": 0,
+    "unplanned_session_establishments": 0,
+    "fresh_ue_ping": true,
+    "primary_still_down_during_checks": true,
+    "client_probes": [
+      {
+        "ok": true,
+        "index": 0,
+        "at": 1796665822510,
+        "primary": "db:27017"
+      },
+      {
+        "ok": true,
+        "index": 1,
+        "at": 1796665822714,
+        "primary": "db:27017"
+      },
+      {
+        "ok": true,
+        "index": 2,
+        "at": 1796665822919,
+        "primary": "db:27017"
+      },
+      {
+        "ok": false,
+        "index": 3,
+        "at": 1796665823123
+      },
+      {
+        "ok": true,
+        "index": 4,
+        "at": 1796665834080,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 5,
+        "at": 1796665834288,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 6,
+        "at": 1796665834493,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 7,
+        "at": 1796665834700,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 8,
+        "at": 1796665834906,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 9,
+        "at": 1796665835113,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 10,
+        "at": 1796665835318,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 11,
+        "at": 1796665835523,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 12,
+        "at": 1796665835727,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 13,
+        "at": 1796665835930,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 14,
+        "at": 1796665836136,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 15,
+        "at": 1796665836339,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 16,
+        "at": 1796665836543,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 17,
+        "at": 1796665836750,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 18,
+        "at": 1796665836954,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 19,
+        "at": 1796665837159,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 20,
+        "at": 1796665837366,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 21,
+        "at": 1796665837570,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 22,
+        "at": 1796665837777,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 23,
+        "at": 1796665837981,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 24,
+        "at": 1796665838186,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 25,
+        "at": 1796665838392,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 26,
+        "at": 1796665838596,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 27,
+        "at": 1796665838801,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 28,
+        "at": 1796665839004,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 29,
+        "at": 1796665839210,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 30,
+        "at": 1796665839414,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 31,
+        "at": 1796665839620,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 32,
+        "at": 1796665839825,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 33,
+        "at": 1796665840028,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 34,
+        "at": 1796665840233,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 35,
+        "at": 1796665840437,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 36,
+        "at": 1796665840641,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 37,
+        "at": 1796665840844,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 38,
+        "at": 1796665841048,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 39,
+        "at": 1796665841252,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 40,
+        "at": 1796665841456,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 41,
+        "at": 1796665841659,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 42,
+        "at": 1796665841865,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 43,
+        "at": 1796665842070,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 44,
+        "at": 1796665842275,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 45,
+        "at": 1796665842479,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 46,
+        "at": 1796665842683,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 47,
+        "at": 1796665842887,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 48,
+        "at": 1796665843092,
+        "primary": "db3:27017"
+      },
+      {
+        "ok": true,
+        "index": 49,
+        "at": 1796665843295,
+        "primary": "db3:27017"
+      }
+    ],
+    "all_members_restored": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 59.561,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "environment_stall_observed": false
+}

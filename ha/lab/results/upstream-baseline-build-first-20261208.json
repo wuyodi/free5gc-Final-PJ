@@ -1,0 +1,55 @@
+{
+  "scope": "Three unmodified upstream target-NF binaries prepared; no live A/B measurement yet",
+  "sources": [
+    {
+      "repo": "free5gc/amf",
+      "sha": "72356a32a7d1162afc4f438870966ccb8a449bf9",
+      "url": "https://github.com/free5gc/amf/commit/72356a32a7d1162afc4f438870966ccb8a449bf9",
+      "message": "Merge pull request #337 from linchfan/fix/issue-1335\n\nfix(amf): reject unusable SMF discovery results",
+      "archive_sha256": "2bd39c3544d9f705f12e5e3db00cc3d9364ad4065b5c6f3bbdd1342317b8922c",
+      "go_mod_sha256": "7d2f867118a52b43fed1996a178c3ab9ec4cee227302cda4db4e73cd6b6025f7",
+      "go_sum_sha256": "512d5611df65aff46b7fa030a4fb23d4d13e7e22f0e1406a45f7c8f9ef781b81",
+      "export": "git archive HEAD; no working-tree changes included",
+      "binary_sha256": "08d05ca1d9fa928765320efdb61b74007eea8bd3a1fe3a6ffb7eb7f442f1345b",
+      "help_smoke_passed": true,
+      "build_command": "CGO_ENABLED=0 go build -mod=readonly -o ../amf-upstream ./cmd",
+      "source_file_count": 314,
+      "util_version": "v1.4.1-0.20261118044530-a14766fe79d2"
+    },
+    {
+      "repo": "free5gc/go-upf",
+      "sha": "616a4ff6cbd2e7de2bccd39399f37425f373bcc8",
+      "url": "https://github.com/free5gc/go-upf/commit/616a4ff6cbd2e7de2bccd39399f37425f373bcc8",
+      "message": "Merge pull request #105 from free5gc/revert-104-revert-102-fix_nat\n\nRevert \"Revert \"fix: natifname\"\"",
+      "archive_sha256": "1b87537a73eef36c193b567930a482952451ba0b529dfdad015db971eb9fdf0e",
+      "go_mod_sha256": "58919a30f0f5586c7bcebec568534fb853b1223c3020713b8f565045d44bf70d",
+      "go_sum_sha256": "e13fed3429e91124661d45f3db5085d196e2b68ad3ff79a080c72e3e5f28f127",
+      "export": "git archive HEAD; no working-tree changes included",
+      "binary_sha256": "25a38991c11fc46111bd25843427e6a4afc4967903a358af72b33cd3ca9e8b5b",
+      "help_smoke_passed": true,
+      "build_command": "CGO_ENABLED=0 go build -mod=readonly -o ../upf-upstream ./cmd",
+      "source_file_count": 46,
+      "util_version": "v1.3.2"
+    },
+    {
+      "repo": "free5gc/smf",
+      "sha": "4566f9183a1cae7c23e6860c494acb52d0c9c76e",
+      "url": "https://github.com/free5gc/smf/commit/4566f9183a1cae7c23e6860c494acb52d0c9c76e",
+      "archive_sha256": "b5ba3d6e0164df67d8bd2a79a49acf02c346487f387b4d140514a3b8f9498fd9",
+      "go_mod_sha256": "bf045f450c05757a069248be3339fcf6e3c15a6ac6ba0fa912893d46f8131124",
+      "go_sum_sha256": "0ac896b792dbd99647683ca099eb3a7b3c4ceb7bd6e8f066d633797b0d9c37ce",
+      "export": "git archive HEAD; no working-tree changes included",
+      "binary_sha256": "84ed8f186b8d8b143b093b515d56b1cd77c2da9a0cf79070fcc0546fd5960f4a",
+      "help_smoke_passed": true,
+      "build_command": "CGO_ENABLED=0 go build -mod=readonly -o ../smf-upstream ./cmd",
+      "source_file_count": 142,
+      "util_version": "v1.4.1-0.20261014070359-d865b0ce854b"
+    }
+  ],
+  "go_version": "go version go1.26.2 linux/amd64",
+  "built": true,
+  "deployed": false,
+  "source_files_unchanged": true,
+  "dependency_difference": "Upstream SMF util v1.4.1-0.20261014070359-d865b0ce854b; current HA SMF uses v1.4.1-0.20261118044530-a14766fe79d2. A pure feature-effect comparison also needs an HA-disabled build with matched dependencies.",
+  "dependency_fetch": "Missing pinned util fetched into /tmp/cndifp-upstream-modcache; remaining modules extracted from local Go download cache; source go.mod/go.sum unchanged."
+}

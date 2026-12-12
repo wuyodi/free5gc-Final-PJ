@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "isolated standby retention ACK and reacquisition; production command not wired",
+  "source_sha256": {
+    "internal/n2relay/handoff_linux.go": "3e6ca05d2e8b6d07c939c55f396d527e7fd3a7dbe2ca1862aa6d7a15ffc625a6",
+    "internal/n2relay/handoff_linux_test.go": "59f3243709e9a2a697c52f14dc597607357a27b823fc3be84a5243224607e6d0",
+    "internal/n2relay/replicate_linux.go": "e1cc43ceab7e9f1749fd00eff0c4dafaeb7c9e796f8dda18d82126c4e5bbbaa9",
+    "internal/n2relay/replicate_linux_test.go": "d4bd334e86887b3651b80bedc85201fa672653368d917987757a410b0bbce383"
+  },
+  "command": "go test -race ./internal/n2relay -count=3",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t2.107s\n",
+  "checks": [
+    "wire version 2 includes per-transfer random 16-byte nonce",
+    "ACK binds nonce plus two socket identities and NG Setup state",
+    "old ACK rejected even when socket pair and setup are unchanged",
+    "wrong identity, oversized ACK and missing ACK refused with bounded timeout",
+    "failed ACK or zero nonce releases received references",
+    "replacement standby obtains same pair after earlier holder closes",
+    "cross-process SCTP creation, SCM_RIGHTS transfer, ACK, SIGKILL, flock takeover and bidirectional retained forwarding"
+  ],
+  "limitations": [
+    "ACK only confirms retention at that instant, not continued peer liveness",
+    "reacquisition tested with new local control connections; automated process restart discovery not implemented",
+    "listener lifecycle and backend reconnect integration remain",
+    "deployed relay unchanged"
+  ]
+}

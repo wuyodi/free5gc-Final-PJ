@@ -1,0 +1,6 @@
+services:
+  free5gc-smf:
+    environment:
+      SMF_PFCP_SEQUENCE_DIR: /ha-pfcp
+    volumes:
+      - ../runtime/pfcp-sequence:/ha-pfcp

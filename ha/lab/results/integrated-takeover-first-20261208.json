@@ -1,0 +1,59 @@
+{
+  "passed": false,
+  "scope": "single VM; UPF restart restoration, sequential AMF/SMF takeover, then Mongo primary failure; intentional fresh UE during DB test",
+  "upf": {
+    "passed": true,
+    "started_at": "2026-12-07T17:42:18.659412+00:00",
+    "fault_at": "2026-12-07T17:42:19.661246+00:00",
+    "upf_process_restarted": true,
+    "ping_transmitted": 300,
+    "ping_received": 296,
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 518.921,
+    "max_consecutive_missing_replies": 4,
+    "rtt_avg_ms": 1.183,
+    "rtt_max_ms": 5.298,
+    "ue_ip_unchanged": true,
+    "session_references_preserved": true,
+    "nas_counts_unchanged": true,
+    "new_registration_attempts": 0,
+    "new_authentication_requests": 0,
+    "new_session_establishment_requests": 0,
+    "radio_link_failures": 0,
+    "gnb_sctp_connections": 0,
+    "upf_restoration_completed": true,
+    "post_recovery_ping": true,
+    "session_release_completed": true,
+    "functional_checks_passed": true,
+    "sampled_reply_gap_below_1s": true
+  },
+  "core": {
+    "passed": false,
+    "allocations": {
+      "distinct_resources": {
+        "ip": true,
+        "teid": true,
+        "cp_seid": true,
+        "up_seid": true,
+        "pdr": true,
+        "far": true,
+        "qer": true,
+        "charging_id": true
+      },
+      "original_identity_preserved": true,
+      "both_session_ping": true,
+      "original_remains_after_second_release": true,
+      "original_ping_after_second_release": true,
+      "passed": true
+    },
+    "amf_ready_after_second_release": false
+  },
+  "error": "second-session release did not settle; no fault injected",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 79.659,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "environment_stall_observed": false
+}

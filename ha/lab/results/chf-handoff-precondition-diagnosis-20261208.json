@@ -1,0 +1,14 @@
+{
+  "scope": "second run stopped before UE deregistration or SMF signal",
+  "observed_ue2_pending": false,
+  "observed_charging_sequence": 1,
+  "observed_urr_volume_thresholds": [
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "previous_probe": "5 default-sized ICMP requests could remain below the charging report threshold",
+  "change": "5 ICMP requests with 1200-byte payload; still require actual pending update in checkpoint before deregistration",
+  "failed_evidence_preserved": "k8s-chf-outbox-handoff-second-20261208.json"
+}

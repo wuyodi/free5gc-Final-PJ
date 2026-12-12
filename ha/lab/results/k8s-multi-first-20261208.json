@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "scope": "single Kubernetes node, two UEs, sequential AMF/SMF container SIGKILL and UE2 release",
+  "distinct_resources": {
+    "ip": true,
+    "teid": true,
+    "cp_seid": true,
+    "up_seid": true,
+    "pdr": true,
+    "far": true,
+    "qer": true,
+    "charging_id": true
+  },
+  "amf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 112.468,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.017,
+        "rtt_max_ms": 10.613,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 110.241,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 0.979,
+        "rtt_max_ms": 2.982,
+        "all_received": true
+      }
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    },
+    "passed": true
+  },
+  "smf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 111.182,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 0.952,
+        "rtt_max_ms": 4.066,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 111.997,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.004,
+        "rtt_max_ms": 4.426,
+        "all_received": true
+      }
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    },
+    "passed": true
+  },
+  "ue2_release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 42.73,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

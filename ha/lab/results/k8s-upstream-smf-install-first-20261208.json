@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "mode": "install",
+  "scope": "planned SMF baseline switch with intentional deregistration and fresh Sessions",
+  "deregistered": true,
+  "empty_checkpoint_archived": true,
+  "error": "Command '['/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/tools/kubectl', '--kubeconfig', '/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/runtime/kubeconfig', '-n', 'free5gc-ha', 'wait', '--for=condition=Ready', 'pod/smf-0', '--timeout=60s']' timed out after 60 seconds"
+}

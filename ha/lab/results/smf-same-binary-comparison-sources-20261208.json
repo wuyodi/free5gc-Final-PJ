@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "path": "k8s-same-binary-smf-off-control-first-20261208.json",
+      "sha256": "6f7d59c27e8aab9ee94eba817b367339ad97de983d7c23f5f814350716c4dd7f"
+    },
+    {
+      "path": "k8s-same-binary-smf-off-fault-first-20261208.json",
+      "sha256": "baeb57e557014e5795d5a5b8e72b80fb9edb89ee1cb68cb7981a0f6f60d74923"
+    },
+    {
+      "path": "k8s-same-binary-smf-on-control-first-20261208.json",
+      "sha256": "3812deb9f9b73d54a144b5998b004e47b6833f415f01e7a90c3595d9195b249c"
+    },
+    {
+      "path": "k8s-same-binary-smf-on-fault-first-20261208.json",
+      "sha256": "ae842e71d8c33dc081c0a08763212c74d6f63f7be4a14d490c3eb9770ad014dd"
+    }
+  ],
+  "scope": "one preliminary run per condition, same binary/config; external continuity observations only"
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "independent postflight after intentional outage recovery on commit-token candidate; original update failed",
+  "amf_ready": true,
+  "smf_version": 4,
+  "sessions": 2,
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "pending_invocations": 0,
+  "report_reply_records": 4,
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "values_match": true,
+  "binary_verified": true,
+  "journal_records": 0,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "commit_token_present": true
+}

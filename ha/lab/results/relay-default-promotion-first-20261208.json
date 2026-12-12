@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "previous_sha256": "14ec3ac28e1da6eb49eacad3eef5a96501f77fb99d55a130cd581b6393c7faad",
+  "promoted_sha256": "cda6f198178f3eaa7c62ed7ab520a7049adf4804864dd581b118ad8d0adc04af",
+  "scope": "default binary promotion after two relay owner failures and AMF backend failure; fresh deploy still pending"
+}

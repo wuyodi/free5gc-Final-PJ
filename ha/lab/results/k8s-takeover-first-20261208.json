@@ -1,0 +1,62 @@
+{
+  "scope": "single Kubernetes node; one UE; sequential NF container failures, Pod and relay survive",
+  "passed": true,
+  "amf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": true,
+    "traffic": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 111.572,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.111,
+      "rtt_max_ms": 5.796
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    },
+    "passed": true
+  },
+  "smf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": true,
+    "traffic": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 113.315,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.103,
+      "rtt_max_ms": 3.429
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    },
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 42.189,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

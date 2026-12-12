@@ -1,0 +1,289 @@
+{
+  "passed": true,
+  "scope": "15-second live CHF network rejection with pending update before UE2 deregistration, ordered final termination and recreation; UE1 continuity; no CHF restart; SIGTERM owner handoff with nonempty outbox while CHF still unavailable, original standby must survive",
+  "outbox_observations": [
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    },
+    {
+      "kind": 1,
+      "sequence": 2,
+      "pending_sha256": "702c4e9f01681521695a91b498f8c161478c7a15dabf76cef0daeccf0c818d86",
+      "ordered_final": true
+    }
+  ],
+  "fault_injected": true,
+  "pending_update_probe_payload_bytes": 1200,
+  "pre_release_pending_update": true,
+  "intentional_ue2_deregistration": true,
+  "handoff_injected": true,
+  "rejected_packets": 68,
+  "rule_removed": true,
+  "stable_persisted_request": true,
+  "ordered_update_preserved": true,
+  "original_ue1_session_preserved": true,
+  "outbox_empty_after_recovery": true,
+  "restored_two_ues": true,
+  "outbox_remaining": 0,
+  "pending_remaining": 0,
+  "peers_preserved": true,
+  "smf_owner_preserved": false,
+  "restart_deltas": {
+    "active": 1,
+    "backup": 0
+  },
+  "original_standby_owns": true,
+  "normal_owner_exit": true,
+  "same_smf_pod": true,
+  "handoff_passed": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "cleanup_verified": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 138.037,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.379,
+    "rtt_max_ms": 15.396,
+    "all_received": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 44.206,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

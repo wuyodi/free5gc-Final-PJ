@@ -1,0 +1,17 @@
+{
+  "amf_ready": true,
+  "smf_checkpoint_clean": true,
+  "ues": 2,
+  "sessions": 2,
+  "waiters": {
+    "amf": {
+      "waiting": true,
+      "owner_this_start": false
+    },
+    "smf": {
+      "waiting": true,
+      "owner_this_start": false
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,7 @@
+# Both SMF owners must use identical restoration settings and configuration.
+services:
+  free5gc-smf-backup:
+    environment:
+      SMF_HA_RESTORE_UPF: '1'
+    volumes:
+      - ../runtime/upf-restoration-smf.yaml:/free5gc/config/smfcfg.yaml:ro

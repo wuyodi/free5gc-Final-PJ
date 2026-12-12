@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "scope": "concurrent AMF/SMF owner SIGKILL; two UEs; Pods, state, relay, UPF and DB survive",
+  "amf": {
+    "victim": "backup",
+    "survivor": "active",
+    "restored": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 110.563,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.06,
+        "rtt_max_ms": 4.846,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 110.149,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.076,
+        "rtt_max_ms": 8.509,
+        "all_received": true
+      }
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    },
+    "passed": true,
+    "signal": "SIGKILL",
+    "fault_command_window": [
+      17395.961160908,
+      17396.034061173
+    ]
+  },
+  "smf": {
+    "victim": "backup",
+    "survivor": "active",
+    "restored": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 109.406,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.096,
+        "rtt_max_ms": 4.719,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 116.322,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.072,
+        "rtt_max_ms": 4.972,
+        "all_received": true
+      }
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    },
+    "passed": true,
+    "signal": "SIGKILL",
+    "fault_command_window": [
+      17395.961566712,
+      17396.039519415
+    ]
+  },
+  "fault_command_span_ms": 78.359,
+  "faults_within_one_second": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 29.702,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

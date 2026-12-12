@@ -1,0 +1,35 @@
+{
+  "passed": false,
+  "scope": "single Kubernetes node; primary container task paused; two surviving MongoDB voters; intentional UE Pod replacement after continuity check",
+  "primary_before": "db",
+  "observer": "db2",
+  "fault_at_epoch_ms": 1796669886984.5522,
+  "client_probes": [
+    {
+      "ok": true,
+      "index": 0,
+      "at": 1796669886514,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 1,
+      "at": 1796669886718,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 2,
+      "at": 1796669886925,
+      "primary": "db:27017"
+    }
+  ],
+  "all_members_restored": true,
+  "error": "timed out: majority write on new primary",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 36.302,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

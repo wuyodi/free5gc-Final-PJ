@@ -1,0 +1,14 @@
+{
+  "scope": "SMF target A/B: all non-SMF workloads identical after isolated path normalization; same SMF configuration and runtime image",
+  "baseline_commit": "e8066b3b4dd3d9549454ea4e9e9d5495bded7d78",
+  "amf_peer_commit": "72356a32a7d1162afc4f438870966ccb8a449bf9",
+  "smf_config_sha256": "a9ea29c824eb512b4bea953d283303288ef5f8c7e2135950b7d07df6a973406a",
+  "baseline_binary_sha256": "df79b640382a6958657e3da2cd1b75b4523e763469ca3fe554522dbdcc5de5b2",
+  "ha_binary_sha256": "e8ec2e64309a5727c7f94711a08c5e2533835e3acfb34ef930b018f3680d2a59",
+  "baseline_slots": 1,
+  "ha_slots": 2,
+  "same_image": true,
+  "same_network": true,
+  "source_difference": "official upstream includes non-HA changes beyond HA base; architecture comparison, not a pure single-feature causal claim",
+  "other_workloads_equal": true
+}

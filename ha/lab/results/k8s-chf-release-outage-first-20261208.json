@@ -1,0 +1,247 @@
+{
+  "passed": true,
+  "scope": "15-second SMF-to-live-CHF TCP rejection with intentional UE2 deregistration and recreation; UE1 continuity; no CHF restart or arbitrary dirty recovery",
+  "outbox_observations": [
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    },
+    {
+      "kind": 2,
+      "sequence": 1,
+      "pending_sha256": "0e05e3a7edad10eb2501b03c62c8494c7d671cd49d23f646a208babb8bd78ebf",
+      "ordered_final": false
+    }
+  ],
+  "fault_injected": true,
+  "intentional_ue2_deregistration": true,
+  "rejected_packets": 586,
+  "rule_removed": true,
+  "stable_persisted_request": true,
+  "original_ue1_session_preserved": true,
+  "outbox_empty_after_recovery": true,
+  "restored_two_ues": true,
+  "outbox_remaining": 0,
+  "pending_remaining": 0,
+  "peers_preserved": true,
+  "smf_owner_preserved": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "cleanup_verified": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 125.369,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.273,
+    "rtt_max_ms": 19.512,
+    "all_received": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 40.963,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

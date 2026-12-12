@@ -1,0 +1,16 @@
+{
+  "scope": "single VM; durable PFCP sequence reservation and exclusive allocator owner only; not SMF session takeover",
+  "sequence_reservation_before": 8192,
+  "sequence_reservation_after": 12288,
+  "second_owner_rejected": true,
+  "smf_process_restarted": true,
+  "sequence_protection_passed": true,
+  "service_continuity_passed": false,
+  "baseline_result": "ha/lab/results/smf-sequence-restart-baseline-20261208.json",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 60.54,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

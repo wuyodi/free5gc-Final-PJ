@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-08T09:40:23.565584+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "isolated zero-Session HA store initialization and child-process SIGKILL at durable checkpoint boundary",
+  "mechanism": "unique v4 UUID dirty token per activity generation; durable envelope CommitToken matches only the completed generation; full checkpoint and charging journal validation precede dirty cleanup",
+  "checkpoint_payload_version": 4,
+  "envelope_change": "optional CommitToken; legacy clean checkpoints remain readable, legacy dirty markers stay refused",
+  "crash_cases": {
+    "committed": "recovered and marker cleared after validation",
+    "uncommitted": "refused, marker retained",
+    "new-transaction": "previous commit does not match new marker; refused",
+    "invalid-graph": "unknown checkpoint version rejected, marker retained",
+    "invalid-journal": "invalid journal rejected, marker retained",
+    "bad-checksum": "rejected, marker retained"
+  },
+  "other_check": "active transactions cannot publish a commit token",
+  "test_command": "GOCACHE=/tmp/cndifp-review-cache GOPROXY=off go test -race ./internal/context ./internal/sbi/consumer ./internal/sbi/processor ./internal/pfcp",
+  "test_output": "ok  \tgithub.com/free5gc/smf/internal/context\t10.545s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.469s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t4.252s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.388s\n",
+  "source_sha256": {
+    "internal/context/ha_store.go": "c3bf7be05e56c8c258ceb3871a9b5d84ef532327f7ee699f9243764eb16d6efb",
+    "internal/context/ha_commit_recovery_test.go": "6c5bd603e4c2e944219568d3a2d68cbcb740c546c27261a5e75fc85e67c4b7d3"
+  },
+  "limits": [
+    "No live NF deployment of commit-token change",
+    "Crash fixture has zero Sessions; does not prove in-flight usage or NAS recovery",
+    "Not host power-loss or filesystem failure testing",
+    "Uncommitted dirty transactions remain fenced",
+    "Does not resolve orphan charging outbox or PFCP input replay"
+  ]
+}

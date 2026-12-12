@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "retain exact unresolved charging invocation and queue later usage; checkpoint round trip and HTTP/2 fixture, not process-crash recovery",
+  "deployed": false,
+  "source_sha256": {
+    "internal/context/charging.go": "9642eb0ebf1b7aa2a800658849fdcb4d8b0794a5a71ef435378ca12c46dbeea6",
+    "internal/context/sm_context.go": "f764021358afe7b90cdb247ac5a2057abc175d4eabfe098024c093298536cb83",
+    "internal/context/ha_session.go": "b3ff94997332dc31355bc44e6df82f9c712bb0431ccffdf3feede3565e8450c6",
+    "internal/context/ha_session_test.go": "d4379747d900f4912143666a01202462a2f1b9ae190a3c6e6a5374531650e68d",
+    "internal/sbi/consumer/chf_service.go": "e343583790def805423cefd5de312e57ef7100d12062bcd8c733a0c910f5cfd6",
+    "internal/sbi/consumer/chf_retry_test.go": "432d315fb7a4b5a425a15962451beba6b7a1fa71a0ff5e6808eefed422d78ec0",
+    "internal/sbi/processor/charging.go": "bb343dc3ce6c4fdf699b9c054431019906afa9d3f82a8473aaf352a50cec6a7a",
+    "internal/sbi/processor/charging_pending_test.go": "5e12de24700ac80f23b0d475ee36cb90e0c10ccdca848b570290ca921c0fe71b"
+  },
+  "validation": {
+    "context_consumer_processor_race": "passed",
+    "http2_queued_usage": "failed old invocation retained; later usage sent separately after recovery",
+    "termination": "retry same invocation then remain one-shot",
+    "checkpoint": "pending body/sequence round trip; invalid sequence, nil body, unsupported URI and mismatched reference rejected",
+    "preflight_failure": "raw reports retained if no request was created"
+  },
+  "test_log_sha256": "44f237c28b98597f0ae2442dc0282d60578b09a6fab01b0ca7e210af7de2f12c",
+  "remaining": [
+    "Write-ahead intent before any external side effect is not implemented.",
+    "Dirty checkpoint takeover remains refused.",
+    "Failed termination may outlive SMContext removal; durable outbox retention is still required.",
+    "ULCL manual triggers arriving while another invocation is unresolved still need a queue or explicit upstream failure handling.",
+    "CHF restart deduplication and actual debit/accounting validation remain outstanding."
+  ]
+}

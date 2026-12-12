@@ -1,0 +1,5 @@
+apiVersion: v2
+name: free5gc-ha-lab
+description: Single-node free5GC HA experiment; not cross-node fencing
+type: application
+version: 0.1.0

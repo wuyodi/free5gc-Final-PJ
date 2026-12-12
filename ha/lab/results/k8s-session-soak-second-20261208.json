@@ -1,0 +1,704 @@
+{
+  "passed": true,
+  "scope": "bounded two-UE Session churn; UE1 continuous, UE2 intentionally replaced; not capacity or long-term availability proof",
+  "initial": {
+    "amf_ready": true,
+    "sessions": 2,
+    "sdm_counts": [
+      1,
+      1
+    ],
+    "charging_refs_present": true,
+    "serialized_checkpoint_bytes": {
+      "amf": 11569,
+      "smf_payload": 47855
+    },
+    "checkpoint_observation_ms": 304.898,
+    "rss_kib": {
+      "amf": 36288,
+      "smf": 37168
+    }
+  },
+  "started_at": "2026-12-08T07:36:48.901501+00:00",
+  "requested_duration_seconds": 600,
+  "requested_cycles": 20,
+  "cycles": [
+    {
+      "index": 1,
+      "elapsed_seconds": 21.909,
+      "operation_seconds": 6.907,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47861
+        },
+        "checkpoint_observation_ms": 308.086,
+        "rss_kib": {
+          "amf": 36712,
+          "smf": 37508
+        }
+      }
+    },
+    {
+      "index": 2,
+      "elapsed_seconds": 51.803,
+      "operation_seconds": 6.803,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47865
+        },
+        "checkpoint_observation_ms": 305.053,
+        "rss_kib": {
+          "amf": 36264,
+          "smf": 37604
+        }
+      }
+    },
+    {
+      "index": 3,
+      "elapsed_seconds": 81.548,
+      "operation_seconds": 6.548,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47881
+        },
+        "checkpoint_observation_ms": 289.924,
+        "rss_kib": {
+          "amf": 36348,
+          "smf": 37520
+        }
+      }
+    },
+    {
+      "index": 4,
+      "elapsed_seconds": 112.016,
+      "operation_seconds": 7.014,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11567,
+          "smf_payload": 47927
+        },
+        "checkpoint_observation_ms": 290.364,
+        "rss_kib": {
+          "amf": 36660,
+          "smf": 37932
+        }
+      }
+    },
+    {
+      "index": 5,
+      "elapsed_seconds": 141.768,
+      "operation_seconds": 6.767,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47932
+        },
+        "checkpoint_observation_ms": 320.12,
+        "rss_kib": {
+          "amf": 36784,
+          "smf": 37544
+        }
+      }
+    },
+    {
+      "index": 6,
+      "elapsed_seconds": 171.597,
+      "operation_seconds": 6.594,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47936
+        },
+        "checkpoint_observation_ms": 295.906,
+        "rss_kib": {
+          "amf": 36564,
+          "smf": 37528
+        }
+      }
+    },
+    {
+      "index": 7,
+      "elapsed_seconds": 202.978,
+      "operation_seconds": 7.977,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47942
+        },
+        "checkpoint_observation_ms": 769.412,
+        "rss_kib": {
+          "amf": 36572,
+          "smf": 37932
+        }
+      }
+    },
+    {
+      "index": 8,
+      "elapsed_seconds": 232.027,
+      "operation_seconds": 7.025,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47948
+        },
+        "checkpoint_observation_ms": 297.521,
+        "rss_kib": {
+          "amf": 36452,
+          "smf": 37748
+        }
+      }
+    },
+    {
+      "index": 9,
+      "elapsed_seconds": 261.979,
+      "operation_seconds": 6.977,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47952
+        },
+        "checkpoint_observation_ms": 301.16,
+        "rss_kib": {
+          "amf": 36712,
+          "smf": 37700
+        }
+      }
+    },
+    {
+      "index": 10,
+      "elapsed_seconds": 291.779,
+      "operation_seconds": 6.777,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47956
+        },
+        "checkpoint_observation_ms": 286.876,
+        "rss_kib": {
+          "amf": 35968,
+          "smf": 37044
+        }
+      }
+    },
+    {
+      "index": 11,
+      "elapsed_seconds": 322.872,
+      "operation_seconds": 7.871,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11567,
+          "smf_payload": 47959
+        },
+        "checkpoint_observation_ms": 306.899,
+        "rss_kib": {
+          "amf": 36488,
+          "smf": 38176
+        }
+      }
+    },
+    {
+      "index": 12,
+      "elapsed_seconds": 352.376,
+      "operation_seconds": 7.376,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47978
+        },
+        "checkpoint_observation_ms": 354.924,
+        "rss_kib": {
+          "amf": 36672,
+          "smf": 38188
+        }
+      }
+    },
+    {
+      "index": 13,
+      "elapsed_seconds": 382.139,
+      "operation_seconds": 7.138,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11570,
+          "smf_payload": 47983
+        },
+        "checkpoint_observation_ms": 301.044,
+        "rss_kib": {
+          "amf": 36904,
+          "smf": 37788
+        }
+      }
+    },
+    {
+      "index": 14,
+      "elapsed_seconds": 411.649,
+      "operation_seconds": 6.648,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11568,
+          "smf_payload": 47986
+        },
+        "checkpoint_observation_ms": 295.624,
+        "rss_kib": {
+          "amf": 36564,
+          "smf": 38316
+        }
+      }
+    },
+    {
+      "index": 15,
+      "elapsed_seconds": 441.602,
+      "operation_seconds": 6.601,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11570,
+          "smf_payload": 47991
+        },
+        "checkpoint_observation_ms": 316.158,
+        "rss_kib": {
+          "amf": 36852,
+          "smf": 37436
+        }
+      }
+    },
+    {
+      "index": 16,
+      "elapsed_seconds": 472.366,
+      "operation_seconds": 7.365,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11570,
+          "smf_payload": 47995
+        },
+        "checkpoint_observation_ms": 303.646,
+        "rss_kib": {
+          "amf": 36848,
+          "smf": 38184
+        }
+      }
+    },
+    {
+      "index": 17,
+      "elapsed_seconds": 502.082,
+      "operation_seconds": 7.08,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11570,
+          "smf_payload": 47999
+        },
+        "checkpoint_observation_ms": 287.329,
+        "rss_kib": {
+          "amf": 36460,
+          "smf": 38264
+        }
+      }
+    },
+    {
+      "index": 18,
+      "elapsed_seconds": 532.025,
+      "operation_seconds": 7.024,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11566,
+          "smf_payload": 48001
+        },
+        "checkpoint_observation_ms": 344.659,
+        "rss_kib": {
+          "amf": 36600,
+          "smf": 37732
+        }
+      }
+    },
+    {
+      "index": 19,
+      "elapsed_seconds": 578.046,
+      "operation_seconds": 23.046,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11570,
+          "smf_payload": 48005
+        },
+        "checkpoint_observation_ms": 302.187,
+        "rss_kib": {
+          "amf": 36780,
+          "smf": 37548
+        }
+      }
+    },
+    {
+      "index": 20,
+      "elapsed_seconds": 592.791,
+      "operation_seconds": 7.791,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11570,
+          "smf_payload": 48011
+        },
+        "checkpoint_observation_ms": 286.846,
+        "rss_kib": {
+          "amf": 36780,
+          "smf": 37768
+        }
+      }
+    }
+  ],
+  "continuous_ue1": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 133.814,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.32,
+    "rtt_max_ms": 21.021,
+    "sent": 5832,
+    "received": 5832,
+    "loss_percent": 0.0,
+    "bounded_max_reply_gap_ms": 133.814
+  },
+  "elapsed_seconds": 600.128,
+  "final": {
+    "amf_ready": true,
+    "sessions": 2,
+    "sdm_counts": [
+      1,
+      1
+    ],
+    "charging_refs_present": true,
+    "serialized_checkpoint_bytes": {
+      "amf": 11570,
+      "smf_payload": 48009
+    },
+    "checkpoint_observation_ms": 292.203,
+    "rss_kib": {
+      "amf": 36780,
+      "smf": 37456
+    }
+  },
+  "containers_unchanged": true,
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "ue_events": {
+    "ue": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    },
+    "ue2": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 20,
+      "Radio link failure detected": 0
+    }
+  },
+  "expected_ue_events": true,
+  "functional_passed": true,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 48.364,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

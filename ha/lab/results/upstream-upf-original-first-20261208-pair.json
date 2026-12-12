@@ -1,0 +1,17 @@
+{
+  "measurement_completed": true,
+  "nf": "upf2",
+  "binary_sha256": "25a38991c11fc46111bd25843427e6a4afc4967903a358af72b33cd3ca9e8b5b",
+  "runs": {
+    "control": {
+      "result": "upstream-upf-original-first-20261208-control.json",
+      "exit_code": 0,
+      "continuity_passed": true
+    },
+    "fault": {
+      "result": "upstream-upf-original-first-20261208-fault.json",
+      "exit_code": 0,
+      "continuity_passed": true
+    }
+  }
+}

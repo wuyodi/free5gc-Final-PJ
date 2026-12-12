@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "scope": "stable idle UE2 AMF container takeover; connected UE1, relay, SMF, UPF and local state survive",
+  "idle_checkpoint_version": 4,
+  "owner_transferred": true,
+  "standby_container_preserved": true,
+  "pod_preserved": true,
+  "idle_preserved": true,
+  "deadline_preserved": true,
+  "nas_counts_preserved": true,
+  "amf_refs_preserved": true,
+  "smf_state_preserved": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 120.745,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.125,
+    "rtt_max_ms": 11.584,
+    "all_received": true
+  },
+  "wake_ping_summary": "10 packets transmitted, 10 received, 0% packet loss, time 9132ms",
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "service_restored": true,
+  "original_refs_after_service": true,
+  "ue2_events": {
+    "registration": 0,
+    "authentication": 0,
+    "session_establishment": 0,
+    "service_request": 1
+  },
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 37.998,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

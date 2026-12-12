@@ -1,0 +1,19 @@
+{
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 2,
+  "sessions": 2,
+  "owners": {
+    "amf": "active",
+    "smf": "active"
+  },
+  "pairs_restored": {
+    "amf": true,
+    "smf": true
+  },
+  "waiting": {
+    "amf": true,
+    "smf": true
+  },
+  "passed": true
+}

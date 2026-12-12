@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "intentional UE2 then UE1 Session renewal after CHF replacement; does not restore old CHF replay cache",
+  "since": "2026-12-08T06:15:53.364077+00:00",
+  "ue2": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "ue": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "charging_reference_present": [
+    true,
+    true
+  ],
+  "amf_ready": true,
+  "sessions": 2,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

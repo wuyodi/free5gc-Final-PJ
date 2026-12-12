@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-08T11:59:04.979822+00:00",
+  "passed": true,
+  "scope": "fresh payload staging and Helm render; not fresh live deployment",
+  "binaries": {
+    "amf": "b0d6cb1f59574050e4dad5ec4a91c09aa1bd84749f9c5c5b53b475e6d85b0623",
+    "smf": "e8ec2e64309a5727c7f94711a08c5e2533835e3acfb34ef930b018f3680d2a59",
+    "upf": "e89a5e4539f618ad722ba01516a55b7e55d0c389c659a12fc07e2941160a5226",
+    "relay": "cda6f198178f3eaa7c62ed7ab520a7049adf4804864dd581b118ad8d0adc04af",
+    "chf": "623f256c40a99af39141703087f3797a10251afa65cac31921e8cdcac37d9db3"
+  },
+  "ha_slots": {
+    "amf": [
+      "active",
+      "backup"
+    ],
+    "smf": [
+      "active",
+      "backup"
+    ],
+    "upf": [
+      "active",
+      "backup"
+    ],
+    "relay": [
+      "active",
+      "backup"
+    ],
+    "chf": [
+      "active"
+    ]
+  },
+  "payload": "ha/k8s/runtime/school-default-v6-first",
+  "live_state_copied": false,
+  "smf_config_sha256": "9d8647cc90068a5ebbea0d3a87a4e0b629e272fe2e59b30e20cfb9ea2b058e32",
+  "images": {
+    "cndifp.local/runtime:4be76f674fc4b278": "sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef",
+    "cndifp.local/runtime:bf5f9887fd3abdd2": "sha256:bf5f9887fd3abdd243edbfc24484909c30d1bf20906469cdd4b6de54c3f3a834",
+    "cndifp.local/runtime:f156e55edc125efe": "sha256:f156e55edc125efea818aa895be794fbbe4e59e2f93e39f3fa1f0cbe2e18bb16",
+    "cndifp.local/runtime:03a58093539cb24d": "sha256:03a58093539cb24dcf2fe345a124a6298dce06462054d8faf45cbeaccefc1c40",
+    "cndifp.local/runtime:ee66089a1220b8df": "sha256:ee66089a1220b8dfe4207d7792611bf71386944f37db1d2808c16cca2057a38e",
+    "cndifp.local/runtime:a4a252e1b2750709": "sha256:a4a252e1b275070976004a1278b901671218f40d789b1ef34ef9b3aeb508bf17",
+    "cndifp.local/runtime:debb6b6f462f1eb6": "sha256:debb6b6f462f1eb6b372ba5cc465a1f3da3c891c660c357110d965bde54bc535",
+    "cndifp.local/runtime:cc7b8adfe2a74fbc": "sha256:cc7b8adfe2a74fbc2727fbce8fe486cfd7aade973245c31b161d33aa90318c4a",
+    "cndifp.local/runtime:ad4b26551f37a321": "sha256:ad4b26551f37a321db0b13cae2a02ff26dfb4321b006ed45771e8e0f49dd994e",
+    "cndifp.local/runtime:af7efb34ee7c614f": "sha256:af7efb34ee7c614fdb442bfb0922db29b02a5abfd36dd2d607ddd6dc247f83e1",
+    "cndifp.local/runtime:7929747cabc182d7": "sha256:7929747cabc182d75f7fea408b0f19ed4e64492d6d7e4b3316eb7d10cd33e732",
+    "cndifp.local/runtime:1305acd439e0c837": "sha256:1305acd439e0c8377c1d0c2142cef617f20dbc2df17e6b967a3afa0a7cea933e",
+    "cndifp.local/runtime:dce388942940cecb": "sha256:dce388942940cecb17abb5b074498dccce469f5ea1966990228c6844324ba464",
+    "cndifp.local/runtime:f567806f1170c3ad": "sha256:f567806f1170c3ad4cbeb2bc6ce0252d8931d932393c80a95b2fe9e1df425f19"
+  },
+  "rendered_resources": 36,
+  "rendered_workloads": 17
+}

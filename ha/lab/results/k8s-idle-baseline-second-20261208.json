@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "UE2 RAN release and Service Request, no NF fault",
+  "idle_observed": true,
+  "idle_amf_checkpoint": {
+    "ready": false,
+    "reason": "UE RAN procedure pending or disconnected",
+    "ues": 1
+  },
+  "ue1_ping": true,
+  "wake_ping_summary": "10 packets transmitted, 9 received, 10% packet loss, time 9046ms",
+  "ue2_ping": true,
+  "reconnected": true,
+  "ue2_events": {
+    "registration": 0,
+    "authentication": 0,
+    "session_establishment": 0,
+    "service_request": 1
+  },
+  "amf_refs_preserved": true,
+  "smf_identity_preserved": true
+}

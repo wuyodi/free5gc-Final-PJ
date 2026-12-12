@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "scope": "read-only recovery check after soak observation hit transient SMF dirty; no NF restarted",
+  "samples": [
+    {
+      "amf_ready": true,
+      "sessions": 2,
+      "sdm_counts": [
+        1,
+        1
+      ],
+      "charging_refs_present": true,
+      "serialized_checkpoint_bytes": {
+        "amf": 11569,
+        "smf_payload": 47855
+      },
+      "checkpoint_observation_ms": 298.742,
+      "rss_kib": {
+        "amf": 36352,
+        "smf": 37104
+      }
+    },
+    {
+      "amf_ready": true,
+      "sessions": 2,
+      "sdm_counts": [
+        1,
+        1
+      ],
+      "charging_refs_present": true,
+      "serialized_checkpoint_bytes": {
+        "amf": 11569,
+        "smf_payload": 47855
+      },
+      "checkpoint_observation_ms": 344.476,
+      "rss_kib": {
+        "amf": 36352,
+        "smf": 37104
+      }
+    },
+    {
+      "amf_ready": true,
+      "sessions": 2,
+      "sdm_counts": [
+        1,
+        1
+      ],
+      "charging_refs_present": true,
+      "serialized_checkpoint_bytes": {
+        "amf": 11569,
+        "smf_payload": 47855
+      },
+      "checkpoint_observation_ms": 301.012,
+      "rss_kib": {
+        "amf": 36352,
+        "smf": 37104
+      }
+    }
+  ],
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "prior_deadline_probe_still_running": false
+}

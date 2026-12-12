@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-07T14:53:08.386644+00:00",
+  "finished_at": "2026-12-07T14:56:08.551040+00:00",
+  "boot_id": "85f34a98-e04e-424b-bb39-676980bbe336",
+  "host_hypervisor_present": "False, reported by user",
+  "scope": "180-second passive guest scheduling sample; existing workload unchanged; no configuration changes",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 115.328,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

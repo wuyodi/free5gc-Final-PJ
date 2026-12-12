@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "postflight of common probe qualification; source baseline not installed",
+  "live_values_match_staged_previous": true,
+  "amf_ready": true,
+  "sessions": 2,
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "owners": {
+    "amf": "backup",
+    "smf": "backup",
+    "upf2": "active",
+    "relay": "active"
+  }
+}

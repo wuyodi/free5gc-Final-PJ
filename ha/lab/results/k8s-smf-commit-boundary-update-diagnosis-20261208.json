@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-08T09:43:10.243853+00:00",
+  "dirty_kind": "legacy unfinished",
+  "dirty_bytes": 11,
+  "checkpoint_has_commit_token": false,
+  "checkpoint_version": 4,
+  "sessions": 2,
+  "pending_invocations": 0,
+  "checkpoint_sha256": "e509695aeb7f0c914df9bed8911ca2dc0826db512c8b443b94d0900803b85017",
+  "journal": {
+    "records": 1,
+    "prepared": 0,
+    "accepted": 1
+  }
+}

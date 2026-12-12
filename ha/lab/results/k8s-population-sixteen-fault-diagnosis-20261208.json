@@ -1,0 +1,60 @@
+{
+  "passed": false,
+  "scope": "diagnosis only; no new fault or state repair",
+  "amf": {
+    "uid": "86e00872-60b6-468f-8472-a7fca42208a5",
+    "containers": [
+      {
+        "name": "active",
+        "restarts": 2,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-08T06:39:17Z"
+          }
+        }
+      },
+      {
+        "name": "backup",
+        "restarts": 2,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-08T08:07:00Z"
+          }
+        }
+      }
+    ]
+  },
+  "smf": {
+    "uid": "4bb26877-0522-47e2-9592-94f2c7c39b57",
+    "containers": [
+      {
+        "name": "active",
+        "restarts": 172,
+        "state": {
+          "waiting": {
+            "message": "back-off 1s restarting failed container=active pod=smf-0_free5gc-ha(4bb26877-0522-47e2-9592-94f2c7c39b57)",
+            "reason": "CrashLoopBackOff"
+          }
+        }
+      },
+      {
+        "name": "backup",
+        "restarts": 171,
+        "state": {
+          "waiting": {
+            "message": "back-off 1s restarting failed container=backup pod=smf-0_free5gc-ha(4bb26877-0522-47e2-9592-94f2c7c39b57)",
+            "reason": "CrashLoopBackOff"
+          }
+        }
+      }
+    ],
+    "active_refuses_unfinished": true,
+    "backup_refuses_unfinished": true
+  },
+  "checkpoint": {
+    "sessions": 16,
+    "sha256_valid": true
+  },
+  "dirty_exists": true,
+  "interpretation": "AMF phase passed. SMF phase raised after owner SIGKILL before returning phase metrics; dirty checkpoint refusal observed. Exact in-flight transaction unknown; original logs rotated away."
+}

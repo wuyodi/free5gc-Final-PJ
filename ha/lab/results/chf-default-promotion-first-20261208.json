@@ -1,0 +1,7 @@
+{
+  "scope": "promote live-verified CHF build to default staging input",
+  "candidate_sha256": "623f256c40a99af39141703087f3797a10251afa65cac31921e8cdcac37d9db3",
+  "default_sha256": "623f256c40a99af39141703087f3797a10251afa65cac31921e8cdcac37d9db3",
+  "old_default_preserved": "ha/k8s/runtime/chf-ftp-first/previous-default-chf",
+  "passed": true
+}

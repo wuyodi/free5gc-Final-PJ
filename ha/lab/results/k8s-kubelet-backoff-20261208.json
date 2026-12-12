@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "feature_enabled": true,
+  "maxContainerRestartPeriod": "1s",
+  "scope": "private single-node lab; changes all container restart backoff on this node"
+}

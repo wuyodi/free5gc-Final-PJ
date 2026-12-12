@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-08T11:54:05.685719+00:00",
+  "passed": true,
+  "tests": 116,
+  "log": "/tmp/cndifp-school-demo-tests.log",
+  "scope": "demo controller fail-stop/no-overwrite plus existing Kubernetes helper regression suite",
+  "source_sha256": {
+    "ha/k8s/demo.py": "ee57903d251f9d753af5b4c8d8193c155fe57341ba770af32526f74618f51b6c",
+    "ha/k8s/planned.py": "1d5b56a2919cade767ea1b4b1d84650ca348e8e2b2355742aee4ff8ca997cd48",
+    "ha/k8s/upf_two_ue.py": "368540ac0b4f48a33b8d18f79e87fbec0e4ba4df2194c5aa75376345522ed354",
+    "ha/k8s/relay_takeover.py": "b2f3953df58b1138ae0853a039bee17f519dce8071044437daa49f290c8a5e7e",
+    "ha/test_k8s_demo.py": "9fca84e224c2df0cff4da408720a5ed1f2d93f639735d4cc74d57a24d9495eb5",
+    "ha/test_k8s_planned.py": "d2b3e1902b16686e847002c416db431358cc33aedbe6600f8f415bcffe372f52"
+  },
+  "live_first_run": "school-demo-v6-first-20261208/summary.json",
+  "first_failure": "AMF succeeded; SMF preflight observed transient dirty; later faults not injected",
+  "fix": "reuse existing 5-second dirty-only ready_snapshot, preserving fail-closed behavior for persistent dirty and other errors"
+}

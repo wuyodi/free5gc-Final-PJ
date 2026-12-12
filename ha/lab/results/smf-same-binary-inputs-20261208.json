@@ -1,0 +1,35 @@
+{
+  "scope": "same SMF binary and dependency versions; local HA enabled versus disabled, not pristine upstream",
+  "matched_inputs": {
+    "image": "cndifp.local/runtime:cc7b8adfe2a74fbc",
+    "args": [
+      "./smf",
+      "-c",
+      "./config/smfcfg.yaml",
+      "-u",
+      "./config/uerouting.yaml"
+    ],
+    "mounts": {
+      "/free5gc/config/smfcfg.yaml": "/opt/cndifp/releases/upstream-baseline-first/smf-upf2-v2.yaml",
+      "/free5gc/config/uerouting.yaml": "/opt/cndifp/releases/relay-default-first/files/14/ueRoutingCfg.yaml",
+      "/free5gc/cert": "/opt/cndifp/releases/relay-default-first/files/1/cert",
+      "/free5gc/smf": "/opt/cndifp/releases/pfcp-validation-first/smf"
+    },
+    "nf_instance_id": "807c3dbb-1ace-4c9b-b710-62f681100002"
+  },
+  "binary_sha256": "5d4d055a57bdbc649e010cf719167ca6c2505d8cce15b12d563feca1a61d708e",
+  "ha_container_count": 2,
+  "baseline_container_count": 1,
+  "baseline_env_names": [
+    "GIN_MODE",
+    "SMF_NF_INSTANCE_ID"
+  ],
+  "baseline_has_checkpoint_mount": false,
+  "config_sha256": "d5404b4fc91a14f3fe54d9a4544ac18bc1b38a121324c95850a5f124ffc8510b",
+  "limitations": [
+    "single VM and two UEs",
+    "single preliminary control/fault run per condition; not randomized repeated paired trial",
+    "unchanged peer NF binaries are modified HA implementation",
+    "cold single-process restart versus warm standby is part of the architecture difference"
+  ]
+}

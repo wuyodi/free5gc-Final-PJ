@@ -1,0 +1,22 @@
+{
+  "scope": "independent postflight after N3 and N6 fault injection",
+  "amf_ready": true,
+  "sessions": 2,
+  "subscription_counts": [
+    1,
+    1
+  ],
+  "no_network_fault_rules": true,
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active"
+  },
+  "sctp_association_counts": {
+    "amf": 1,
+    "relay": 2,
+    "gnb": 1
+  },
+  "unit_test_output": ".................Starting upf\n......................Replacing amf Pod\n...........................\n----------------------------------------------------------------------\nRan 66 tests in 0.112s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmp6dddqb1q/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpnhh2mji5/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpoxi7x8ew/payload; live state excluded\n",
+  "passed": true
+}

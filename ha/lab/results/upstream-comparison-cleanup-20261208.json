@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "all isolated comparison workloads stopped, CDRs preserved, original HA deployment postflight passed",
+  "isolated_maintenance": {
+    "upstream-modern-smf-first-preserved": {
+      "passed": true,
+      "scope": "planned shutdown of isolated baseline only; preserve CDR and leave its private database state intact",
+      "cdr_sha256": "db50546a1860f4aade3ede0f33c9f81f8b7f2a96a5229188200f133d699a317a",
+      "cdr_files": 2
+    },
+    "upstream-amf-original-first-preserved": {
+      "passed": true,
+      "scope": "planned shutdown of isolated baseline only; preserve CDR and leave its private database state intact",
+      "cdr_sha256": "5077c1e1b244cdf196a9d8fd6d28805ff88c4955fb38ac6dfce3b8ca821b8194",
+      "cdr_files": 2
+    },
+    "upstream-amf-upf-ha-first-preserved": {
+      "passed": true,
+      "scope": "planned shutdown of isolated baseline only; preserve CDR and leave its private database state intact",
+      "cdr_sha256": "006fdac9c9117611fd85b916f91da9fe56febe643d33cde48854049a02181054",
+      "cdr_files": 2
+    },
+    "upstream-upf-original-first-preserved": {
+      "passed": true,
+      "scope": "planned shutdown of isolated baseline only; preserve CDR and leave its private database state intact",
+      "cdr_sha256": "fa85299dda483bbe5a3ce79200a3b50d33a91c9677f48ead029d07b826502efb",
+      "cdr_files": 2
+    }
+  },
+  "total_cdr_files": 8,
+  "main_ha_postflight": "k8s-main-ha-after-upstream-comparison-20261208.json"
+}

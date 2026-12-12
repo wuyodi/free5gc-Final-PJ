@@ -1,0 +1,8 @@
+# Lab-only binary: hold the first completed release response until AMF disconnects.
+# Ordinary SMF builds cannot enable this fault with an environment variable.
+services:
+  free5gc-smf:
+    environment:
+      SMF_HA_TEST_LOSE_FIRST_RELEASE_REPLY: "1"
+    volumes:
+      - ../../bin/smf-reply-loss-lab:/free5gc/smf:ro

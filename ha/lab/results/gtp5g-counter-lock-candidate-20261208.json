@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-08T11:18:46.677659+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "candidate per-URR accounting synchronization, extracted packet/query code exercised with pthread mutex equivalent and memory sanitizers",
+  "candidate_module_sha256": "08f54906f347b7c1ac7b89f5dcef01a8ad6e6e160d41739e71801c3f3055cef0",
+  "source_sha256": {
+    "include/urr.h": "313ebdebbee6c46ee9385988786bcc3cfbff3db7ec41c4e2f7dfec61447a09fa",
+    "include/genl_report.h": "f7dbbab44c81eacd9a43b221b5ca9a134b12f058474bd1f7cf26efb5076106d7",
+    "src/genl/genl_report.c": "8dfabc1958c779c969a84c768c883ff63635d05ece7376704a9d0299477bb519",
+    "src/genl/genl_urr.c": "c19553730b12fa6c9a52dadb53c6fa767638643fcd14ad760ed605c4124dd2e1",
+    "src/gtpu/encap.c": "993df95939ad58a39031385956ecc070a8f2c5e303f205e55024f6d5c796ad62",
+    "src/pfcp/urr.c": "b9ed6c5f4ac5ee3b90dca51c80cd25a40a08e23708ec94018e96b3636c0f7f71"
+  },
+  "artifacts": {
+    "ha/contributions/gtp5g-counter/packet-counter-lock.patch": "349922a20685c92874cb8c7ab40f6ca210cc10d6a45bd59c1eeeaa0650f4dcc9",
+    "ha/contributions/gtp5g-counter/check_packet.py": "7901cd4f8dcb45def093b67ac3c56f9a509d091a3b0c24c8dab48ba021167721",
+    "ha/contributions/gtp5g-counter/packet_fixture.c": "891951abcc225b97b09a211c3859f08e816b6954c8af81e1102315438489aba6"
+  },
+  "patch_clean_apply": true,
+  "build_log": "/tmp/cndifp-gtp5g-third-build.log",
+  "packet_test_log": "PASS: four packet writers plus query reader account for exactly 100000 bytes\nPASS: actual packet path, both period phases, crossing clock, combined threshold/quota, one report without duplicate accounting\n",
+  "changes": [
+    "per-URR spinlock initialized before publication",
+    "packet increment, trigger selection, snapshot and clear share lock",
+    "query and configuration counter reset use same lock",
+    "socket/netlink send occurs after unlock",
+    "one preallocated report per URR replaces temporary pointer/trigger arrays",
+    "quota-action buffers use atomic allocation and retain preallocated buffers instead of allocating after FAR changes"
+  ],
+  "thread_sanitizer": {
+    "passed": false,
+    "initialization_failed": true,
+    "reason": "unexpected memory mapping",
+    "logs": [
+      "/tmp/cndifp-gtp5g-third-tsan.log",
+      "/tmp/cndifp-gtp5g-third-tsan-nopie.log"
+    ]
+  },
+  "limits": [
+    "No live module replacement or kernel spinlock/lockdep verification",
+    "Parallel fixture uses period zero for 100000-byte accounting; period boundary/combined triggers tested serially",
+    "Query lock snippet is extracted from real source; configuration reset only inspected and kernel-built, not executed by pthread fixture",
+    "Quota FAR effects are stubbed; existing PDR bound/allocation-failure/lifetime concerns remain to audit",
+    "START reset still intentionally clears accumulated usage; locking does not make that accounting complete",
+    "Previous-counter query/deletion semantics and report delivery failure retention remain unresolved",
+    "TSan unavailable; do not claim data-race freedom"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "isolated retained listener and initial association lifecycle; not deployed relay command",
+  "source_sha256": {
+    "internal/n2relay/listener_linux.go": "2ddc17d946b07dd88ceb1f00feb88d2909f83fa621d0c2b9ccdce3f641065065",
+    "internal/n2relay/listener_linux_test.go": "1a0562f8e0dfe15e9fb73a547a0b995f220e76d6e91011d7ecf9a31fccc80c76"
+  },
+  "command": "go test -race ./internal/n2relay -count=3",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t6.816s\n",
+  "checks": [
+    "Accept4 obtains original accepted descriptor with CLOEXEC and Close synchronization",
+    "listener closes and replacement rebinds same endpoint while accepted association remains bidirectionally usable",
+    "replacement listener accepts a new association",
+    "cancelled or closed listener stops accept",
+    "real NG Setup request/backend response followed by standby ACK then front response",
+    "owner forwarding and clean lock transfer preserve streams",
+    "invalid first NGAP type or nonzero setup stream rejected with front FD cleanup",
+    "missing initial standby ACK leaves journal dirty and sends no NG Setup response to gNB"
+  ],
+  "finding": "library listener Close reports EOPNOTSUPP for shutdown on this kernel but closes both descriptors; wrapper excludes only this known shutdown error and preserves other close errors",
+  "remaining": [
+    "production main active/backup process lifecycle and control-channel discovery",
+    "automatic standby process restart and registry replacement",
+    "two-UE live relay container failure acceptance"
+  ],
+  "limitations": [
+    "listener rebind tested in same process, not proof of complete relay process HA",
+    "command and deployed binary unchanged"
+  ]
+}

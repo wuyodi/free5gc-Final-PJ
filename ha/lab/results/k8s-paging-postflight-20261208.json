@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "scope": "independent two-UE postflight after AMF/SMF paging takeover; no fault",
+  "amf_ready": true,
+  "ue_count": 2,
+  "session_count": 2,
+  "owners": {
+    "amf": "active",
+    "smf": "active"
+  },
+  "connected": {
+    "ue": true,
+    "ue2": true
+  },
+  "uplink": {
+    "ue": true,
+    "ue2": true
+  },
+  "downlink": {
+    "imsi-208930000000002": true,
+    "imsi-208930000000001": true
+  },
+  "binary_sha256": {
+    "amf-ha": "091689add65e1a13df77e93828446118ea5f3f260606c6f8d5788350778a8a1d",
+    "smf": "f62cbd03618013cee97d0b05a20adf7e38e9a010504857786dad466cea49e5fb",
+    "n2relay": "14ec3ac28e1da6eb49eacad3eef5a96501f77fb99d55a130cd581b6393c7faad"
+  }
+}

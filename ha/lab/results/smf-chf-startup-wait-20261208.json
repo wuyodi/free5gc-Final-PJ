@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-08T10:36:58.603296+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "hold SMF ownership during known unresolved CHF startup replay; SBI remains gated",
+  "tests_log": "/tmp/cndifp-chf-startup-wait-tests.log",
+  "tests_output": "ok  \tgithub.com/free5gc/smf/internal/sbi/processor\t13.850s\nok  \tgithub.com/free5gc/smf/internal/context\t(cached)\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.415s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.458s\nok  \tgithub.com/free5gc/smf/pkg/utils\t(cached)\n?   \tgithub.com/free5gc/smf/pkg/service\t[no test files]\n",
+  "checks": [
+    "HTTP 503 does not return startup failure",
+    "same request body and sequence retried after CHF accepts",
+    "parent cancellation interrupts retry delay and leaves pending request intact",
+    "invalid nil restored Session fails without retry"
+  ],
+  "source_sha256": {
+    "internal/sbi/processor/smf_ha.go": "7e62c35ab15c7b6601a14a4fb570c619d370a721852d8ae946c321bb7a8c0ab9",
+    "internal/sbi/processor/charging_pending_test.go": "3b3a164c7e16cde38cc7bec39ae45f0d9275877494f3756a3ef93b4869270f0e"
+  },
+  "limits": [
+    "Not deployed yet",
+    "SBI remains unavailable while CHF replay is unresolved",
+    "No assertion of new usage accounting completeness while PFCP report handler is still gated",
+    "No arbitrary dirty recovery or CHF restart durability"
+  ]
+}

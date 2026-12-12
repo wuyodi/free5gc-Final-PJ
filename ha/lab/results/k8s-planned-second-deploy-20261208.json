@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "fresh single-node staged Kubernetes deployment; no failover",
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 1,
+  "sessions": 1,
+  "ping": true
+}

@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "scope": "single VM, two synthetic UEs, active IPv4 sessions, sequential AMF/SMF SIGKILL, UPF alive",
+  "error": "two-UE checkpoint did not settle",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 70.295,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

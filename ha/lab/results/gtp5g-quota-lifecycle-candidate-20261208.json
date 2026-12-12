@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-08T11:51:40.802862+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "isolated quota lifecycle and accounting candidate; school demo remains on existing kernel",
+  "before_log": "/tmp/cndifp-gtp5g-quota-before-final.log",
+  "after_log": "PASS: both allocation failures preserve state; 64 exhaust/replenish cycles; repeated calls; exhausted URR free has no leak/double free\n",
+  "parallel_accounting_log": "PASS: four packet writers plus query reader account for exactly 100000 bytes\nPASS: actual packet path, both period phases, crossing clock, combined threshold/quota, one report without duplicate accounting\n",
+  "build_log": "/tmp/cndifp-gtp5g-fourth-build.log",
+  "candidate_module_sha256": "083598bddc38174bc75f6d0dde1f2bc468d013381d2bc7603191876ba5bbdff2",
+  "artifacts": {
+    "ha/contributions/gtp5g-counter/packet-counter-quota-lifecycle.patch": "208d4b5b8eb540afd00028ca41d645d948a846ee9086c11e40e6eaa683fb329a",
+    "ha/contributions/gtp5g-counter/check_quota.py": "ad6e0c545343f70ca5ef416b975e3f02dc06e94620b71edc1a53233feac29f90",
+    "ha/contributions/gtp5g-counter/quota_fixture.c": "b8f053fff7437fd6c6092116d171a8373faa2cd9674c86b3edd8d037094c9e4e"
+  },
+  "correction": "Initial quota logs only showed Python SyntaxError; corrected fixture was actually executed and passed. Initial commentary claiming pass was corrected to user.",
+  "limits": [
+    "Not deployed; no kernel lockdep/TSan proof",
+    "Allocation failure preserves state but forwarding enforcement policy not tested",
+    "PDR count boundary and shared FAR/multiple-URR policy unresolved",
+    "Deletion frees buffers; does not prove restoration of FAR for a surviving PDR",
+    "Candidate is supplementary research, not school demonstration baseline"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "mode": "restore",
+  "scope": "planned SMF baseline switch with intentional deregistration and fresh Sessions",
+  "deregistered": true,
+  "new_sessions": {
+    "ue": {
+      "id": 1,
+      "address": "10.62.0.1"
+    },
+    "ue2": {
+      "id": 1,
+      "address": "10.62.0.2"
+    }
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "peers_preserved": true
+}

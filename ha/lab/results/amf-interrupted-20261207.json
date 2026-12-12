@@ -1,0 +1,11 @@
+{
+  "started_at": "2026-12-07T08:13:06.363804+00:00",
+  "active_killed": "free5gc-amf",
+  "standby": "free5gc-amf-backup",
+  "dirty_marker_retained": true,
+  "stale_state_refused": true,
+  "standby_became_owner": false,
+  "continuity_restored": false,
+  "scope": "fail-closed safety test; operator reset required, not seamless in-flight failover",
+  "safety_test_passed": true
+}

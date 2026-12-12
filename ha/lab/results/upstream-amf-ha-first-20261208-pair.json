@@ -1,0 +1,17 @@
+{
+  "measurement_completed": true,
+  "nf": "amf",
+  "binary_sha256": "b0d6cb1f59574050e4dad5ec4a91c09aa1bd84749f9c5c5b53b475e6d85b0623",
+  "runs": {
+    "control": {
+      "result": "upstream-amf-ha-first-20261208-control.json",
+      "exit_code": 0,
+      "continuity_passed": true
+    },
+    "fault": {
+      "result": "upstream-amf-ha-first-20261208-fault.json",
+      "exit_code": 0,
+      "continuity_passed": true
+    }
+  }
+}

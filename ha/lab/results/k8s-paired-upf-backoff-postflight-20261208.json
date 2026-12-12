@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "amf_ready": true,
+  "sessions": 2,
+  "smf_owner": "active",
+  "backoff_max": "1s",
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

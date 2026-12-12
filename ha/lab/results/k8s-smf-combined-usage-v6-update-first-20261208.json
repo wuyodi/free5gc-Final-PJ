@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "scope": "planned v5 to v6 update preserving combined usage triggers; existing two Sessions",
+  "candidate_sha256": "e8ec2e64309a5727c7f94711a08c5e2533835e3acfb34ef930b018f3680d2a59",
+  "before_checkpoint_version": 5,
+  "before_journal_records": 0,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 126.222,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.291,
+      "rtt_max_ms": 23.259,
+      "all_received": true
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 129.437,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.248,
+      "rtt_max_ms": 23.649,
+      "all_received": true
+    }
+  },
+  "observed_checkpoint_recovery_ms": 3327.13,
+  "new_pod": true,
+  "fixed_endpoint_preserved": true,
+  "peers_preserved": true,
+  "restored": true,
+  "amf_refs_preserved": true,
+  "nas_counts_preserved": true,
+  "smf_identities_preserved": true,
+  "unexpected_ue_events": {
+    "ue": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    },
+    "ue2": {
+      "registration": 0,
+      "authentication": 0,
+      "session_establishment": 0,
+      "radio_failure": 0
+    }
+  },
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "after_checkpoint_version": 6,
+  "release_outbox_remaining": 0,
+  "report_reply_records": 203,
+  "mounted_candidate_verified": true,
+  "journal_records": 0,
+  "journal_count_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "commit_token_present": true,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 47.208,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

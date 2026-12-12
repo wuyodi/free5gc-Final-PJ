@@ -1,0 +1,45 @@
+{
+  "owner": "active",
+  "slots": {
+    "active": {
+      "restart_count": 8,
+      "last_exit": 0,
+      "logs": {
+        "current": {
+          "SMF HA charging invocation remains unresolved": 0,
+          "PFCP server startup failed": 0,
+          "SMF HA owner ready": 1,
+          "SMF HA resumed existing PFCP association": 1,
+          "SMF HA checkpoint remains dirty": 1
+        },
+        "previous": {
+          "SMF HA charging invocation remains unresolved": 1,
+          "PFCP server startup failed": 1,
+          "SMF HA owner ready": 1,
+          "SMF HA resumed existing PFCP association": 1,
+          "SMF HA checkpoint remains dirty": 0
+        }
+      }
+    },
+    "backup": {
+      "restart_count": 8,
+      "last_exit": 0,
+      "logs": {
+        "current": {
+          "SMF HA charging invocation remains unresolved": 0,
+          "PFCP server startup failed": 0,
+          "SMF HA owner ready": 0,
+          "SMF HA resumed existing PFCP association": 0,
+          "SMF HA checkpoint remains dirty": 0
+        },
+        "previous": {
+          "SMF HA charging invocation remains unresolved": 1,
+          "PFCP server startup failed": 1,
+          "SMF HA owner ready": 1,
+          "SMF HA resumed existing PFCP association": 1,
+          "SMF HA checkpoint remains dirty": 0
+        }
+      }
+    }
+  }
+}

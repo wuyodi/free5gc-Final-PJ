@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "planned_rounds": 5,
+  "rounds": [
+    {
+      "round": 1,
+      "passed": true,
+      "result": "round-1/summary.json"
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "result": "round-2/summary.json"
+    },
+    {
+      "round": 3,
+      "passed": true,
+      "result": "round-3/summary.json"
+    },
+    {
+      "round": 4,
+      "passed": true,
+      "result": "round-4/summary.json"
+    },
+    {
+      "round": 5,
+      "passed": true,
+      "result": "round-5/summary.json"
+    }
+  ],
+  "started": "2026-12-08T13:00:46.240808+00:00",
+  "finished": "2026-12-08T13:14:31.674223+00:00"
+}

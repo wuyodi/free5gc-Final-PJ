@@ -1,0 +1,20 @@
+{
+  "scope": "independent postflight after CHF repair and relay takeover; current charging sessions only",
+  "amf_ready": true,
+  "sessions": 2,
+  "subscription_counts": [
+    1,
+    1
+  ],
+  "charging_reference_present": [
+    true,
+    true
+  ],
+  "relay_owner": "active",
+  "chf_observation_since": "2026-12-08T06:16:01Z",
+  "cdr_upload_success_count": 42,
+  "chf_error_count": 0,
+  "chf_5xx_count": 0,
+  "unit_test_output": ".................Starting upf\n......................Replacing amf Pod\n................................\n----------------------------------------------------------------------\nRan 71 tests in 0.148s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmpbuujr4de/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpefmot0ld/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmp5_z7bolk/payload; live state excluded\n",
+  "passed": true
+}

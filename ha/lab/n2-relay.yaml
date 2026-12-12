@@ -1,0 +1,19 @@
+services:
+  n2relay:
+    image: sha256:bf5f9887fd3abdd243edbfc24484909c30d1bf20906469cdd4b6de54c3f3a834 # free5gc/amf:latest
+    pull_policy: never
+    command: ["./n2relay", "-listen", "10.203.0.19:38412", "-backend", "10.203.0.18:38412"]
+    volumes:
+      - ../../bin/n2relay:/free5gc/n2relay:ro
+    networks:
+      privnet:
+        ipv4_address: 10.203.0.19
+    depends_on:
+      free5gc-amf:
+        condition: service_healthy
+  gnb:
+    volumes:
+      - ./config/gnb-relay.yaml:/config/gnb.yaml:ro
+    depends_on:
+      n2relay:
+        condition: service_started

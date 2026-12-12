@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-08T10:57:29.312844+00:00",
+  "passed": true,
+  "tests": 112,
+  "log": "/tmp/cndifp-startup-usage-probe-tests.log",
+  "checks": [
+    "usage growth requires new report identity plus positive volume",
+    "same queued reports and duplicate identities do not count as growth",
+    "startup usage option requires handoff before any cluster access",
+    "summaries omit original UPF identity"
+  ],
+  "files": {
+    "ha/k8s/chf_outage.py": "af02ad84406d49cb57bcdb808da903ddf250f81fbbff54dd1c23760b82da98cc",
+    "ha/test_k8s_chf_outage.py": "22fa6d917bcbc3325dd8aaa7fd9169ae53a3eb5be898f97856120c9d42e2bc89"
+  }
+}

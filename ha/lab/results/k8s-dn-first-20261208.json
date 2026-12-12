@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "single-node synthetic DN 10.204.0.60, primary UPF, connected two-UE downlink baseline; no paging/failover",
+  "downlink": {
+    "imsi-208930000000001": {
+      "exit_code": 0,
+      "output": "Defaulted container \"probe\" out of: probe, ue-route (init)\nPING 10.60.0.1 (10.60.0.1) from 10.204.0.60 : 56(84) bytes of data.\n64 bytes from 10.60.0.1: icmp_seq=1 ttl=63 time=5.24 ms\n64 bytes from 10.60.0.1: icmp_seq=2 ttl=63 time=1.10 ms\n64 bytes from 10.60.0.1: icmp_seq=3 ttl=63 time=0.925 ms\n64 bytes from 10.60.0.1: icmp_seq=4 ttl=63 time=2.31 ms\n64 bytes from 10.60.0.1: icmp_seq=5 ttl=63 time=1.72 ms\n\n--- 10.60.0.1 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4035ms\nrtt min/avg/max/mdev = 0.925/2.259/5.244/1.570 ms\n",
+      "passed": true
+    },
+    "imsi-208930000000002": {
+      "exit_code": 0,
+      "output": "Defaulted container \"probe\" out of: probe, ue-route (init)\nPING 10.60.0.3 (10.60.0.3) from 10.204.0.60 : 56(84) bytes of data.\n64 bytes from 10.60.0.3: icmp_seq=1 ttl=63 time=0.819 ms\n64 bytes from 10.60.0.3: icmp_seq=2 ttl=63 time=1.69 ms\n64 bytes from 10.60.0.3: icmp_seq=3 ttl=63 time=1.28 ms\n64 bytes from 10.60.0.3: icmp_seq=4 ttl=63 time=1.49 ms\n64 bytes from 10.60.0.3: icmp_seq=5 ttl=63 time=1.13 ms\n\n--- 10.60.0.3 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4038ms\nrtt min/avg/max/mdev = 0.819/1.282/1.691/0.298 ms\n",
+      "passed": true
+    }
+  },
+  "peers_preserved": true,
+  "session_identity_preserved": true,
+  "amf_refs_preserved": true
+}

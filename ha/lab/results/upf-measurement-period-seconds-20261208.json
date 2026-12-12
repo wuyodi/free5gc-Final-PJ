@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-08T11:01:38.232187+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "Create/Update URR netlink measurement period encoded in seconds, userspace ticker retains duration",
+  "before_log": "--- FAIL: TestURRKernelMeasurementPeriodUsesSeconds (0.00s)\n    urr_period_test.go:26: \n        \tError Trace:\t/home/user/cndiFP/go-upf/internal/forwarder/urr_period_test.go:26\n        \tError:      \tNot equal: \n        \t            \texpected: 0x1\n        \t            \tactual  : 0x3b9aca00\n        \tTest:       \tTestURRKernelMeasurementPeriodUsesSeconds\nFAIL\nFAIL\tgithub.com/free5gc/go-upf/internal/forwarder\t0.007s\nFAIL\n",
+  "after_log": "ok  \tgithub.com/free5gc/go-upf/internal/forwarder\t1.026s\n",
+  "tested_seconds": [
+    1,
+    10,
+    3600,
+    4294967295
+  ],
+  "source_sha256": {
+    "internal/forwarder/gtp5g.go": "33062d7eb49746864f9e162ed191863df457b8cf3da82cde550dfbbc466ed1b2",
+    "internal/forwarder/urr_period_test.go": "93215d918473bba51875b897714ded667cac494b58587f598e804b120b5f18ba"
+  },
+  "limits": [
+    "Focused race-enabled plan serialization test only, no live kernel application",
+    "Does not resolve 0.9.5 current/previous counter selection",
+    "Existing period-update userspace ticker TODO remains"
+  ]
+}

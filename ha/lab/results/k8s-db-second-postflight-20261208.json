@@ -1,0 +1,24 @@
+{
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 1,
+  "sessions": 1,
+  "members": [
+    {
+      "name": "db:27017",
+      "state": 1,
+      "health": 1
+    },
+    {
+      "name": "db2:27017",
+      "state": 2,
+      "health": 1
+    },
+    {
+      "name": "db3:27017",
+      "state": 2,
+      "health": 1
+    }
+  ],
+  "passed": true
+}

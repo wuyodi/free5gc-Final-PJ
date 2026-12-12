@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "scope": "AMF owner failure with retained relay frontend and ACK-published replacement backend; two existing UE sessions",
+  "amf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 124.11,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 3.142,
+        "rtt_max_ms": 20.801,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 120.632,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 3.411,
+        "rtt_max_ms": 20.244,
+        "all_received": true
+      }
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    },
+    "passed": true,
+    "signal": "SIGKILL",
+    "fault_command_window": [
+      31078.140895886,
+      31078.258522988
+    ]
+  },
+  "frontend_preserved": true,
+  "backend_replaced": true,
+  "relay_owner_preserved": true,
+  "relay_pod_preserved": true,
+  "replacement_pair_replicated": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 42.644,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

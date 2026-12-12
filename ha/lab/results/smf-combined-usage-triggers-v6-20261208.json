@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-08T11:11:04.974714+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "retain simultaneous mapped usage triggers on one accounting container, preserve queue/replay, introduce v6 checkpoint writer",
+  "checks": [
+    "one PFCP usage report with VOLTH and VOLQU preserves both mapped triggers and one 1008-byte volume",
+    "explicit procedure override replaces trigger list",
+    "JSON and full Session graph preserve queued trigger list",
+    "recovery queue accepts two reports 42 and 43, identical PFCP replay does not add another, real CHF HTTP receives total 85 and both triggers for each unit",
+    "FINAL anywhere in trigger list suppresses new quota request",
+    "snapshot uses v6 so older readers reject instead of ignoring trigger list",
+    "helper readers accept supported versions including v6 and reject future v7/missing outbox"
+  ],
+  "go_log": "ok  \tgithub.com/free5gc/smf/internal/context\t10.769s\nok  \tgithub.com/free5gc/smf/internal/sbi/processor\t13.912s\nok  \tgithub.com/free5gc/smf/internal/sbi/consumer\t5.420s\nok  \tgithub.com/free5gc/smf/internal/pfcp\t2.504s\nok  \tgithub.com/free5gc/smf/pkg/utils\t(cached)\n?   \tgithub.com/free5gc/smf/pkg/service\t[no test files]\n",
+  "helper_tests": 113,
+  "helper_log": "/tmp/cndifp-combined-usage-tools-final.log",
+  "source_sha256": {
+    "internal/context/sm_context.go": "63c4c4fca5a7075ba4eb01e7a77c6b8ef2ed8671aa851969d58eae138507f134",
+    "internal/context/pfcp_reports.go": "797c528e6a8d66efbcc7b214d8d6d0dbb1fe58b64f8b34d07bfc78df1dcc389c",
+    "internal/context/pfcp_reports_test.go": "cbadc126609065bb16f6ee005877889da09a8c26ea79c49d7a58bde4649d2231",
+    "internal/context/ha_session_test.go": "d92fced656d7f1cfec849d50b9f2032572097ef746929cfaca6e24eff62acf1a",
+    "internal/context/ha_checkpoint.go": "f0d082a935b3b7e63be80b275aef1a63198d2c8048ed9040c32e361ef9e560a5",
+    "internal/context/ha_charging_release_test.go": "b3e8e71e17275d27aaaf3b0d13eb7d6186fce1078b46416dc7261fdca60001b0",
+    "internal/sbi/processor/charging.go": "5fca14b2b3f00076c803b321613e482335f3b8409a942a29b4790c4071d6e33a",
+    "internal/sbi/processor/charging_trigger_internal_test.go": "1dde7499c105160fbd7b863a4f73b9c0e1a26dd871cbafeb0d41a7a2c82e1f72",
+    "internal/sbi/processor/session_report_replay_test.go": "eb7d212bb155eafaf4fc698a310c0908de46adff18d0de26a7e0eb0d953124a0"
+  },
+  "limits": [
+    "Not built/deployed or live v5-to-v6 migration tested",
+    "No downgrade to v5 binary after v6 write",
+    "Only existing mapped PFCP triggers retained; unsupported triggers remain outside charging mapping",
+    "Real HTTP fixture is not complete CHF account/CDR persistence proof",
+    "Kernel candidate remains undeployed with unresolved parallel accounting synchronization"
+  ]
+}

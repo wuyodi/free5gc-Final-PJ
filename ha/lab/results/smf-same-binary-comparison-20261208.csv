@@ -1,0 +1,9 @@
+ha,condition,ue,sent,received,loss_percent,bounded_max_reply_gap_ms,release_received,replacement_established,continuity_passed,scheduling_max_gap_ms,source
+off,control,ue,300,300,0.0,125.867,True,True,True,38.899,k8s-same-binary-smf-off-control-first-20261208.json
+off,control,ue2,300,300,0.0,125.882,True,True,True,38.899,k8s-same-binary-smf-off-control-first-20261208.json
+off,fault,ue,300,20,93.333,,False,False,False,54.677,k8s-same-binary-smf-off-fault-first-20261208.json
+off,fault,ue2,300,20,93.333,,False,False,False,54.677,k8s-same-binary-smf-off-fault-first-20261208.json
+on,control,ue,300,300,0.0,112.543,True,True,True,37.105,k8s-same-binary-smf-on-control-first-20261208.json
+on,control,ue2,300,300,0.0,122.506,True,True,True,37.105,k8s-same-binary-smf-on-control-first-20261208.json
+on,fault,ue,300,300,0.0,111.135,True,True,True,30.495,k8s-same-binary-smf-on-fault-first-20261208.json
+on,fault,ue2,300,300,0.0,113.562,True,True,True,30.495,k8s-same-binary-smf-on-fault-first-20261208.json

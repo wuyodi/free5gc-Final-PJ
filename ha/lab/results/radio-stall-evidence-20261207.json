@@ -1,0 +1,94 @@
+{
+  "scope": "diagnostic observation; no AMF fault in round 2 control; headers/timing only, no NAS packet bodies",
+  "running_ueransim_version": "v3.3.0",
+  "reference_source_commit": "6bf5a1a96aaef6ae8778b9d8b477ac6e2bbf8156",
+  "reference_source_url": "https://github.com/aligungr/UERANSIM/tree/v3.3.0",
+  "exact_binary_source_match_verified": false,
+  "independent_guest_sampler_period_ms": 20,
+  "guest_scheduling_events": [
+    {
+      "at": 1796634551.7478716,
+      "wall_gap": 12.529711246490479,
+      "monotonic_gap": 12.52971140199952,
+      "clock_step": -1.5550904208794236e-07
+    },
+    {
+      "at": 1796634564.3713613,
+      "wall_gap": 1.9031355381011963,
+      "monotonic_gap": 1.903135423999629,
+      "clock_step": 1.1410156730562449e-07
+    },
+    {
+      "at": 1796634678.0222478,
+      "wall_gap": 1.824460506439209,
+      "monotonic_gap": 1.8244606130010652,
+      "clock_step": -1.0656185622792691e-07
+    },
+    {
+      "at": 1796634692.2508585,
+      "wall_gap": 1.1882877349853516,
+      "monotonic_gap": 1.1882881299989094,
+      "clock_step": -3.9501355786342174e-07
+    },
+    {
+      "at": 1796634743.7740216,
+      "wall_gap": 0.20537924766540527,
+      "monotonic_gap": 0.2053796100008185,
+      "clock_step": -3.6233541322872043e-07
+    },
+    {
+      "at": 1796634757.087319,
+      "wall_gap": 1.322157621383667,
+      "monotonic_gap": 1.322157418999268,
+      "clock_step": 2.0238439901731908e-07
+    }
+  ],
+  "heartbeat_gaps": [
+    {
+      "type": "heartbeat",
+      "from": "2026-12-07T09:08:59.160291076Z",
+      "to": "2026-12-07T09:09:11.746782102Z",
+      "gap_ms": 12586
+    },
+    {
+      "type": "heartbeat",
+      "from": "2026-12-07T09:09:22.009586312Z",
+      "to": "2026-12-07T09:09:24.357018274Z",
+      "gap_ms": 2347
+    },
+    {
+      "type": "heartbeat_ack",
+      "from": "2026-12-07T09:08:59.160634504Z",
+      "to": "2026-12-07T09:09:11.763095642Z",
+      "gap_ms": 12602
+    },
+    {
+      "type": "heartbeat_ack",
+      "from": "2026-12-07T09:09:22.011286788Z",
+      "to": "2026-12-07T09:09:24.358419788Z",
+      "gap_ms": 2347
+    }
+  ],
+  "radio_events": [
+    "ue-1  | [2026-12-07 09:09:11.793] [rrc] [debug] Signal lost for cell[1], total [0] cells in coverage",
+    "ue-1  | [2026-12-07 09:09:11.793] [nas] [error] Radio link failure detected",
+    "ue-1  | [2026-12-07 09:09:14.258] [nas] [debug] Sending Service Request due to [IDLE-UPLINK-DATA-PENDING]",
+    "ue-1  | [2026-12-07 09:09:14.277] [nas] [info] Service Accept received",
+    "ue-1  | [2026-12-07 09:09:24.365] [rrc] [debug] Signal lost for cell[2], total [0] cells in coverage",
+    "ue-1  | [2026-12-07 09:09:24.365] [nas] [error] Radio link failure detected"
+  ],
+  "quiet_fresh_control": {
+    "transmitted": 600,
+    "received": 600,
+    "duration_ms": 60697,
+    "max_observed_heartbeat_gap_ms": 1163,
+    "clock_steps": []
+  },
+  "long_idle_preflight": {
+    "transmitted": 600,
+    "received": 0,
+    "fault_injected": false,
+    "excluded_from_matched_fresh_trials": true
+  },
+  "conclusion": "A 12.5297-second independent guest execution gap coincided with a 12.586-second radio heartbeat gap and radio failure in the no-fault control. Host-side reason remains unverified; this is not proof of a unique cause."
+}

@@ -1,0 +1,23 @@
+{
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 2,
+  "sessions": 2,
+  "owners": {
+    "amf": "active",
+    "smf": "active"
+  },
+  "endpoints": {
+    "amf": [
+      "10.204.0.18"
+    ],
+    "smf": [
+      "10.204.0.2"
+    ]
+  },
+  "waiting": {
+    "amf": true,
+    "smf": true
+  },
+  "passed": true
+}

@@ -1,0 +1,319 @@
+{
+  "passed": true,
+  "scope": "single VM; three data-bearing MongoDB voters; primary process SIGKILL; intentional UE restart after continuity check",
+  "primary_before": "db2",
+  "observer": "db",
+  "started_at": "2026-12-07T15:47:15.343445+00:00",
+  "fault_at_epoch_ms": 1796658435952.7217,
+  "primary_after": "db:27017",
+  "observed_write_recovery_ms": 11136.278,
+  "existing_session_ping": true,
+  "unplanned_registration_attempts": 0,
+  "unplanned_session_establishments": 0,
+  "fresh_ue_ping": true,
+  "primary_still_down_during_checks": true,
+  "client_probes": [
+    {
+      "ok": true,
+      "index": 0,
+      "at": 1796658435507,
+      "primary": "db2:27017"
+    },
+    {
+      "ok": true,
+      "index": 1,
+      "at": 1796658435714,
+      "primary": "db2:27017"
+    },
+    {
+      "ok": true,
+      "index": 2,
+      "at": 1796658435919,
+      "primary": "db2:27017"
+    },
+    {
+      "ok": false,
+      "index": 3,
+      "at": 1796658436122
+    },
+    {
+      "ok": true,
+      "index": 4,
+      "at": 1796658447089,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 5,
+      "at": 1796658447298,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 6,
+      "at": 1796658447509,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 7,
+      "at": 1796658447714,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 8,
+      "at": 1796658447920,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 9,
+      "at": 1796658448129,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 10,
+      "at": 1796658448340,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 11,
+      "at": 1796658448545,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 12,
+      "at": 1796658448754,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 13,
+      "at": 1796658448966,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 14,
+      "at": 1796658449176,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 15,
+      "at": 1796658449384,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 16,
+      "at": 1796658449590,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 17,
+      "at": 1796658449803,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 18,
+      "at": 1796658450008,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 19,
+      "at": 1796658450217,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 20,
+      "at": 1796658450427,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 21,
+      "at": 1796658450639,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 22,
+      "at": 1796658450845,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 23,
+      "at": 1796658451056,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 24,
+      "at": 1796658451261,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 25,
+      "at": 1796658451468,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 26,
+      "at": 1796658451676,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 27,
+      "at": 1796658451883,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 28,
+      "at": 1796658452100,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 29,
+      "at": 1796658452306,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 30,
+      "at": 1796658452515,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 31,
+      "at": 1796658452727,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 32,
+      "at": 1796658452935,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 33,
+      "at": 1796658453142,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 34,
+      "at": 1796658453350,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 35,
+      "at": 1796658453556,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 36,
+      "at": 1796658453769,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 37,
+      "at": 1796658453994,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 38,
+      "at": 1796658454202,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 39,
+      "at": 1796658454408,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 40,
+      "at": 1796658454623,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 41,
+      "at": 1796658454831,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 42,
+      "at": 1796658455038,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 43,
+      "at": 1796658455248,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 44,
+      "at": 1796658455452,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 45,
+      "at": 1796658455660,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 46,
+      "at": 1796658455876,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 47,
+      "at": 1796658456089,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 48,
+      "at": 1796658456294,
+      "primary": "db:27017"
+    }
+  ],
+  "all_members_restored": true,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 65.501,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "environment_stall_observed": false,
+  "functional_checks_passed": true
+}

@@ -1,0 +1,28 @@
+{
+  "passed": false,
+  "functional_checks_passed": false,
+  "scope": "single VM; stable active IPv4 session; SMF SIGKILL and waiting backup; UPF stays alive; intentional release after continuity probe",
+  "started_at": "2026-12-07T16:38:56.409444+00:00",
+  "victim": "free5gc-smf",
+  "survivor": "free5gc-smf-backup",
+  "fault_at": "2026-12-07T16:38:57.410071+00:00",
+  "ping_transmitted": 300,
+  "ping_received": 300,
+  "reply_window_bounded": true,
+  "max_observed_reply_gap_ms": 126.959,
+  "max_consecutive_missing_replies": 0,
+  "rtt_avg_ms": 1.438,
+  "rtt_max_ms": 9.634,
+  "backup_restored": false,
+  "association_resumed": false,
+  "new_association_setup": false,
+  "original_process_stopped": true,
+  "error": "backup did not restore existing session and association",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 63.585,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "environment_stall_observed": false
+}

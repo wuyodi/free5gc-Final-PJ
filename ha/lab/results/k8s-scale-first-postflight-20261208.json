@@ -1,0 +1,14 @@
+{
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 2,
+  "sessions": 2,
+  "only_upf2": true,
+  "sessions_on_upf2": true,
+  "old_upf_absent": true,
+  "waiting": {
+    "amf": true,
+    "smf": true
+  },
+  "passed": true
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Linux loopback kernel capability test, not deployed relay HA acceptance",
+  "passed": true,
+  "source": "/home/user/cndiFP/amf-Final-PJ/internal/n2relay/socket_retention_test.go",
+  "source_sha256": "9e3d9d203b19fb61ac78184669d32122050db70a8f6821fa55701f2059302278",
+  "checks": [
+    "child receives and echoes NGAP on stream 2",
+    "child and retaining parent report same socket inode",
+    "child termination verified as SIGKILL",
+    "original association transfers both directions after worker death without Dial or Accept",
+    "post-takeover stream 3 preserved",
+    "local and peer endpoints unchanged"
+  ],
+  "commands": [
+    {
+      "command": "go test -race ./internal/n2relay -run TestSCTPSocketSurvivesWorkerSIGKILL -count=3",
+      "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t1.035s\n"
+    },
+    {
+      "command": "go test -race ./internal/n2relay",
+      "output": "ok  \tgithub.com/free5gc/amf/internal/n2relay\t1.143s\n"
+    }
+  ],
+  "limitations": [
+    "Production relay unchanged and still a single process",
+    "Only one retained association, not both relay legs",
+    "No arbitrary in-flight message recovery",
+    "Descriptor inherited at child start; no independent standby SCM_RIGHTS transfer yet",
+    "SCTPConn.Close invokes shutdown on all references to the socket",
+    "Does not cover loss of all descriptor holders, Pod network namespace or VM"
+  ]
+}

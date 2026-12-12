@@ -1,0 +1,23 @@
+{
+  "scope": "read-only health check after isolated upstream builds; no fault injected",
+  "passed": true,
+  "amf_ready": true,
+  "sessions": 2,
+  "upfs": [
+    "UPF2"
+  ],
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "owners": {
+    "amf": "backup",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

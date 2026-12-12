@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-08T09:29:14.139877+00:00",
+  "passed": true,
+  "source_sha256": {
+    "ha/k8s/report_replay.py": "00285af4f0eb7a00a640786a452da17790718b453d6f8f61e4dc440b0aeab650",
+    "ha/k8s/probes/report-replay/main.go": "fa46c74085cbcc90c98b1f4d7e4c2e7fbb0b598260a782a9a74ba9a8084d0bf5",
+    "ha/k8s/probes/report-replay/main_test.go": "62be2fde30d9ba3f34b254a23b3ee080aa5475c7a5348170372d5f3f37911b41",
+    "ha/test_k8s_report_replay.py": "24f763f7f0c636d73fdf3ab5818abb5850875d948d38ec2cb866d8df465b5ba1"
+  },
+  "probe_sha256": "075eda0c27b18f2c9ba36caf3f9693c666b082dcb06cc806adf768f64e6191b2",
+  "build_context": "/home/user/cndiFP/smf go.mod; CGO_ENABLED=0 GOCACHE=/tmp/cndifp-review-cache GOPROXY=off go build -mod=readonly -o <probe> <main.go>",
+  "probe_tests": "go test <main.go> <main_test.go>: passed",
+  "python_tests": "102 Kubernetes helper tests passed",
+  "first_attempt": "timestamp parser rejected Go nanoseconds before owner termination; retained failed result",
+  "live_success": "k8s-report-replay-takeover-second-20261208.json"
+}

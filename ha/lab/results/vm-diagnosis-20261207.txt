@@ -1,0 +1,67 @@
+Guest VM investigation, 2026-12-07, Asia/Taipei.
+No OS configuration, drivers, clocksource or host settings changed.
+
+Confirmed configuration:
+- Guest kernel 6.8.0-149-generic; 4 vCPUs; about 7.8 GiB RAM.
+- Kernel reports VirtualBox host version 7.2.18r175117.
+- Installed VBoxService/VBoxControl: 6.1.32r149290, /opt/VBoxGuestAdditions-6.1.32.
+- /var/log/vboxadd-setup.log reports compile failure against kernel 6.8:
+  strlcpy undeclared; get_user_pages/get_user_pages_remote API mismatches; vm_flags read-only assignment.
+- Running vboxguest is the kernel's in-tree module, not the failed external build.
+- Matching Guest Additions ISO is already mounted at /media/user/VBox_GAs_7.2.18.
+- VBoxControl host-property query fails because opening /dev/vboxguest returns EACCES (strace verified).
+  Do not interpret that command failure alone as broken host connectivity.
+- Workspace and Docker storage are ext4, not VirtualBox shared folders.
+
+Resource snapshot at 17:22:
+- ~4.6 GiB available; ~427 MiB swap used, but vmstat si/so were 0 during the sample.
+- CPU idle ~84-90%, iowait/steal 0 during the sample; memory PSI 0.
+- This does not rule out earlier or host-side resource pressure.
+- No guest suspend/hibernate entries, OOM-kill or soft-lockup entries found in checked boot logs.
+
+Interpretation:
+rtkit canary starvation at 17:09:11 independently corroborates the 12.53 s guest sampler gap
+and 12.59 s radio heartbeat gap recorded in radio-stall-evidence-20261207.json.
+Kernel long-readout warnings also predate the matched HA experiments.
+The event is not specific to AMF/SCTP. These observations do not establish whether the host paused
+VM execution, suffered scheduling/resource pressure, or encountered another virtualization problem.
+Old Guest Additions have a confirmed build/compatibility problem; a causal connection to the stalls
+has not been proven. Update to match the host as a separate controlled maintenance operation,
+then verify loaded drivers and repeat the comparison; do not declare the stall fixed in advance.
+
+Needed to narrow host-side cause: the host VM's Logs/VBox.log for the current boot, especially
+around guest times 17:09:11 and 17:17:38, plus CPU execution cap and host resource/load information.
+Linux reporting KVM is not by itself evidence that the Windows host uses Hyper-V.
+
+Reference: https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/guestadditions.html
+Oracle recommends matching Guest Additions with the host version.
+
+Kernel excerpts:
+Dec 07 14:30:52 user-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+Dec 07 14:30:52 user-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+Dec 07 14:30:52 user-VirtualBox kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.
+Dec 07 14:30:52 user-VirtualBox kernel: vboxguest: host-version: 7.2.18r175117 0x8000000f
+Dec 07 14:31:00 user-VirtualBox kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 2611533888 wd_nsec: 2611532582
+Dec 07 14:31:10 user-VirtualBox kernel: 06:31:10.033093 automount vbsvcAutomounterMountIt: Running outdated vboxsf module without support for the 'tag' option?
+Dec 07 14:31:13 user-VirtualBox kernel: UBSAN: array-index-out-of-bounds in /build/linux-hwe-6.8-HCTz2i/linux-hwe-6.8-6.8.0/drivers/virt/vboxguest/vboxguest_utils.c:367:20
+Dec 07 15:08:45 user-VirtualBox kernel: clocksource: Long readout interval, skipping watchdog check: cs_nsec: 10723303386 wd_nsec: 10723298057
+
+Independent rtkit excerpts:
+Dec 07 17:01:09 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:01:09 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:03:50 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:03:50 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:04:10 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:04:10 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:04:30 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:04:30 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:07:51 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:07:51 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:09:11 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:09:11 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:13:32 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:13:32 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:21:14 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:21:14 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.
+Dec 07 17:23:53 user-VirtualBox rtkit-daemon[2095]: The canary thread is apparently starving. Taking action.
+Dec 07 17:23:53 user-VirtualBox rtkit-daemon[2095]: Demoted 7 threads.

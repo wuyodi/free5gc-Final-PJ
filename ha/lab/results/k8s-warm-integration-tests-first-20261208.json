@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "scope": "UPF2 owner observation and distinct lock preflight unit tests; live scale acceptance pending",
+  "test_output": ".................Starting upf\n..............Replacing amf Pod\n...........................\n----------------------------------------------------------------------\nRan 58 tests in 0.106s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmp0ls7gs0a/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpqokt9axf/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpga822fqh/payload; live state excluded\n"
+}

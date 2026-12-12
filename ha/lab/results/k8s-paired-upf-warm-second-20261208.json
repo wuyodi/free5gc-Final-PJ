@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "scope": "SMF owner and UPF container SIGKILL; stable two-UE checkpoint; AMF, relay, Pod endpoints and local state survive",
+  "upf_mode": "local active/backup",
+  "error": "Command '['/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/tools/kubectl', '--kubeconfig', '/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/runtime/kubeconfig', '-n', 'free5gc-ha', 'exec', 'ue-0', '--', 'ping', '-n', '-c', '3', '-W', '2', '-I', 'uesimtun0', '10.204.0.1']' returned non-zero exit status 2.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 23.191,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

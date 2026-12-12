@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "unit/race: one overdue idle UE and 32 future idle UEs restored together",
+  "context_gmm_ngap_race": "passed",
+  "fixed_regression_runs": 20,
+  "old_behavior_overlay": "failed: callback overlapped timer restoration, race detector triggered",
+  "live_expiry_acceptance": "not yet executed"
+}

@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "fault_injected": false,
+  "error": "fresh lab preflight ping 0/5; UE radio failure during initial session setup",
+  "evidence": "UE signal lost/radio failure at 2026-12-07T11:07:22.175Z before any UPF crash injection"
+}

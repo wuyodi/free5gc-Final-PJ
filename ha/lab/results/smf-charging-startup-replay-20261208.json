@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "deployed": false,
+  "scope": "consistent clean-checkpoint startup reconciliation and pending charging replay; not dirty crash recovery",
+  "source_sha256": {
+    "internal/context/ha_charging.go": "b57dec9e27740714da4e2622ab37ab0ded4399d7e6d3f1efc5bb245e8850b2cc",
+    "internal/context/ha_charging_test.go": "fc609933084907faef502c1a271e4964267d7df3f725ddcf9e3b308781c2420b",
+    "internal/context/ha_store.go": "2212a398936d21acc309be0dbb7bed2448f153884d82c2b979681dc2d1c4dc3f",
+    "internal/sbi/consumer/chf_journal_test.go": "b6c8739865f9d8f684d0177ea0090bed159c15c950afc740ba0a9152b3852231",
+    "internal/sbi/processor/smf_ha.go": "774509dd80f147bc817bcffabb9c80b58099cff40a01e663ebb18b89cb73fcfa",
+    "internal/sbi/processor/charging_pending_test.go": "7581e8522dc71c6c7597fa24ed2e38403f8f1632ddb5ece084ef680c7b3052c9"
+  },
+  "test_log_sha256": "74952301635faeeccd4b74f91d9779e647a599f1877d84172a4698ba2866a6a7",
+  "validation": {
+    "context_consumer_processor": "race tests passed",
+    "utils_service": "compiled; no test files",
+    "startup_consistency": "missing/mismatched/ahead/orphan unresolved intent rejected; accepted historical record retained; unpublished temp ignored",
+    "startup_replay": "failed old invocation blocks progress; recovery drains old then new usage; cancellation rejects; duplicate Session entries skipped",
+    "ready_gate": "active, blocked graph or dirty marker prevents successful startup"
+  },
+  "remaining": [
+    "No PFCP input journal or full transaction replay for dirty checkpoint.",
+    "Unresolved orphan invocations still block startup rather than auto-recover.",
+    "Journal garbage collection/watermark and ULCL manual trigger queue remain incomplete.",
+    "No real CHF restart/dedup/debit validation or VM deployment of these new sources."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "scope": "v5 restoration preserves previous-RAN deactivation without binding it to current RAN; legitimate new activation accepted; current-RAN released activation still rejected",
+  "test_output": "ok  \tgithub.com/free5gc/amf/internal/context\t6.244s\nok  \tgithub.com/free5gc/amf/internal/gmm\t2.314s\nok  \tgithub.com/free5gc/amf/internal/ngap\t7.134s\n",
+  "candidate_sha256": "b0d6cb1f59574050e4dad5ec4a91c09aa1bd84749f9c5c5b53b475e6d85b0623"
+}

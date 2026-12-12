@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "intentional complete lab shutdown and state/CDR preservation before fresh deployment; not HA failover",
+  "deregistered_sessions": 2,
+  "cdr_files": 16,
+  "cdr_sha256": "917787a3c664f3d806b22129abd585649a6de2210b7630055111e35011e96909",
+  "cdr_hashes_verified": true,
+  "state_archive": "/opt/cndifp/archive/school-default-v6-first/state",
+  "all_old_pods_stopped": true
+}

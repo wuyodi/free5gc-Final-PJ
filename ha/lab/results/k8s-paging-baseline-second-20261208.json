@@ -1,0 +1,33 @@
+{
+  "passed": false,
+  "control": true,
+  "wake": "downlink",
+  "scope": "no NF fault baseline; connected UE1, other NF, relay, UPF and local state survive",
+  "idle_checkpoint_version": 4,
+  "owner_transferred": false,
+  "owner_unchanged": true,
+  "restored": false,
+  "standby_container_preserved": true,
+  "pod_preserved": true,
+  "idle_preserved": true,
+  "deadline_preserved": true,
+  "nas_counts_preserved": true,
+  "amf_refs_preserved": true,
+  "smf_state_preserved": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 109.953,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.158,
+    "rtt_max_ms": 8.955,
+    "all_received": true
+  },
+  "paging_before_uplink_probe": false,
+  "error": "downlink did not prove paging; no UE2 uplink probe sent",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 33.892,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

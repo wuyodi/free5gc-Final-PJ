@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-08T11:58:32.846302+00:00",
+  "passed": true,
+  "previous_sha256": "5d4d055a57bdbc649e010cf719167ca6c2505d8cce15b12d563feca1a61d708e",
+  "promoted_sha256": "e8ec2e64309a5727c7f94711a08c5e2533835e3acfb34ef930b018f3680d2a59",
+  "evidence": "school-demo-v6-second-20261208/summary.json",
+  "archive": "ha/k8s/runtime/default-v6-promotion-first/previous-smf",
+  "live_mount_unchanged": true,
+  "warning": "previous binary must not be used to read current v6 state"
+}

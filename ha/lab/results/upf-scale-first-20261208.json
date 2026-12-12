@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "scope": "single VM; dynamic second UPF; two UEs; drain retains old session until intentional release; SMF HA before and after removal",
+  "drain_with_live_session": {
+    "allocatedAddresses": 1,
+    "drained": false,
+    "draining": true
+  },
+  "active_deletion_rejected": true,
+  "original_ping_while_draining": true,
+  "error": "two-UE checkpoint did not settle",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 73.582,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "Go subprocess tests of real transaction boundaries with deterministic atomic-rename failure; temporary synthetic state only",
+  "checks": [
+    "AMF dirty write failure exits before business operation",
+    "AMF checkpoint commit failure exits and retains dirty; recovery refuses state",
+    "SMF dirty write failure exits before business operation",
+    "SMF checkpoint commit failure exits and retains dirty"
+  ],
+  "commands": [
+    "go test -race ./internal/context (amf-Final-PJ)",
+    "go test -race ./internal/context (smf)"
+  ],
+  "logs": {
+    "amf": "ok  \tgithub.com/free5gc/amf/internal/context\t6.033s",
+    "smf": "ok  \tgithub.com/free5gc/smf/internal/context\t3.135s"
+  }
+}

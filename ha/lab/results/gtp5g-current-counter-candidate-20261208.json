@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-08T11:03:47.964908+00:00",
+  "passed": true,
+  "deployed": false,
+  "scope": "0.9.5 packet-triggered usage counter selection, deterministic extracted C-function regression and candidate kernel build",
+  "loaded_module_version": "0.9.5",
+  "loaded_srcversion": "73FF371D4BB109B74B9251D",
+  "installed_module_sha256": "e44a85daffc28c50f33a641644a626976ff842ef5aeff7b71a473bf5e6038595",
+  "original_build_module_sha256": "e44a85daffc28c50f33a641644a626976ff842ef5aeff7b71a473bf5e6038595",
+  "candidate_module_sha256": "75c626c8967303fb9924d2d60d4a16abce7df992b3c4c0147740cf2a033f6be0",
+  "patch_sha256": "f8a65d2359116596698fec3b31a6f6179963c16738bf9bcd57768e7f5e018716",
+  "patch_clean_apply_verified": true,
+  "before_log": "FAIL period=10 parity=0 reported=0 remaining=1008\nFAIL period=10 parity=1 reported=0 remaining=1008\nTraceback (most recent call last):\n  File \"/home/user/cndiFP/free5gc-Final-PJ/ha/contributions/gtp5g-counter/check_counter.py\", line 81, in <module>\n    check(parser.parse_args().source)\n  File \"/home/user/cndiFP/free5gc-Final-PJ/ha/contributions/gtp5g-counter/check_counter.py\", line 74, in check\n    subprocess.run([str(binary)], check=True)\n  File \"/usr/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/tmp/tmpwar7sgt9/counter']' returned non-zero exit status 1.\n",
+  "after_log": "PASS: packet-triggered usage reports use and clear the current counter for both period phases and period zero\n",
+  "build_log": "/tmp/cndifp-gtp5g-counter-build.log",
+  "candidate_vermagic": "6.8.0-149-generic SMP preempt mod_unload modversions",
+  "checks": [
+    "Period 10 both phases: packet-triggered report consumes current 1008-byte/12-packet counter, preserves previous 17-byte counter",
+    "Period zero retains original single-counter behavior",
+    "Existing query path continues reporting previous counter without consuming current counter",
+    "All changed declaration and call sites compile in real kernel module",
+    "Patch applies exactly to original four source files"
+  ],
+  "limits": [
+    "Candidate not installed or loaded; existing Sessions and module unchanged",
+    "Deterministic harness does not exercise kernel concurrency, netlink delivery, or period-boundary races",
+    "Periodic query timing and final deletion accounting are separate unresolved paths",
+    "Kernel reload requires controlled Session teardown, state archival, and baseline reconstruction; it cannot be claimed as seamless HA",
+    "UPF seconds conversion remains separately tested but undeployed"
+  ]
+}

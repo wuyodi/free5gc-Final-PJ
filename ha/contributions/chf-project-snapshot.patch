@@ -1,0 +1,257 @@
+diff --git a/internal/cgf/cgf.go b/internal/cgf/cgf.go
+index 378dec1..a76a5b3 100644
+--- a/internal/cgf/cgf.go
++++ b/internal/cgf/cgf.go
+@@ -145,9 +145,13 @@ func OpenServer(ctx context.Context, wg *sync.WaitGroup) *Cgf {
+ func Login() error {
+ 	cgf.connMutex.Lock()
+ 	defer cgf.connMutex.Unlock()
++	return cgf.loginLocked()
++}
+ 
+-	if cgf.conn != nil {
+-		ping_err := cgf.conn.NoOp()
++// The connection is a sequential command/response stream, including NOOP.
++func (f *Cgf) loginLocked() error {
++	if f.conn != nil {
++		ping_err := f.conn.NoOp()
+ 		if ping_err == nil {
+ 			logger.CgfLog.Infof("FTP already login.")
+ 			return nil
+@@ -157,19 +161,19 @@ func Login() error {
+ 	// FTP server is for CDR transfer
+ 	var c *ftp.ServerConn
+ 
+-	c, err := ftp.Dial(cgf.addr, ftp.DialWithTimeout(2*time.Second))
++	c, err := ftp.Dial(f.addr, ftp.DialWithTimeout(2*time.Second))
+ 	if err != nil {
+ 		return err
+ 	}
+ 
+-	err = c.Login(cgf.ftpConfig.Accesses[0].User, cgf.ftpConfig.Accesses[0].Pass)
++	err = c.Login(f.ftpConfig.Accesses[0].User, f.ftpConfig.Accesses[0].Pass)
+ 	if err != nil {
+ 		logger.CgfLog.Warnf("Login FTP server fail")
+ 		return err
+ 	}
+ 
+ 	logger.CgfLog.Info("Login FTP server succeed")
+-	cgf.conn = c
++	f.conn = c
+ 	return err
+ }
+ 
+@@ -206,25 +210,11 @@ func sendFile(localPath, fileName string) error {
+ 		return nil
+ 	}
+ 
+-	if cgf.conn == nil {
+-		err := Login()
+-		if err != nil {
+-			return err
+-		}
+-		logger.CgfLog.Infof("FTP Re-Login Success")
+-	}
+-
+-	ping_err := cgf.conn.NoOp()
+-	if ping_err != nil {
+-		logger.CgfLog.Infof("Faile to ping FTP server, relogin...")
+-		err := Login()
+-		if err != nil {
+-			return err
+-		}
+-		logger.CgfLog.Infof("FTP Re-Login Success")
+-	}
+ 	cgf.connMutex.Lock()
+ 	defer cgf.connMutex.Unlock()
++	if err := cgf.loginLocked(); err != nil {
++		return err
++	}
+ 
+ 	cdrFile, err := os.Open(localPath)
+ 	if err != nil {
+@@ -317,12 +307,15 @@ func (f *Cgf) Terminate() {
+ 		logger.CgfLog.Error("Problem stopping server", "Err", err)
+ 	}
+ 
++	f.connMutex.Lock()
+ 	if f.conn != nil {
+ 		// close ftp connection if exist
+ 		if err := f.conn.Quit(); err != nil {
+ 			logger.CgfLog.Errorf("Problem stopping connection: %+v", err)
+ 		}
++		f.conn = nil
+ 	}
++	f.connMutex.Unlock()
+ 
+ 	var cdrFilePath string
+ 	if factory.ChfConfig.Configuration.Cgf.CdrFilePath == "" {
+diff --git a/internal/cgf/cgf_test.go b/internal/cgf/cgf_test.go
+new file mode 100644
+index 0000000..67c38d0
+--- /dev/null
++++ b/internal/cgf/cgf_test.go
+@@ -0,0 +1,74 @@
++package cgf
++
++import (
++	"bufio"
++	"fmt"
++	"net"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/jlaffaye/ftp"
++)
++
++// An upload's health check must not steal the response to another upload's
++// command. Exercise the actual FTP client while another operation owns the lock.
++func TestUploadHealthCheckWaitsForConnectionLock(t *testing.T) {
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer listener.Close()
++	commands := make(chan string, 16)
++	serverDone := make(chan struct{})
++	go func() {
++		defer close(serverDone)
++		conn, e := listener.Accept()
++		if e != nil {
++			return
++		}
++		defer conn.Close()
++		fmt.Fprint(conn, "220 test ready\r\n")
++		scanner := bufio.NewScanner(conn)
++		for scanner.Scan() {
++			command := scanner.Text()
++			commands <- command
++			if strings.HasPrefix(command, "QUIT") {
++				fmt.Fprint(conn, "221 bye\r\n")
++				return
++			}
++			fmt.Fprint(conn, "200 OK\r\n")
++		}
++	}()
++	conn, err := ftp.Dial(listener.Addr().String(), ftp.DialWithTimeout(time.Second))
++	if err != nil {
++		t.Fatal(err)
++	}
++	original, enabled := cgf, CGFEnable
++	cgf = &Cgf{conn: conn}
++	CGFEnable = true
++	defer func() { conn.Quit(); <-serverDone; cgf, CGFEnable = original, enabled }()
++	cgf.connMutex.Lock()
++	done := make(chan error, 1)
++	missing := filepath.Join(t.TempDir(), "missing.cdr")
++	go func() { done <- sendFile(missing, "test.cdr") }()
++	var early string
++	select {
++	case early = <-commands:
++	case <-time.After(200 * time.Millisecond):
++	}
++	cgf.connMutex.Unlock()
++	select {
++	case err = <-done:
++		if !os.IsNotExist(err) {
++			t.Fatalf("expected missing local file: %v", err)
++		}
++	case <-time.After(2 * time.Second):
++		t.Fatal("upload did not finish after unlock")
++	}
++	if early != "" {
++		t.Fatalf("FTP command escaped operation lock: %s", early)
++	}
++}
+diff --git a/internal/sbi/processor/charging_response_loss_test.go b/internal/sbi/processor/charging_response_loss_test.go
+new file mode 100644
+index 0000000..fab3cf3
+--- /dev/null
++++ b/internal/sbi/processor/charging_response_loss_test.go
+@@ -0,0 +1,83 @@
++package processor
++
++import (
++	"bytes"
++	"encoding/json"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"sync/atomic"
++	"testing"
++
++	"github.com/free5gc/chf/cdr/cdrType"
++	"github.com/free5gc/chf/internal/testutil"
++	"github.com/free5gc/openapi/models"
++	"github.com/stretchr/testify/require"
++)
++
++// Use the real CHF handler and Mongo-backed account operation. Only network
++// response delivery and CDR output are intercepted; CHF stays in one process.
++func TestMongoChargingExactRequestAfterLostHTTPResponse(t *testing.T) {
++	for _, operation := range []string{chargingUpdateOperation, chargingReleaseOperation} {
++		t.Run(operation, func(t *testing.T) {
++			db := testutil.Mongo(t)
++			p, request, ref := chargingRequestSession(t)
++			useMongoQuotaAccount(t, p, db, request.SubscriberIdentifier, "100")
++			calls := countAccountCalls(p)
++			var cdrWrites atomic.Int32
++			var writtenVolume atomic.Int64
++			p.cdrWriter = func(_ string, records []*cdrType.CHFRecord) error {
++				cdrWrites.Add(1)
++				volume, _ := cdrUsageTotals(records)
++				writtenVolume.Add(volume)
++				return nil
++			}
++			var httpCalls atomic.Int32
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				var received models.Chf_ConvCharging_ChargingDataRequest
++				if err := json.NewDecoder(r.Body).Decode(&received); err != nil {
++					http.Error(w, "decode", 400)
++					return
++				}
++				reply := chargingAPIResponse(t, p, received, ref, operation)
++				if httpCalls.Add(1) == 1 {
++					conn, _, err := w.(http.Hijacker).Hijack()
++					if err == nil {
++						conn.Close()
++					}
++					return
++				}
++				for k, v := range reply.Header() {
++					w.Header()[k] = v
++				}
++				w.WriteHeader(reply.Code)
++				w.Write(reply.Body.Bytes())
++			}))
++			defer server.Close()
++			body, err := json.Marshal(request)
++			require.NoError(t, err)
++			send := func() (*http.Response, error) {
++				return server.Client().Post(server.URL, "application/json", bytes.NewReader(body))
++			}
++			response, err := send()
++			require.Error(t, err)
++			require.Nil(t, response)
++			requireQuotaBalance(t, db, request.SubscriberIdentifier, 60)
++			response, err = send()
++			require.NoError(t, err)
++			defer response.Body.Close()
++			data, err := io.ReadAll(response.Body)
++			require.NoError(t, err)
++			status := http.StatusOK
++			if operation == chargingReleaseOperation {
++				status = http.StatusNoContent
++			}
++			require.Equal(t, status, response.StatusCode, string(data))
++			requireQuotaBalance(t, db, request.SubscriberIdentifier, 60)
++			require.Equal(t, int32(2), httpCalls.Load())
++			require.Equal(t, int32(1), calls.Load(), "one debit despite two identical invocations with unchanged retransmission flag")
++			require.Equal(t, int32(1), cdrWrites.Load())
++			require.Equal(t, int64(40), writtenVolume.Load())
++		})
++	}
++}

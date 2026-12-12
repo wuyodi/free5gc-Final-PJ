@@ -1,0 +1,105 @@
+{
+  "passed": false,
+  "scope": "normal owner container termination; two UEs; same Pod and live relay; not permanent scale-in",
+  "amf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": true,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 111.546,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 0.994,
+        "rtt_max_ms": 6.497,
+        "all_received": true
+      },
+      "ue2": {
+        "reply_window_bounded": true,
+        "max_observed_reply_gap_ms": 113.626,
+        "max_consecutive_missing_replies": 0,
+        "rtt_avg_ms": 1.005,
+        "rtt_max_ms": 5.62,
+        "all_received": true
+      }
+    },
+    "all_received": true,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": true,
+    "nas_counts_preserved": true,
+    "smf_identities_preserved": true,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 0,
+        "radio_failure": 0
+      }
+    },
+    "passed": true,
+    "signal": "SIGTERM",
+    "normal_exit": true
+  },
+  "smf": {
+    "victim": "active",
+    "survivor": "backup",
+    "restored": false,
+    "traffic": {
+      "ue": {
+        "reply_window_bounded": false,
+        "max_observed_reply_gap_ms": 106.857,
+        "max_consecutive_missing_replies": 295,
+        "rtt_avg_ms": 1.057,
+        "rtt_max_ms": 1.874,
+        "all_received": false
+      },
+      "ue2": {
+        "reply_window_bounded": false,
+        "max_observed_reply_gap_ms": 110.153,
+        "max_consecutive_missing_replies": 295,
+        "rtt_avg_ms": 1.433,
+        "rtt_max_ms": 2.847,
+        "all_received": false
+      }
+    },
+    "all_received": false,
+    "same_pod": true,
+    "same_standby_container": true,
+    "victim_restarted_waiting": true,
+    "amf_refs_preserved": false,
+    "nas_counts_preserved": false,
+    "smf_identities_preserved": false,
+    "unexpected_ue_events": {
+      "ue": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 2,
+        "radio_failure": 0
+      },
+      "ue2": {
+        "registration": 0,
+        "authentication": 0,
+        "session_establishment": 2,
+        "radio_failure": 0
+      }
+    },
+    "passed": false,
+    "signal": "SIGTERM",
+    "normal_exit": true
+  },
+  "error": "smf normal handoff failed; remaining signals not sent",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 33.113,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

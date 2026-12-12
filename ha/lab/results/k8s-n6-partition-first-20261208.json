@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "scope": "single VM, three-second N6 drop of the two lab UE uplink probe flows; NF processes and Session state survive; interruption is imposed, not an NF failover latency measurement",
+  "upf": "upf2",
+  "plane": "n6",
+  "blocked_seconds": 3,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 3120.715,
+      "max_consecutive_missing_replies": 29,
+      "rtt_avg_ms": 1.39,
+      "rtt_max_ms": 16.355,
+      "all_received": false
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 3129.303,
+      "max_consecutive_missing_replies": 29,
+      "rtt_avg_ms": 1.32,
+      "rtt_max_ms": 23.148,
+      "all_received": false
+    }
+  },
+  "fault_exit_code": 0,
+  "fault_observations": [
+    "dirty_observed=0",
+    "dropped_packets=58",
+    "rule_removed=1"
+  ],
+  "packets_blocked": 58,
+  "dirty_observed": false,
+  "rule_removed": true,
+  "containers_preserved": true,
+  "refs_counts_preserved": true,
+  "session_identity_preserved": true,
+  "upf_epoch_preserved": true,
+  "restoration_completed": false,
+  "unexpected_ue_events": {
+    "ue": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    },
+    "ue2": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    }
+  },
+  "pfcp_session_identity_preserved": true,
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "data_recovered": true,
+  "data_interruption_observed": true,
+  "functional_passed": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 37.076,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

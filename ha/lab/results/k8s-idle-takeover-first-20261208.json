@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "scope": "stable idle UE2 AMF container takeover; connected UE1, relay, SMF, UPF and local state survive",
+  "error": "idle checkpoint not ready; no AMF fault injected",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 33.321,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

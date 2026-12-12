@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "intentional outage recovery after dirty SMF refusal; new Sessions, not seamless HA",
+  "amf_empty": true,
+  "failed_smf_state_archived": true,
+  "owners": {
+    "amf": "active",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "sessions": 2,
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

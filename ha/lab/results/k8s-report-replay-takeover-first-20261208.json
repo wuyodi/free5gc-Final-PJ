@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "scope": "zero-volume report exact-packet retry after clean SIGTERM takeover; first response received, not actual response loss or dirty recovery",
+  "probe_sha256": "075eda0c27b18f2c9ba36caf3f9693c666b082dcb06cc806adf768f64e6191b2",
+  "error": "Invalid isoformat string: '2026-12-08T09:27:51.603094429+00:00'",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 21.861,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

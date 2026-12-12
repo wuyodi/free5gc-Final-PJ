@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "scope": "single VM UE population and low-rate concurrent ICMP; not saturation capacity, NF horizontal scaling or a fault test",
+  "total": 4,
+  "enrollment": [
+    {
+      "ue": "ue3",
+      "observed_add_seconds": 5.358
+    },
+    {
+      "ue": "ue4",
+      "observed_add_seconds": 6.583
+    }
+  ],
+  "cleanup_pending": false,
+  "distinct_resources": {
+    "ip": true,
+    "teid": true,
+    "cp_seid": true,
+    "up_seid": true,
+    "pdr": true,
+    "far": true,
+    "qer": true,
+    "charging_id": true
+  },
+  "sdm_counts": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "serialized_smf_payload_bytes": 92815,
+  "baseline_sessions_preserved": true,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 117.304,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.256,
+      "rtt_max_ms": 10.36,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 117.304
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 120.172,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.299,
+      "rtt_max_ms": 11.734,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 120.172
+    },
+    "ue3": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 139.335,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.055,
+      "rtt_max_ms": 6.07,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 139.335
+    },
+    "ue4": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 120.04,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.17,
+      "rtt_max_ms": 11.813,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 120.04
+    }
+  },
+  "traffic_passed": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "baseline_preserved_after_cleanup": true,
+  "peers_preserved": true,
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "functional_passed": true,
+  "retained_test_fixtures": "Subscriber seed records, completed seed Jobs and private payloads retained; extra UE Pods and network attachments removed.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 43.483,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

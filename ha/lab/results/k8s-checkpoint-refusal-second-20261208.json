@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "scope": "actual NF binaries; synthetic isolated state; no network; production checkpoints untouched",
+  "amf_missing": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  },
+  "amf_dirty": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  },
+  "amf_malformed": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  },
+  "amf_checksum": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  },
+  "smf_missing": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  },
+  "smf_dirty": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  },
+  "smf_malformed": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  },
+  "smf_checksum": {
+    "exit_code": 1,
+    "timed_out": false,
+    "expected_refusal": true,
+    "owner_not_published": true,
+    "dirty_retained": true,
+    "passed": true
+  }
+}

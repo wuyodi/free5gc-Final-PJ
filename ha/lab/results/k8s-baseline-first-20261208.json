@@ -1,0 +1,24 @@
+{
+  "scope": "Kubernetes single-node initial deployment; one UE; no fault injected",
+  "amf_ready": true,
+  "smf_clean": true,
+  "ues": 1,
+  "sessions": 1,
+  "amf_backup_waiting": true,
+  "smf_backup_waiting": true,
+  "traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 109.437,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.186,
+    "rtt_max_ms": 5.238
+  },
+  "all_received": true,
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 30.976,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "passed": true
+}

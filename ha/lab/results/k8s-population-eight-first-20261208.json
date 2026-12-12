@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "scope": "single VM UE population and low-rate concurrent ICMP; not saturation capacity, NF horizontal scaling or a fault test",
+  "total": 8,
+  "enrollment": [
+    {
+      "ue": "ue3",
+      "observed_add_seconds": 5.89
+    },
+    {
+      "ue": "ue4",
+      "observed_add_seconds": 6.111
+    },
+    {
+      "ue": "ue5",
+      "observed_add_seconds": 6.021
+    },
+    {
+      "ue": "ue6",
+      "observed_add_seconds": 6.126
+    },
+    {
+      "ue": "ue7",
+      "observed_add_seconds": 5.968
+    },
+    {
+      "ue": "ue8",
+      "observed_add_seconds": 6.042
+    }
+  ],
+  "cleanup_pending": false,
+  "distinct_resources": {
+    "ip": true,
+    "teid": true,
+    "cp_seid": true,
+    "up_seid": true,
+    "pdr": true,
+    "far": true,
+    "qer": true,
+    "charging_id": true
+  },
+  "sdm_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "serialized_smf_payload_bytes": 182434,
+  "baseline_sessions_preserved": true,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 116.378,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.379,
+      "rtt_max_ms": 8.075,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 116.378
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 112.186,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.25,
+      "rtt_max_ms": 6.188,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 112.186
+    },
+    "ue3": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 117.658,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.416,
+      "rtt_max_ms": 11.174,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 117.658
+    },
+    "ue4": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 114.666,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.389,
+      "rtt_max_ms": 14.677,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 114.666
+    },
+    "ue5": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 114.857,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.374,
+      "rtt_max_ms": 8.66,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 114.857
+    },
+    "ue6": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 112.601,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.325,
+      "rtt_max_ms": 10.509,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 112.601
+    },
+    "ue7": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 113.385,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.296,
+      "rtt_max_ms": 11.357,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 113.385
+    },
+    "ue8": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 114.732,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.306,
+      "rtt_max_ms": 7.822,
+      "sent": 300,
+      "received": 300,
+      "loss_percent": 0.0,
+      "bounded_max_reply_gap_ms": 114.732
+    }
+  },
+  "traffic_passed": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "baseline_preserved_after_cleanup": true,
+  "peers_preserved": true,
+  "final_ping": {
+    "ue": true,
+    "ue2": true
+  },
+  "functional_passed": true,
+  "retained_test_fixtures": "Subscriber seed records, completed seed Jobs and private payloads retained; extra UE Pods and network attachments removed.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 47.669,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

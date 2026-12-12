@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scope": "planned whole UPF Pod replacement to install local standby; measured installation interruption is separate from subsequent container-fault target",
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 29241.275,
+      "max_consecutive_missing_replies": 280,
+      "rtt_avg_ms": 0.955,
+      "rtt_max_ms": 5.93
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 29264.668,
+      "max_consecutive_missing_replies": 280,
+      "rtt_avg_ms": 0.995,
+      "rtt_max_ms": 5.922
+    }
+  },
+  "owner": "active",
+  "standby_waiting": true,
+  "new_upf_pod": true,
+  "peers_preserved": true,
+  "amf_refs_preserved": true,
+  "counts_preserved": true,
+  "session_identity_preserved": true,
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 33.803,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

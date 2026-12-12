@@ -1,0 +1,555 @@
+{
+  "passed": false,
+  "scope": "bounded two-UE Session churn; UE1 continuous, UE2 intentionally replaced; not capacity or long-term availability proof",
+  "initial": {
+    "amf_ready": true,
+    "sessions": 2,
+    "sdm_counts": [
+      1,
+      1
+    ],
+    "charging_refs_present": true,
+    "serialized_checkpoint_bytes": {
+      "amf": 11567,
+      "smf_payload": 47776
+    },
+    "rss_kib": {
+      "amf": 35700,
+      "smf": 36388
+    }
+  },
+  "started_at": "2026-12-08T07:25:10.699194+00:00",
+  "requested_duration_seconds": 600,
+  "requested_cycles": 20,
+  "cycles": [
+    {
+      "index": 1,
+      "elapsed_seconds": 21.743,
+      "operation_seconds": 6.742,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47780
+        },
+        "rss_kib": {
+          "amf": 36232,
+          "smf": 37036
+        }
+      }
+    },
+    {
+      "index": 2,
+      "elapsed_seconds": 51.357,
+      "operation_seconds": 6.357,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47783
+        },
+        "rss_kib": {
+          "amf": 36744,
+          "smf": 36872
+        }
+      }
+    },
+    {
+      "index": 3,
+      "elapsed_seconds": 81.32,
+      "operation_seconds": 6.319,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47786
+        },
+        "rss_kib": {
+          "amf": 36572,
+          "smf": 37208
+        }
+      }
+    },
+    {
+      "index": 4,
+      "elapsed_seconds": 111.917,
+      "operation_seconds": 6.915,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47790
+        },
+        "rss_kib": {
+          "amf": 36724,
+          "smf": 36796
+        }
+      }
+    },
+    {
+      "index": 5,
+      "elapsed_seconds": 141.717,
+      "operation_seconds": 6.714,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47793
+        },
+        "rss_kib": {
+          "amf": 36336,
+          "smf": 37092
+        }
+      }
+    },
+    {
+      "index": 6,
+      "elapsed_seconds": 171.275,
+      "operation_seconds": 6.274,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47802
+        },
+        "rss_kib": {
+          "amf": 36352,
+          "smf": 37700
+        }
+      }
+    },
+    {
+      "index": 7,
+      "elapsed_seconds": 202.396,
+      "operation_seconds": 7.395,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47806
+        },
+        "rss_kib": {
+          "amf": 36848,
+          "smf": 37108
+        }
+      }
+    },
+    {
+      "index": 8,
+      "elapsed_seconds": 231.86,
+      "operation_seconds": 6.86,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47815
+        },
+        "rss_kib": {
+          "amf": 36100,
+          "smf": 37468
+        }
+      }
+    },
+    {
+      "index": 9,
+      "elapsed_seconds": 261.809,
+      "operation_seconds": 6.808,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47819
+        },
+        "rss_kib": {
+          "amf": 36212,
+          "smf": 36468
+        }
+      }
+    },
+    {
+      "index": 10,
+      "elapsed_seconds": 291.336,
+      "operation_seconds": 6.335,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11567,
+          "smf_payload": 47822
+        },
+        "rss_kib": {
+          "amf": 36048,
+          "smf": 37672
+        }
+      }
+    },
+    {
+      "index": 11,
+      "elapsed_seconds": 321.425,
+      "operation_seconds": 6.425,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47827
+        },
+        "rss_kib": {
+          "amf": 36480,
+          "smf": 37436
+        }
+      }
+    },
+    {
+      "index": 12,
+      "elapsed_seconds": 352.205,
+      "operation_seconds": 7.204,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47831
+        },
+        "rss_kib": {
+          "amf": 36056,
+          "smf": 37376
+        }
+      }
+    },
+    {
+      "index": 13,
+      "elapsed_seconds": 382.043,
+      "operation_seconds": 7.042,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47835
+        },
+        "rss_kib": {
+          "amf": 36096,
+          "smf": 37316
+        }
+      }
+    },
+    {
+      "index": 14,
+      "elapsed_seconds": 411.388,
+      "operation_seconds": 6.386,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11567,
+          "smf_payload": 47838
+        },
+        "rss_kib": {
+          "amf": 36288,
+          "smf": 37644
+        }
+      }
+    },
+    {
+      "index": 15,
+      "elapsed_seconds": 441.906,
+      "operation_seconds": 6.905,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11567,
+          "smf_payload": 47842
+        },
+        "rss_kib": {
+          "amf": 36288,
+          "smf": 37716
+        }
+      }
+    },
+    {
+      "index": 16,
+      "elapsed_seconds": 472.668,
+      "operation_seconds": 7.666,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47847
+        },
+        "rss_kib": {
+          "amf": 36832,
+          "smf": 37308
+        }
+      }
+    },
+    {
+      "index": 17,
+      "elapsed_seconds": 502.272,
+      "operation_seconds": 7.271,
+      "release": {
+        "intentional_release": true,
+        "new_reference": true,
+        "release_command_received": true,
+        "replacement_ping": true,
+        "other_sessions_preserved": true,
+        "passed": true
+      },
+      "sample": {
+        "amf_ready": true,
+        "sessions": 2,
+        "sdm_counts": [
+          1,
+          1
+        ],
+        "charging_refs_present": true,
+        "serialized_checkpoint_bytes": {
+          "amf": 11569,
+          "smf_payload": 47851
+        },
+        "rss_kib": {
+          "amf": 36388,
+          "smf": 37072
+        }
+      }
+    }
+  ],
+  "continuous_ue1": {
+    "reply_window_bounded": false,
+    "max_observed_reply_gap_ms": 130.797,
+    "max_consecutive_missing_replies": null,
+    "rtt_avg_ms": null,
+    "rtt_max_ms": null,
+    "sent": 0,
+    "received": 0,
+    "loss_percent": null,
+    "bounded_max_reply_gap_ms": null
+  },
+  "elapsed_seconds": 530.567,
+  "error": "Command '['/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/tools/kubectl', '--kubeconfig', '/home/user/cndiFP/free5gc-Final-PJ/ha/k8s/runtime/kubeconfig', '-n', 'free5gc-ha', 'exec', 'smf-0', '-c', 'backup', '--', 'sh', '-c', 'test ! -e /ha-smf/dirty']' returned non-zero exit status 1.",
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 51.67,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

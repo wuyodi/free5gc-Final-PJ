@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "real input staging and Helm rendering; not a fresh live deployment",
+  "upf_slots": [
+    "active",
+    "backup"
+  ],
+  "lock_paths": [
+    "/opt/cndifp/state/upf"
+  ],
+  "wrapper_present": true,
+  "binary_hashes": {
+    "amf": "b0d6cb1f59574050e4dad5ec4a91c09aa1bd84749f9c5c5b53b475e6d85b0623",
+    "smf": "804c10a6017c2e55704eb328a000eec98c6cee8d7a3dfe277dde7ef049cd8271"
+  },
+  "helm_rendered": true,
+  "unit_test_output": ".................Starting upf\n.............Replacing amf Pod\n...........................\n----------------------------------------------------------------------\nRan 57 tests in 0.097s\n\nOK\nStaged 1 workloads and 1 runtime images at /tmp/tmpczu14_lg/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpeakge50r/payload; live state excluded\nStaged 1 workloads and 1 runtime images at /tmp/tmpnma1_600/payload; live state excluded\n"
+}

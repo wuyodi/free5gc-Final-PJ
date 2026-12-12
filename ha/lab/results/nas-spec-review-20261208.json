@@ -1,0 +1,8 @@
+{
+  "scope": "exact normative PDF downloaded after web reader failed; not certification",
+  "document": "TS 33.501 V17.16.0",
+  "url": "https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/17.16.00_60/ts_133501v171600p.pdf",
+  "sha256": "ccdc4c905f86ef061a812f0b063e6084f3aa800a5070fa4f4594a252d365aef1",
+  "reviewed_clause": "6.4.5",
+  "local_review_copy": "/tmp/cndifp-ts133501-v171600.pdf"
+}

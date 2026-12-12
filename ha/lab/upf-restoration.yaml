@@ -1,0 +1,9 @@
+# Opt-in for this go-upf: Association Setup discards the previous association's rules.
+services:
+  free5gc-smf:
+    environment:
+      SMF_HA_RESTORE_UPF: '1'
+    volumes:
+      - ../runtime/upf-restoration-smf.yaml:/free5gc/config/smfcfg.yaml:ro
+  free5gc-upf:
+    restart: on-failure

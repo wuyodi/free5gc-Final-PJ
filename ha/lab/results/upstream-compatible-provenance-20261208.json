@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "pristine compatible AMF peer and pristine SMF target for isolated controlled comparison; not whole-stack upstream",
+  "amf_commit": "444f15dfa4b2bbe9c26befeadabf7997b9ecc393",
+  "amf_source_files_unchanged": 312,
+  "amf_binary_sha256": "2e4532796712cdbcf4121760c5f3e36c14c25d3836e3745b4ebefa801aff05fc",
+  "smf_commit": "4566f9183a1cae7c23e6860c494acb52d0c9c76e",
+  "smf_binary_sha256": "84ed8f186b8d8b143b093b515d56b1cd77c2da9a0cf79070fcc0546fd5960f4a",
+  "ha_smf_binary_sha256": "e8ec2e64309a5727c7f94711a08c5e2533835e3acfb34ef930b018f3680d2a59",
+  "namespace": "free5gc-baseline",
+  "subnet": "10.205.0.0/24",
+  "state_root": "/opt/cndifp/state-baseline-first",
+  "ue_pools": [
+    "10.64.0.0/16",
+    "10.65.0.0/16"
+  ]
+}

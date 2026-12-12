@@ -1,0 +1,12 @@
+{
+  "different": {
+    "github.com/free5gc/openapi": {
+      "upstream": "v1.3.1-0.20261114120255-a2fc2fa97b0e",
+      "ha": "v1.3.1-0.20261014070323-89accd9890ce"
+    },
+    "github.com/free5gc/nas": {
+      "upstream": "v1.3.1",
+      "ha": "v1.3.0"
+    }
+  }
+}

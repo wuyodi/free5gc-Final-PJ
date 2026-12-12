@@ -1,0 +1,23 @@
+{
+  "passed": false,
+  "scope": "DN-initiated paging baseline without NF fault; UE2 does not generate probe traffic before paging",
+  "idle_before_downlink": true,
+  "downlink": {
+    "exit_code": 0,
+    "output": "Defaulted container \"probe\" out of: probe, ue-route (init)\nPING 10.60.0.3 (10.60.0.3) from 10.204.0.60 : 56(84) bytes of data.\n64 bytes from 10.60.0.3: icmp_seq=2 ttl=63 time=1.02 ms\n64 bytes from 10.60.0.3: icmp_seq=3 ttl=63 time=0.886 ms\n64 bytes from 10.60.0.3: icmp_seq=4 ttl=63 time=0.603 ms\n64 bytes from 10.60.0.3: icmp_seq=5 ttl=63 time=0.773 ms\n64 bytes from 10.60.0.3: icmp_seq=6 ttl=63 time=0.748 ms\n64 bytes from 10.60.0.3: icmp_seq=7 ttl=63 time=1.28 ms\n64 bytes from 10.60.0.3: icmp_seq=8 ttl=63 time=0.779 ms\n64 bytes from 10.60.0.3: icmp_seq=9 ttl=63 time=0.627 ms\n64 bytes from 10.60.0.3: icmp_seq=10 ttl=63 time=1.02 ms\n\n--- 10.60.0.3 ping statistics ---\n10 packets transmitted, 9 received, 10% packet loss, time 9177ms\nrtt min/avg/max/mdev = 0.603/0.859/1.276/0.203 ms\n"
+  },
+  "connected_before_uplink_probe": true,
+  "paging_events": [
+    "[2026-12-07 21:10:31.229] [nas] [debug] Responding to received Paging",
+    "[2026-12-07 21:10:31.229] [nas] [debug] Service request required due to [IDLE-PAGING]",
+    "[2026-12-07 21:10:31.229] [nas] [debug] Sending Service Request due to [IDLE-PAGING]"
+  ],
+  "unexpected_events": {
+    "registration": 0,
+    "authentication": 0,
+    "session_establishment": 0,
+    "uplink_trigger": 0
+  },
+  "downlink_final": true,
+  "error": "requires the expected distinct settled UEs and Sessions; no fault injected"
+}

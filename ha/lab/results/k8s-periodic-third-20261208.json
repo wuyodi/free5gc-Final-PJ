@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "scope": "single VM; real T3512=30 periodic registration; connected/deactivated AMF takeover; wake allows at most one missing reply out of ten, followed by five of five downlink and uplink replies",
+  "ue1_preserved_during_ue2_registration": true,
+  "periodic_completed": true,
+  "connected_deactivated": true,
+  "checkpoint_version": 5,
+  "same_pod_and_standby": true,
+  "takeover_preserved_counts_refs_sessions": true,
+  "deactivation_preserved": true,
+  "wake_packets": {
+    "reply_window_bounded": false,
+    "max_observed_reply_gap_ms": null,
+    "max_consecutive_missing_replies": 10,
+    "rtt_avg_ms": 0.684,
+    "rtt_max_ms": 1.889
+  },
+  "wake_output": "Defaulted container \"probe\" out of: probe, ue-route (init)\nPING 10.60.0.7 (10.60.0.7) from 10.204.0.60 : 56(84) bytes of data.\n64 bytes from 10.60.0.7: icmp_seq=2 ttl=63 time=1.06 ms\n64 bytes from 10.60.0.7: icmp_seq=3 ttl=63 time=0.719 ms\n64 bytes from 10.60.0.7: icmp_seq=4 ttl=63 time=0.462 ms\n64 bytes from 10.60.0.7: icmp_seq=5 ttl=63 time=0.417 ms\n64 bytes from 10.60.0.7: icmp_seq=6 ttl=63 time=0.436 ms\n64 bytes from 10.60.0.7: icmp_seq=7 ttl=63 time=1.89 ms\n64 bytes from 10.60.0.7: icmp_seq=8 ttl=63 time=0.406 ms\n64 bytes from 10.60.0.7: icmp_seq=9 ttl=63 time=0.373 ms\n64 bytes from 10.60.0.7: icmp_seq=10 ttl=63 time=0.393 ms\n\n--- 10.60.0.7 ping statistics ---\n10 packets transmitted, 9 received, 10% packet loss, time 9238ms\nrtt min/avg/max/mdev = 0.373/0.684/1.889/0.475 ms\n",
+  "wake_received": 9,
+  "dn_recovery": true,
+  "session_identity_preserved": true,
+  "uplink": true,
+  "ue1_traffic": {
+    "reply_window_bounded": true,
+    "max_observed_reply_gap_ms": 117.436,
+    "max_consecutive_missing_replies": 0,
+    "rtt_avg_ms": 1.242,
+    "rtt_max_ms": 18.071,
+    "all_received": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 39.137,
+    "execution_gaps": [],
+    "clock_steps": []
+  },
+  "wake_packets_valid": false,
+  "wake_packets_note": "Legacy timestamp-based ping_metrics is inapplicable to this non-timestamped DN probe; ignore its missing-reply/gap fields. The captured summary and sequence list show 10 sent, 9 received. No subsecond wake latency is claimed.",
+  "wake_packet_summary": {
+    "sent": 10,
+    "received": 9,
+    "lost": 1
+  }
+}

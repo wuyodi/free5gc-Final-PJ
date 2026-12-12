@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "independent postflight after full fresh-stack acceptance",
+  "amf_ready": true,
+  "sessions": 2,
+  "upfs": [
+    "UPF2"
+  ],
+  "sdm_counts": [
+    1,
+    1
+  ],
+  "charging_refs_present": true,
+  "owners": {
+    "amf": "backup",
+    "smf": "active",
+    "upf2": "active",
+    "relay": "active"
+  },
+  "relay_pair_held": {
+    "active": true,
+    "backup": true
+  },
+  "db_members": [
+    {
+      "name": "db:27017",
+      "state": 2,
+      "health": 1
+    },
+    {
+      "name": "db2:27017",
+      "state": 1,
+      "health": 1
+    },
+    {
+      "name": "db3:27017",
+      "state": 2,
+      "health": 1
+    }
+  ],
+  "db_healthy": true,
+  "ping": {
+    "ue": true,
+    "ue2": true
+  }
+}

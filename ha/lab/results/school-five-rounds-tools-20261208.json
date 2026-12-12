@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "tests": {
+    "test_demo_summary.py": 2,
+    "test_k8s_demo.py": 3
+  },
+  "checks": [
+    "failed and missing packet samples not counted as zero loss",
+    "unrun rounds not claimed complete",
+    "stage exit and result both required",
+    "stop after failure",
+    "existing output directory refused"
+  ],
+  "real_result_assertions": {
+    "rounds": 5,
+    "ue_samples": 40,
+    "samples_per_nf": 10,
+    "sent_per_nf": 3000,
+    "manifest_files_unchanged": 116
+  }
+}

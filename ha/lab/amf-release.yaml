@@ -1,0 +1,11 @@
+# Opt-in recovery of the audited SMF-wait interval of UE session release.
+services:
+  free5gc-amf:
+    environment:
+      AMF_HA_RELEASE_REPLAY: "1"
+  free5gc-amf-backup:
+    environment:
+      AMF_HA_RELEASE_REPLAY: "1"
+  free5gc-smf:
+    environment:
+      SMF_HA_RELEASE_REPLAY: "1"

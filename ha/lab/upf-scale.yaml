@@ -1,0 +1,19 @@
+services:
+  free5gc-upf2:
+    image: sha256:7929747cabc182d75f7fea408b0f19ed4e64492d6d7e4b3316eb7d10cd33e732
+    pull_policy: never
+    profiles: [tools]
+    command: ["./upf", "-c", "./config/upfcfg.yaml"]
+    volumes:
+      - ../runtime/upf2.yaml:/free5gc/config/upfcfg.yaml:ro
+      - ../../bin/upf:/free5gc/upf:ro
+    cap_add: [NET_ADMIN]
+    networks:
+      privnet:
+        aliases: [upf2.free5gc.org]
+        ipv4_address: 10.203.0.9
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '2'

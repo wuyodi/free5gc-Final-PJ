@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "command": "go test -race ./internal/context",
+  "scope": "AMF context tests including reachability absolute deadlines; not idle HA acceptance",
+  "output": "ok  \tgithub.com/free5gc/amf/internal/context\t5.972s\n"
+}

@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "scope": "single-VM same-Pod relay owner container SIGKILL at a settled boundary; original socket holders and namespace survive",
+  "victim": "active",
+  "expected_owner": "backup",
+  "standby_holds_both_sockets": true,
+  "traffic": {
+    "ue": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 117.113,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.212,
+      "rtt_max_ms": 17.112,
+      "all_received": true
+    },
+    "ue2": {
+      "reply_window_bounded": true,
+      "max_observed_reply_gap_ms": 124.455,
+      "max_consecutive_missing_replies": 0,
+      "rtt_avg_ms": 1.19,
+      "rtt_max_ms": 8.477,
+      "all_received": true
+    }
+  },
+  "fault_injected": true,
+  "original_standby_owns": true,
+  "sctp_identity_preserved": true,
+  "relay_pod_preserved": true,
+  "peers_preserved": true,
+  "victim_container_restarted": true,
+  "refs_counts_preserved": true,
+  "session_identity_preserved": true,
+  "standby_rebuilt": true,
+  "unexpected_ue_events": {
+    "ue": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    },
+    "ue2": {
+      "Sending Initial Registration": 0,
+      "Authentication Request received": 0,
+      "Sending PDU Session Establishment Request": 0,
+      "Radio link failure detected": 0
+    }
+  },
+  "release": {
+    "intentional_release": true,
+    "new_reference": true,
+    "release_command_received": true,
+    "replacement_ping": true,
+    "other_sessions_preserved": true,
+    "passed": true
+  },
+  "scheduling": {
+    "sample_period_ms": 20,
+    "max_sample_gap_ms": 40.933,
+    "execution_gaps": [],
+    "clock_steps": []
+  }
+}

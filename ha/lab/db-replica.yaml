@@ -1,0 +1,50 @@
+# Single-VM replication experiment; three data-bearing voters, no published ports.
+x-mongo: &mongo
+  image: sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+  pull_policy: never
+  command: mongod --replSet cndifp --bind_ip_all --port 27017 --wiredTigerCacheSizeGB 0.25 --oplogSize 128 --quiet
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: '2'}
+services:
+  db:
+    <<: *mongo
+    volumes:
+      - dbreplica1:/data/db
+  db2:
+    <<: *mongo
+    volumes:
+      - dbreplica2:/data/db
+    networks:
+      privnet:
+        ipv4_address: 10.203.0.4
+  db3:
+    <<: *mongo
+    volumes:
+      - dbreplica3:/data/db
+    networks:
+      privnet:
+        ipv4_address: 10.203.0.5
+  free5gc-nrf:
+    environment:
+      DB_URI: mongodb://db:27017,db2:27017,db3:27017/free5gc?replicaSet=cndifp&w=majority
+    volumes:
+      - ../runtime/db-config/nrfCfg.yaml:/free5gc/config/nrfcfg.yaml:ro
+  free5gc-udr:
+    volumes:
+      - ../runtime/db-config/udrCfg.yaml:/free5gc/config/udrcfg.yaml:ro
+  free5gc-pcf:
+    volumes:
+      - ../runtime/db-config/pcfCfg.yaml:/free5gc/config/pcfcfg.yaml:ro
+  free5gc-chf:
+    environment:
+      DB_URI: mongodb://db:27017,db2:27017,db3:27017/free5gc?replicaSet=cndifp&w=majority
+    volumes:
+      - ../runtime/db-config/chfCfg.yaml:/free5gc/config/chfcfg.yaml:ro
+  free5gc-webui:
+    volumes:
+      - ../runtime/db-config/webuiCfg.yaml:/free5gc/config/webuicfg.yaml:ro
+volumes:
+  dbreplica1:
+  dbreplica2:
+  dbreplica3:

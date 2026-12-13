@@ -1,0 +1,63 @@
+{
+  "planned_ab_cases": 60,
+  "measurement_results": 0,
+  "ab_complete": false,
+  "blockers": [
+    "Missing or duplicate planned cases: 60"
+  ],
+  "database": [
+    {
+      "source": "docker-db-01/db-only.json",
+      "scope": "Docker only",
+      "expected": 5,
+      "attempted": 0,
+      "passed": 0,
+      "all_passed": false,
+      "min_ms": null,
+      "median_ms": null,
+      "max_ms": null,
+      "read_min_ms": null,
+      "read_median_ms": null,
+      "read_max_ms": null
+    },
+    {
+      "source": "docker-db-02/db-only.json",
+      "scope": "Docker only",
+      "expected": 5,
+      "attempted": 5,
+      "passed": 5,
+      "all_passed": true,
+      "min_ms": 10625.04,
+      "median_ms": 21186.111,
+      "max_ms": 23351.134,
+      "read_min_ms": 10626.04,
+      "read_median_ms": 21186.111,
+      "read_max_ms": 23352.134
+    }
+  ],
+  "deployment_attempts": [
+    {
+      "path": "accept-01/deployment/fresh.json",
+      "passed": false,
+      "variant": "ha",
+      "started": "2026-12-12T06:44:36.750856+00:00",
+      "error": "Two kind clusters exhausted inotify at 128 on the lab VM; raise the instance limit or use a separate VM",
+      "finished": "2026-12-12T06:44:36.985182+00:00"
+    },
+    {
+      "path": "accept-02/deployment/fresh.json",
+      "passed": false,
+      "variant": "ha",
+      "started": "2026-12-12T06:45:55.359230+00:00",
+      "error": "Two kind clusters exhausted inotify at 128 on the lab VM; raise the instance limit or use a separate VM | Only 79523840 bytes free on Docker storage; allow space for the node, image imports, binaries and three databases",
+      "finished": "2026-12-12T06:45:55.617559+00:00"
+    }
+  ],
+  "k8s_db_five_passed": false,
+  "pod_targets": {
+    "amf": [],
+    "smf": [],
+    "upf": [],
+    "relay": []
+  }
+}

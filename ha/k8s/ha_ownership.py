@@ -57,7 +57,7 @@ exit 1
 """
 
 
-def owner(nf):
+def owner(nf, split=False):
     info = t.pod(nf)
     kind = "upf" if nf in ("upf", "upf2") else nf
     scripts = {'amf': CP_OWNER_STATE.replace('__NF__', 'amf'), 'smf': CP_OWNER_STATE.replace('__NF__', 'smf'),
@@ -68,13 +68,21 @@ def owner(nf):
     slots = [s["name"] for s in info["status"]["containerStatuses"]]
     if not slots or any(slot not in ("active", "backup") for slot in slots):
         raise RuntimeError(nf + " has unexpected owner slots")
-    for slot in slots:
-        state = t.status(info, slot)["state"]
+    locations = [(nf, info, slot) for slot in slots]
+    if split:
+        second = t.pod(nf + "-standby")
+        if slots != ["active"] or [c["name"] for c in second["status"]["containerStatuses"]] != ["backup"]:
+            raise RuntimeError("Unexpected split slots")
+        locations.append((nf + "-standby", second, "backup"))
+    for name, instance, slot in locations:
+        state = t.status(instance, slot)["state"]
+        if split and "running" not in state:
+            raise RuntimeError("Both split slots must be running")
         if "running" not in state:
             if "waiting" in state or "terminated" in state:
                 continue
             raise RuntimeError(nf + " has unknown container state")
-        observation = t.run("exec", nf + "-0", "-c", slot, "--", "sh", "-ec", script).split()
+        observation = t.run("exec", name + "-0", "-c", slot, "--", "sh", "-ec", script).split()
         roles = ("owner", "waiting", "starting") if kind == "relay" else ("owner", "waiting")
         if len(observation) != 2 or observation[0] not in roles:
             raise RuntimeError("unrecognized NF lock state")

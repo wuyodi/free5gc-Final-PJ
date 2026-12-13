@@ -47,7 +47,7 @@ def add_ue(payload, number=2, preflight=None):
     spec = copy.deepcopy(values["workloads"]["ue"])
     mount = next(m for m in spec["containers"][0]["volumeMounts"] if m["mountPath"] == "/config/ue.yaml")
     volume = next(v for v in spec["volumes"] if v["name"] == mount["name"])
-    config = subprocess.check_output(["docker", "exec", "cndifp-ha-control-plane", "cat", volume["hostPath"]["path"]], text=True)
+    config = subprocess.check_output(["docker", "exec", t.NODE, "cat", volume["hostPath"]["path"]], text=True)
     if config.count("imsi-208930000000001") != 1:
         raise RuntimeError("unexpected baseline UE identity")
     if config.count('356938035643809') != 1 or config.count('4370816125816151') != 1:
@@ -61,8 +61,8 @@ def add_ue(payload, number=2, preflight=None):
     data["ueId"] = identity
     fixture.write_text(json.dumps(data))
     nodepath = "/opt/cndifp/releases/" + payload.name
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "test", "!", "-e", nodepath], check=True)
-    subprocess.run(["docker", "cp", str(payload), "cndifp-ha-control-plane:" + nodepath], check=True)
+    subprocess.run(["docker", "exec", t.NODE, "test", "!", "-e", nodepath], check=True)
+    subprocess.run(["docker", "cp", str(payload), t.NODE + ":" + nodepath], check=True)
     job_spec = json.loads(t.run("get", "job", "seed", "-o", "json"))["spec"]["template"]["spec"]
     job_spec["volumes"] = [{"name": "fixtures", "hostPath": {"path": nodepath + "/fixtures", "type": "Directory"}}]
     job_name = 'seed-ue2' if number == 2 else 'seed-' + payload.name

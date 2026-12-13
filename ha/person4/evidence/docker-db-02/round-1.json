@@ -1,0 +1,100 @@
+{
+  "round": 1,
+  "primary_before": "db",
+  "members_before": [
+    {
+      "name": "db:27017",
+      "state": 1,
+      "health": 1
+    },
+    {
+      "name": "db2:27017",
+      "state": 2,
+      "health": 1
+    },
+    {
+      "name": "db3:27017",
+      "state": 2,
+      "health": 1
+    }
+  ],
+  "passed": true,
+  "fault_at_epoch_ms": 1797057280682.8665,
+  "pause_confirmed": true,
+  "primary_after": "db2:27017",
+  "majority_read_back": true,
+  "observed_write_recovery_ms": 23351.134,
+  "observed_readback_ms": 23352.134,
+  "primary_still_paused": true,
+  "resumed": true,
+  "client_probes": [
+    {
+      "ok": true,
+      "index": 0,
+      "written": 1797057280082,
+      "at": 1797057280085,
+      "read_back": true,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 1,
+      "written": 1797057280293,
+      "at": 1797057280294,
+      "read_back": true,
+      "primary": "db:27017"
+    },
+    {
+      "ok": true,
+      "index": 2,
+      "written": 1797057280501,
+      "at": 1797057280501,
+      "read_back": true,
+      "primary": "db:27017"
+    },
+    {
+      "ok": false,
+      "index": 3,
+      "at": 1797057283730
+    },
+    {
+      "ok": false,
+      "index": 4,
+      "at": 1797057295052
+    },
+    {
+      "ok": true,
+      "index": 5,
+      "written": 1797057304034,
+      "at": 1797057304035,
+      "read_back": true,
+      "primary": "db2:27017"
+    },
+    {
+      "ok": true,
+      "index": 6,
+      "written": 1797057304284,
+      "at": 1797057304285,
+      "read_back": true,
+      "primary": "db2:27017"
+    }
+  ],
+  "members_after": [
+    {
+      "name": "db:27017",
+      "state": 2,
+      "health": 1
+    },
+    {
+      "name": "db2:27017",
+      "state": 1,
+      "health": 1
+    },
+    {
+      "name": "db3:27017",
+      "state": 2,
+      "health": 1
+    }
+  ],
+  "all_members_restored": true
+}

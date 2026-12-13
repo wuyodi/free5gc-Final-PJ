@@ -46,4 +46,4 @@ finally:
   except Exception as exc:r.update(passed=False,cleanup_error=str(exc))
  json.dump(r,out,indent=2);out.write('\n');out.close()
  print(json.dumps(r,indent=2))
-assert r['passed'],r
+if not r['passed']:raise SystemExit(1)

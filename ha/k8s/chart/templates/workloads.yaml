@@ -16,8 +16,10 @@ spec:
     metadata:
       labels:
         app: {{ $name }}
+      {{- if not $spec.hostNetwork }}
       annotations:
         k8s.v1.cni.cncf.io/networks: {{ $name | quote }}
+      {{- end }}
     spec:
       {{- toYaml $spec | nindent 6 }}
 {{- end }}

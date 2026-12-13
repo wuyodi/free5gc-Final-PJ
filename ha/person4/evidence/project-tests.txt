@@ -1,0 +1,25 @@
+.round 1/1: control, fresh lab reset
+round 1/1: failover, fresh lab reset
+.................Starting stage: upf
+.....................Running planned
+Running upf_two_ue
+Running relay_takeover
+..Running planned
+..............Starting upf
+...........................Replacing amf Pod
+.........................Staged 1 workloads and 1 runtime images at /tmp/tmplcjf1b_p/payload; live state excluded
+Staged 1 workloads and 1 runtime images at /tmp/tmpzprvxyyz/payload; live state excluded
+Staged 1 workloads and 1 runtime images at /tmp/tmpyrr9rq6c/payload; live state excluded
+Staged 1 workloads and 1 runtime images at /tmp/tmp6hqd_f0s/payload; live state excluded
+Session churn cycle 1/2: ready=True release=True
+Session churn cycle 2/2: ready=True release=True
+Session churn cycle 1/2: ready=True release=False
+..............Population ready: 3 UEs
+Population ready: 4 UEs
+Population ready: 3 UEs
+Population ready: 4 UEs
+.................................
+----------------------------------------------------------------------
+Ran 154 tests in 1.605s
+
+OK

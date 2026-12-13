@@ -17,7 +17,7 @@ import db_replica
 def preflight():
     if json.loads(takeover.run("get", "statefulsets", "-o", "json"))["items"]:
         raise RuntimeError("existing workloads; deployment refused without changing state")
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "sh", "-ec",
+    subprocess.run(["docker", "exec", takeover.NODE, "sh", "-ec",
                     "test ! -d /opt/cndifp/state || test -z \"$(ls -A /opt/cndifp/state)\""], check=True, capture_output=True)
 
 
@@ -48,16 +48,16 @@ def deploy(payload, result):
         subprocess.run(["docker", "tag", image, tag], check=True)
     archive = subprocess.Popen(["docker", "save", *images], stdout=subprocess.PIPE)
     try:
-        loaded = subprocess.run(["docker", "exec", "-i", "cndifp-ha-control-plane", "ctr", "-n", "k8s.io", "images", "import", "--platform", "linux/amd64", "-"],
+        loaded = subprocess.run(["docker", "exec", "-i", takeover.NODE, "ctr", "-n", "k8s.io", "images", "import", "--platform", "linux/amd64", "-"],
                                 stdin=archive.stdout, stdout=subprocess.DEVNULL)
     finally:
         archive.stdout.close()
     if archive.wait() or loaded.returncode:
         raise RuntimeError("runtime image import failed")
     nodepath = "/opt/cndifp/releases/" + payload.name
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "test", "!", "-e", nodepath], check=True)
-    subprocess.run(["docker", "exec", "cndifp-ha-control-plane", "mkdir", "-p", "/opt/cndifp/releases"], check=True)
-    subprocess.run(["docker", "cp", str(payload), "cndifp-ha-control-plane:" + nodepath], check=True)
+    subprocess.run(["docker", "exec", takeover.NODE, "test", "!", "-e", nodepath], check=True)
+    subprocess.run(["docker", "exec", takeover.NODE, "mkdir", "-p", "/opt/cndifp/releases"], check=True)
+    subprocess.run(["docker", "cp", str(payload), takeover.NODE + ":" + nodepath], check=True)
     selected = set()
 
     def stage(names):
@@ -71,19 +71,47 @@ def deploy(payload, result):
             wait_for(lambda: all(s.get("ready") for s in takeover.pod(name)["status"].get("containerStatuses", []))
                      and bool(takeover.pod(name)["status"].get("containerStatuses")), name + " containers")
 
+    split = values.get("splitTarget")
+    if split and (split not in ("relay", "upf", "both") or takeover.NODE != "cndifp-p4-control-plane"):
+        raise RuntimeError("Requires dedicated P4 cluster")
+    if split:
+        node = json.loads(subprocess.check_output(["docker", "inspect", takeover.NODE]))[0]
+        if (node["Config"]["Labels"].get("io.x-k8s.kind.cluster") != "cndifp-p4"
+                or node["HostConfig"]["NetworkMode"] != "kind"):
+            raise RuntimeError("Split slots require the private P4 kind network")
     stage(["db", "db2", "db3"])
     db_replica.mongo = lambda member, script: takeover.run("exec", member + "-0", "--", "mongo", "--quiet", "--eval", script).strip()
     db_replica.initialize()
     stage(["nrf"])
     wait_for(lambda: takeover.run("exec", "nrf-0", "--", "nc", "-z", "10.204.0.10", "8000") == "", "NRF SBI")
-    stage([n for n in values["workloads"] if n not in selected and n not in ("relay", "gnb", "ue")])
+    stage([n for n in values["workloads"] if n not in selected and n not in ("relay", "gnb", "ue", "relay-standby", "upf-standby")])
+    if split in ("upf", "both"):
+        wait_for(lambda: owner("upf") == "active", "primary UPF holds lock")
+        stage(["upf-standby"])
+        wait_for(lambda: owner("upf", True) == "active", "separate UPF standby")
     for nf in ("amf", "smf"):
         wait_for(lambda: owners_ready(nf), nf + " single owner and standby")
     if any(c["name"] == "backup" for c in values["workloads"]["upf"]["containers"]):
         wait_for(lambda: owner("upf") in ("active", "backup"), "UPF single fenced owner")
+    if split in ("relay", "both"):
+        # This network is inside the disposable kind node, never the VM host.
+        subprocess.run(["docker", "exec", takeover.NODE, "ip", "addr", "add",
+                        "10.204.0.19/32", "dev", "ha-core"], check=True)
+        # kind masquerades non-Pod destinations. Preserve the configured peer
+        # identity only for this single internal NGAP connection.
+        subprocess.run(["docker", "exec", takeover.NODE, "ip", "route", "add",
+                        "10.204.0.18/32", "dev", "ha-core", "src", "10.204.0.19"], check=True)
+        subprocess.run(["docker", "exec", takeover.NODE, "iptables", "-t", "nat",
+                        "-I", "POSTROUTING", "1", "-o", "ha-core", "-s", "10.204.0.19/32",
+                        "-d", "10.204.0.18/32", "-p", "sctp", "--dport", "38412",
+                        "-j", "ACCEPT"], check=True)
     stage(["relay"])
     relay_ha = len(values["workloads"]["relay"]["containers"]) == 2
-    if relay_ha:
+    if split in ("relay", "both"):
+        wait_for(lambda: "N2 HA listening at" in takeover.run("logs", "relay-0", "-c", "active"),
+                 "primary relay SCTP listener")
+        stage(["relay-standby"])
+    elif relay_ha:
         wait_for(lambda: any("N2 HA listening at" in takeover.run("logs", "relay-0", "-c", slot) for slot in ("active", "backup")), "relay HA SCTP listener")
     else:
         wait_for(lambda: "N2 relay listening at" in takeover.run("logs", "relay-0"), "relay SCTP listener")
@@ -91,7 +119,9 @@ def deploy(payload, result):
     takeover.run("wait", "--for=condition=complete", "job/seed", "--timeout=50s")
     stage(["gnb"])
     wait_for(lambda: "NG Setup procedure is successful" in takeover.run("logs", "gnb-0"), "NG Setup")
-    if relay_ha:
+    if split in ("relay", "both"):
+        wait_for(lambda: owner("relay", True) == "active", "separate relay standby")
+    elif relay_ha:
         wait_for(lambda: owner("relay") in ("active", "backup"), "relay single socket owner")
     stage(["ue"])
     wait_for(lambda: bool(takeover.snapshot()), "UE registration and checkpoint")

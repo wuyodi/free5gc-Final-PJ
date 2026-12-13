@@ -1,0 +1,6 @@
+scope,source,round,primary_before,primary_after,validated,observed_write_recovery_ms,observed_readback_ms,resumed,all_members_restored,existing_session_ping,fresh_ue_ping
+Docker only,docker-db-02/db-only.json,1,db,db2:27017,True,23351.134,23352.134,True,True,,
+Docker only,docker-db-02/db-only.json,2,db2,db3:27017,True,10625.04,10626.04,True,True,,
+Docker only,docker-db-02/db-only.json,3,db3,db:27017,True,23129.283,23131.283,True,True,,
+Docker only,docker-db-02/db-only.json,4,db,db2:27017,True,21186.111,21186.111,True,True,,
+Docker only,docker-db-02/db-only.json,5,db2,db3:27017,True,21028.814,21028.814,True,True,,

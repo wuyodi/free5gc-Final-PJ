@@ -1,0 +1,29 @@
+test_bounded (test_person4.Tests) ... ok
+test_db_incomplete (test_person4.Tests) ... ok
+test_db_summary (test_person4.Tests) ... ok
+test_endpoint (test_person4.Tests) ... ok
+test_envmap (test_person4.Tests) ... ok
+test_full_plan_provenance (test_person4.Tests) ... ok
+test_groups_include_failures (test_person4.Tests) ... ok
+test_invalid_session (test_person4.Tests) ... ok
+test_missing_ab (test_person4.Tests) ... ok
+test_missing_summary (test_person4.Tests) ... ok
+test_plan (test_person4.Tests) ... ok
+test_session (test_person4.Tests) ... ok
+test_unbounded (test_person4.Tests) ... ok
+test_changed_owner_no_delete (test_regressions.Safety) ... ok
+test_corrupt_evidence (test_regressions.Safety) ... ok
+test_full_design_and_invalid_variants (test_regressions.Safety) ... ok
+test_last_reply_missing_and_pre_fault_missing (test_regressions.Safety) ... ok
+test_missing_or_victim_primary (test_regressions.Safety) ... ok
+test_poll_after_missing_pod (test_regressions.Safety) ... ok
+test_real_diagnostic_cannot_count_as_ue (test_regressions.Safety) ... ok
+test_terminating_pod (test_regressions.Safety) ... ok
+test_transient_resume_error (test_regressions.Safety) ... ok
+test_unpinned_image (test_regressions.Safety) ... ok
+test_wrong_node (test_regressions.Safety) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.031s
+
+OK

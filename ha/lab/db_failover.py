@@ -43,8 +43,13 @@ for(var i=0;i<100;i++) {
  try {
   assert.commandWorked(c.update({_id:token+"-"+i},{$set:{value:i}},
     {upsert:true,writeConcern:{w:"majority",j:true,wtimeout:5000}}));
-  assert.eq(c.findOne({_id:token+"-0"}).value,0);
-  print("PROBE "+JSON.stringify({ok:true,index:i,at:Date.now(),primary:db.getMongo().getDB("admin").runCommand({isMaster:1}).primary}));
+  var written=Date.now();
+  var found=assert.commandWorked(c.getDB().runCommand({find:"continuity",
+    filter:{_id:{$in:[token+"-0",token+"-"+i]}},readConcern:{level:"majority"},maxTimeMS:2500})).cursor.firstBatch;
+  assert.eq(found.length,i===0?1:2);
+  assert(found.some(function(d){return d._id===token+"-0" && d.value===0;}));
+  assert(found.some(function(d){return d._id===token+"-"+i && d.value===i;}));
+  print("PROBE "+JSON.stringify({ok:true,index:i,written:written,at:Date.now(),read_back:true,primary:db.getMongo().getDB("admin").runCommand({isMaster:1}).primary}));
  } catch(e) {print("PROBE "+JSON.stringify({ok:false,index:i,at:Date.now()}));}
  sleep(200);
 }'''.replace("TOKEN", json.dumps(token))

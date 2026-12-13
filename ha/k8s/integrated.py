@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run sequential cross-NF acceptance on one settled, single-UE Kubernetes lab."""
 import argparse
+import signal
 import importlib.util
 import json
 from pathlib import Path
@@ -20,7 +21,7 @@ multi_ue = local_module("multi_ue")
 upf_scale = local_module("upf_scale")
 
 
-from ha_ownership import owner, UPF_OWNER_STATE
+from ha_ownership import owner
 
 
 def measure(result, payload):
@@ -59,6 +60,9 @@ if __name__ == "__main__":
     parser.add_argument("--payload", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    def interrupt(*_):
+        raise InterruptedError("Integration interrupted")
+    signal.signal(signal.SIGTERM, interrupt)
     result = {"passed": False, "scope": "single node; sequential faults in the same environment; deliberate session replacements during drain"}
     with args.output.open("x") as out:
         with t.smf.fault.SchedulingMonitor() as monitor:

@@ -1,0 +1,10 @@
+round,ues,stage,sent,received,restore_log_ms,passed,usage_committed_round,snapshot_blocked_round
+1,10,normal,3000,3000,,True,5825,11
+1,10,amf,3000,3000,286.189,True,,
+1,10,smf,3000,3000,130.402,True,,
+2,5,normal,1500,1500,,True,7469,2
+2,5,amf,1500,1500,198.331,True,,
+2,5,smf,1500,1500,128.024,True,,
+3,20,normal,6000,6000,,True,4839,7
+3,20,amf,6000,6000,226.573,True,,
+3,20,smf,6000,6000,220.403,True,,

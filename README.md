@@ -1,4 +1,10 @@
-## 單 VM HA 專題進度（2026-12-08）
+## free5GC HA 期末交付｜2026-12-13
+
+[全組成果與限制](ha/final/README.md) · [期末簡報](ha/final/free5GC-HA.pdf) · [書面報告](ha/final/free5GC-report.pdf) · [部署手冊](ha/person4/README.md) · [展示流程](ha/final/DEMO.md)
+
+本分支整合單節點 Active/Backup 程式與驗證工具。原版 A/B 控制組兩次中止，完整 60 案使用 CHF 修補基準版。各批次的實測版本與限制請見全組成果。
+
+### 歷史紀錄｜單 VM HA 專題進度（2026-12-08）
 
 先看 [分享入口與版本](ha/SHARE.md)、[目前進度](ha/CURRENT.md)、[專題報告](ha/SCHOOL_REPORT.md)、[原版對照](ha/BASELINE_COMPARISON.md)。
 本分支是單 VM 程序級 active／backup 展示，仍在開發；與 `ansible-helm` 的雙節點 SSET 部署是不同驗證範圍。

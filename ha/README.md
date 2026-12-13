@@ -1,5 +1,7 @@
 # 單機 Active／Backup 實驗
 
+[期末交付與實驗分批結果](final/README.md) · [部署及測試手冊](person4/README.md)
+
 效能數字、對照與失敗紀錄摘要見 [RESULTS.md](RESULTS.md)。
 
 MongoDB 的選舉與複寫設定、既有副本集更新步驟和 E5 實測見 [MongoDB 寫入恢復](MONGODB_FAILOVER.md)。

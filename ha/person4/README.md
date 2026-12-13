@@ -1,16 +1,14 @@
 # 第 4 人部署與驗證手冊
 
-本目錄整合自 2026-12-12 交接包。以 [PR #5](https://github.com/wuyodi/free5gc-Final-PJ/pull/5) 的 `89493893248fa544f0d7fd8f27124b41baea85b1` 為基底，另開 `feat/person4-deployment-validation`。本機交付版未推送，僅下載 PR #5 不會得到這些工具。請先讀 [本次報告](FINAL_REPORT.md) 與 [審查紀錄](REVIEW.md)。
+先看[期末驗收與版本對照](../final/README.md)。[初期報告](FINAL_REPORT.md)與[審查紀錄](REVIEW.md)保留開發歷程。下列範例取得交付分支，若已取得程式碼可跳過 clone。
 
 ## 取得原始碼
 
-在獨立 Ubuntu x86_64 實驗 VM 上操作。若使用交付 ZIP，先解壓，將其中的 person4.patch 複製到 /tmp。若已取得本次 Git 分支並切到該版本，跳過下方 clone、switch 及 git am。
+在獨立 Ubuntu x86_64 實驗 VM 上操作。先依下文準備工具與映像，再執行部署。部分測試需要 Helm。
 
 ```bash
-git clone --no-checkout https://github.com/wuyodi/free5gc-Final-PJ.git person4
+git clone --branch delivery/ha-final-20261213 https://github.com/wuyodi/free5gc-Final-PJ.git person4
 cd person4
-git switch -c feat/person4-deployment-validation 89493893248fa544f0d7fd8f27124b41baea85b1
-git am /tmp/person4.patch
 git submodule update --init NFs/{amf,smf,upf,nrf,ausf,udm,udr,pcf,nssf,chf}
 python3 -m unittest discover -s ha/person4 -v
 python3 -m unittest discover -s ha

@@ -37,6 +37,14 @@ def mongo(member, script):
 
 def initialize():
     cfg = {"_id": "cndifp", "members": [{"_id": i, "host": host} for i, host in enumerate(MEMBERS)]}
+    # Only used by rs.initiate for an empty PR5 lab on MongoDB 4.4.30.
+    # Retain the same three voters and write concern.
+    cfg["settings"] = {
+        "electionTimeoutMillis": 2500,
+        "catchUpTimeoutMillis": 500,
+        "heartbeatIntervalMillis": 500,
+        "heartbeatTimeoutSecs": 10,
+    }
     script = ('var s=db.adminCommand({replSetGetStatus:1});'
               'if(s.code===94){assert.commandWorked(rs.initiate(' + json.dumps(cfg) + '));}'
               'else{assert.commandWorked(s);var c=rs.conf();assert.eq(c._id,"cndifp");'

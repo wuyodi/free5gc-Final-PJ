@@ -2,6 +2,8 @@
 
 效能數字、對照與失敗紀錄摘要見 [RESULTS.md](RESULTS.md)。
 
+MongoDB 的選舉與複寫設定、既有副本集更新步驟和 E5 實測見 [MongoDB 寫入恢復](MONGODB_FAILOVER.md)。
+
 目前架構、部署入口與證據界線請先看 [CURRENT.md](CURRENT.md)；以下保留各輪歷史紀錄。
 
 本目錄包含單 VM 整合環境、N2 relay、AMF 穩定 Session 與特定釋放程序的 Active／Backup 接手原型，

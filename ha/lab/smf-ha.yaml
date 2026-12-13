@@ -21,6 +21,7 @@ services:
       SMF_NF_INSTANCE_ID: "807c3dbb-1ace-4c9b-b710-62f681100002"
       SMF_HA_STATE_DIR: /ha-smf
       SMF_HA_TRACE: "1"
+      SMF_HA_USAGE_COMMIT: "1"
       SMF_HA_RELEASE_REPLAY: "0"
     volumes:
       - ../runtime/smf-state:/ha-smf
@@ -42,6 +43,7 @@ services:
       SMF_NF_INSTANCE_ID: "807c3dbb-1ace-4c9b-b710-62f681100002"
       SMF_HA_STATE_DIR: /ha-smf
       SMF_HA_TRACE: "1"
+      SMF_HA_USAGE_COMMIT: "1"
     volumes:
       - ./config/smfCfg.yaml:/free5gc/config/smfcfg.yaml:ro
       - ./config/ueRoutingCfg.yaml:/free5gc/config/uerouting.yaml:ro

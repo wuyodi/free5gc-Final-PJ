@@ -6,6 +6,13 @@ import json
 def configure(payload, target):
     path = payload / "values.json"
     values = json.loads(path.read_text())
+    for nf in (("upf", "relay") if target == "both" else (target,)):
+        _configure_one(values, nf)
+    values["splitTarget"] = target
+    path.write_text(json.dumps(values, indent=2))
+
+
+def _configure_one(values, target):
     workers = values["workloads"]
     nets = values["networks"]
     if target not in ("relay", "upf") or target + "-standby" in workers:
@@ -30,5 +37,3 @@ def configure(payload, target):
         for name, slot, host in ((target, active, "238"), (target + "-standby", backup, "239")):
             nets[name] = "10.204.0." + host
             slot.setdefault("env", []).append({"name": "P4_SLOT_IP", "value": nets[name]})
-    values["splitTarget"] = target
-    path.write_text(json.dumps(values, indent=2))

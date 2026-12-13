@@ -185,6 +185,16 @@ def db_summary(db, ue=True):
 
 
 def split_pass_evidence(r, target):
+    if target == "both":
+        if r.get("fault") != "pod" or r.get("variant") != "ha":
+            return False
+        for name in ("relay-standby-0", "upf-standby-0"):
+            uid = r.get("peer_uids", {}).get(name)
+            if not uid or r.get("peer_uids_after", {}).get(name) != uid:
+                return False
+        target = r.get("target")
+        if target in ("amf", "smf"):
+            return bool(r.get("checkpoint_ready") and r.get("replacement_session_active"))
     if target not in ("relay", "upf") or target != r.get("target") or r.get("fault") != "pod":
         return False
     if r.get("owner_before") != "active" or r.get("owner_after") != "backup":

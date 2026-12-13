@@ -22,7 +22,7 @@ def cases(name, rounds):
             dict(round=1, target="smf", variant=v, fault="none", run_id=name + "-" + v)
             for v in ("baseline", "ha")
         ]
-    if name == "pod":
+    if name in ("pod", "pod-both"):
         return [
             dict(round=1, target=n, variant="ha", fault="pod", run_id="pod-" + n)
             for n in (*report.TARGETS, "relay")
@@ -82,7 +82,7 @@ def trial(args, row):
             ftp_control=args.suite in ("ftp-control", "patched-ab"),
             patched_ab=args.suite == "patched-ab",
             network_cache=args.network_cache,
-            split_target=row["target"] if args.suite in SPLIT else None,
+            split_target="both" if args.suite == "pod-both" else row["target"] if args.suite in SPLIT else None,
         )
     )
     prov = json.loads((deployment / "provenance.json").read_text())
@@ -108,11 +108,13 @@ def trial(args, row):
         if e.code not in (0, 1):
             raise
     result = json.loads((out / "probe/result.json").read_text())
-    if args.suite in (*SPLIT, *CONTROLS, "patched-ab") or not result["passed"]:
+    if args.suite in (*SPLIT, *CONTROLS, "patched-ab", "pod-both") or not result["passed"]:
         # Save lab logs before recycling. Collection errors cannot change a verdict.
         names = {"amf", "smf", "chf", "ue2", "gnb", row["target"]}
         if args.suite in SPLIT:
             names.add(row["target"] + "-standby")
+        if args.suite == "pod-both":
+            names.update(("relay", "relay-standby", "upf", "upf-standby"))
         for name in sorted(names):
             try:
                 logs = lab.kub("logs", name + "-0", "--all-containers=true",
@@ -136,7 +138,7 @@ def trial(args, row):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("suite", choices=["pod", "ab", "patched-ab", *CONTROLS, *SPLIT])
+    p.add_argument("suite", choices=["pod", "pod-both", "ab", "patched-ab", *CONTROLS, *SPLIT])
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--images", type=Path)
     p.add_argument("--network-cache", type=Path, help="Optional docker save archive of the two pinned network images")
@@ -182,7 +184,7 @@ def main():
         raise
     finally:
         lab.dump(a.output / "suite.json", status)
-    if a.suite in ("pod", *SPLIT) and not status["all_services_passed"]:
+    if a.suite in ("pod", "pod-both", *SPLIT) and not status["all_services_passed"]:
         raise SystemExit(1)
 
 

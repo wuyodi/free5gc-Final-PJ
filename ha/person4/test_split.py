@@ -35,6 +35,23 @@ class SplitTests(unittest.TestCase):
                 split_slots.configure(root, target)
             return result
 
+    def test_combined(self):
+        v = self.stage("both")
+        self.assertEqual(v["splitTarget"], "both")
+        self.assertEqual(suite.cases("pod-both", 1), suite.cases("pod", 1))
+        peers = {}
+        for n in ("relay", "upf"):
+            standby = n + "-standby"
+            self.assertEqual(probe.slot_name(n, "backup", "both"), standby)
+            self.assertIn(standby, v["workloads"])
+            peers[standby + "-0"] = n
+        self.assertEqual(probe.slot_name("amf", "backup", "both"), "amf")
+        r = dict(target="amf", fault="pod", variant="ha", peer_uids=peers,
+                 peer_uids_after=peers.copy(), checkpoint_ready=True, replacement_session_active=True)
+        self.assertTrue(report.split_pass_evidence(r, "both"))
+        r["peer_uids_after"].pop("relay-standby-0")
+        self.assertFalse(report.split_pass_evidence(r, "both"))
+
     def test_relay_only(self):
         v = self.stage("relay")
         for name, slot in (("relay", "active"), ("relay-standby", "backup")):

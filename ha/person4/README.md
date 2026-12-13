@@ -120,3 +120,10 @@ The baseline builds CHF with the upload lock in a temporary checkout. Both varia
 keep FTP enabled. Each control requires successful exports for both UEs.
 Use `report.py report --patched-ab` on that directory alone. Only
 `patched_ab_complete` can be true for this comparison. The original A/B remains separate.
+
+### Combined Pod verification
+
+Run `python3 ha/person4/suite.py pod-both --inject --recycle-created --output NEW_PATH`
+on the isolated P4 node with empty Docker. Each of the four targets uses a fresh deployment
+with both relay and UPF standbys in separate Pods. This opt-in topology keeps both pairs
+on the same kind node. Results stay separate from the default Pod suite and A/B.

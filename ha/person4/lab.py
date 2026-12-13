@@ -370,7 +370,7 @@ def fresh(a):
             prov["diagnostic_no_ftp"] = True
         split = getattr(a, "split_target", None)
         if split:
-            if a.variant != "ha" or split not in ("upf", "relay"):
+            if a.variant != "ha" or split not in ("upf", "relay", "both"):
                 raise ValueError("Invalid split experiment")
             prov["split_target"] = split
             prov["scope"] = "Single-node split Pod diagnostic: " + split

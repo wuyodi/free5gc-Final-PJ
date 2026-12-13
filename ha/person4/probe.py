@@ -176,8 +176,14 @@ def wait_until(fn, seconds=90):
     return None
 
 
+def split_names(split):
+    if split == "both":
+        return ("upf", "relay")
+    return (split,) if split else ()
+
+
 def slot_name(nf, slot, split):
-    return nf + ("-standby" if nf == split and slot == "backup" else "")
+    return nf + ("-standby" if nf in split_names(split) and slot == "backup" else "")
 
 
 def split_address(target, slot):
@@ -210,12 +216,12 @@ def check_versions(prov, variant):
     # Full stack provenance, not just a target binary; validate all core NF mounts.
     split = prov.get("split_target")
     names = set(lab.NF)
-    if split:
+    for nf in split_names(split):
         for slot in ("active", "backup"):
-            item = pod(slot_name(split, slot, split))
+            item = pod(slot_name(nf, slot, split))
             if not ready(item) or set(slots(item)) != {slot}:
                 raise RuntimeError("Split slot unavailable: " + slot)
-            if bool(item["spec"].get("hostNetwork")) != (split == "relay"):
+            if bool(item["spec"].get("hostNetwork")) != (nf == "relay"):
                 raise RuntimeError("Unexpected network isolation for " + slot)
     actual = {}
     for n in sorted(names):
@@ -228,7 +234,7 @@ def check_versions(prov, variant):
             if variant == "ha" and n in ("amf", "smf", "upf")
             else {"active"}
         )
-        if {c["name"] for c in p["spec"]["containers"]} != ({"active"} if n == split else expected):
+        if {c["name"] for c in p["spec"]["containers"]} != ({"active"} if n in split_names(split) else expected):
             raise RuntimeError("Unexpected layout: " + name)
         actual[n] = {}
         for slot in sorted(expected):
@@ -246,15 +252,14 @@ def check_versions(prov, variant):
     wanted = set(lab.NF) | {"db", "ue", "ue2", "webui", "gnb"}
     if variant == "ha":
         wanted |= {"db2", "db3", "relay"}
-    if split:
-        wanted.add(split + "-standby")
+    wanted.update(n + "-standby" for n in split_names(split))
     if names != wanted:
         raise RuntimeError("Unexpected trial topology")
     if variant == "ha":
         from ha_ownership import owner
 
         for n in ("amf", "smf", "upf", "relay"):
-            owner(n, split=n == split)
+            owner(n, split=n in split_names(split))
     if variant == "ha":
         for slot in ("active", "backup"):
             if (
@@ -304,6 +309,10 @@ def measure(a, r, out):
     before = pod(a.target)
     uid = before["metadata"]["uid"]
     split = prov.get("split_target")
+    if split == "both":
+        if a.target not in ("amf", "smf", "upf", "relay") or a.fault != "pod" or variant != "ha":
+            raise RuntimeError("Combined layout requires an HA Pod case")
+        split = a.target if a.target in split_names(split) else None
     if split and (a.target != split or a.fault != "pod" or variant != "ha"):
         raise RuntimeError("Split lab requires its matching whole-Pod case")
     addr = split_address(split, "active") if split else ips(before)

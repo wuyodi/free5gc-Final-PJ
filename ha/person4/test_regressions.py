@@ -112,7 +112,7 @@ class Safety(unittest.TestCase):
             hashes = {n: ("a" if ha else "b") * 64 for n in lab.NF}
             prov = dict(
                 variant=r["variant"],
-                lab_uid=str(i),
+                lab_uid=str(i), node_uid=f"node-{i}", docker_node=f"docker-{i}",
                 project_commit="7" * 40,
                 runtime_image_ids={"sha256:" + "a" * 64: "sha256:" + "a" * 64},
                 kernel="k",
@@ -154,6 +154,8 @@ class Safety(unittest.TestCase):
                 provenance=prov,
                 completed=True,
                 passed=not fault,
+                service_passed=not fault,
+                unexpected_events={ue: {"registration": 0} for ue in ("ue", "ue2")},
                 started=f"2026-01-01T00:00:{i:02}+00:00",
                 fault_injected=fault,
                 container_before="a",
@@ -173,6 +175,14 @@ class Safety(unittest.TestCase):
                 },
             )
         self.assertEqual(report.verify_design(rows, 1), [])
+        for field in ("node_uid", "docker_node"):
+            with self.subTest(field=field), patch.dict(rows[1]["provenance"], {field: rows[0]["provenance"][field]}):
+                self.assertTrue(report.verify_design(rows, 1))
+        for changes in ({"service_passed": False}, {"passed": "false"},
+                        {"replacement_session_active": False}, {"unexpected_events": None},
+                        {"unexpected_events": {"ue": {"registration": 1}, "ue2": {"registration": 0}}}):
+            with self.subTest(changes=changes), patch.dict(rows[0], changes):
+                self.assertFalse(report.observation(rows[0]))
         modified = json.loads(json.dumps(rows))
         for row in modified:
             row["provenance"].update(patched_ab=True, ftp_control=True,
@@ -204,3 +214,11 @@ class Safety(unittest.TestCase):
             self.assertIn(
                 "Unreadable evidence", (root / "report/status.json").read_text()
             )
+
+    def test_ftp_control_needs_two_ues_and_no_errors(self):
+        good = dict(passed=True, exports_by_ue={"ue": 1, "ue2": 2},
+                    successful_exports=3, http_503=0, transfer_errors=0)
+        self.assertTrue(report.valid_ftp_control(good))
+        for changes in (dict(exports_by_ue={"ue": 3}), dict(exports_by_ue={"ue": 3, "ue2": 0}),
+                        dict(http_503=1), dict(transfer_errors=1), dict(successful_exports=2)):
+            self.assertFalse(report.valid_ftp_control({**good, **changes}))

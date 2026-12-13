@@ -211,10 +211,22 @@ def split_pass_evidence(r, target):
     return bool(r.get("checkpoint_ready") and r.get("replacement_session_active"))
 
 
+def clean_ue_events(events):
+    return (
+        isinstance(events, dict)
+        and set(events) == {"ue", "ue2"}
+        and all(isinstance(counts, dict) and counts
+                and all(type(v) is int and v == 0 for v in counts.values())
+                for counts in events.values())
+    )
+
+
 def observation(r):
     prov = r.get("provenance", {})
     if (
         r.get("completed") is not True
+        or type(r.get("passed")) is not bool
+        or r.get("service_passed") is not r.get("passed")
         or r.get("error")
         or r.get("variant") != prov.get("variant")
         or r.get("variant") not in ("ha", "baseline")
@@ -283,6 +295,9 @@ def observation(r):
             return False
     if r.get("passed") is True and (
         not r.get("endpoint_passed")
+        # Early probe versions recorded replacement only in release.
+        or r.get("replacement_session_active", True) is not True
+        or not clean_ue_events(r.get("unexpected_events"))
         or not r.get("sessions_preserved")
         or not r.get("peer_containers_preserved")
         or not r.get("other_session_preserved")
@@ -353,7 +368,6 @@ def verify_design(rs, rounds, patched=False):
             errors.append(
                 "Missing or inconsistent measurement, fault or binary evidence"
             )
-        uids = [p.get("lab_uid") for p in provs]
         try:
             actual_order = [
                 (r["round"], r["target"], r["fault"], r["variant"])
@@ -368,10 +382,10 @@ def verify_design(rs, rounds, patched=False):
                 errors.append("Cases did not follow planned alternating order")
         except (KeyError, TypeError, ValueError):
             errors.append("Missing case timestamps")
-        if not all(uids) or len(set(uids)) != len(uids):
-            errors.append(
-                "Fresh deployment identity missing or reused; independent A/B runs not established"
-            )
+        for field in ("lab_uid", "node_uid", "docker_node"):
+            uids = [p.get(field) for p in provs]
+            if not all(isinstance(uid, str) and uid for uid in uids) or len(set(uids)) != len(uids):
+                errors.append(f"Fresh deployment identity missing or reused: {field}")
         for k in (
             "project_commit",
             "runtime_image_ids",
@@ -465,6 +479,18 @@ def db_chart(path, rows):
     path.write_text("".join(svg) + "</g></svg>")
 
 
+def valid_ftp_control(data):
+    counts = data.get("exports_by_ue")
+    return (
+        data.get("passed") is True
+        and isinstance(counts, dict)
+        and set(counts) == {"ue", "ue2"}
+        and all(type(n) is int and n > 0 for n in counts.values())
+        and data.get("successful_exports") == sum(counts.values())
+        and data.get("http_503") == data.get("transfer_errors") == 0
+    )
+
+
 def generate(a):
     if not a.input.is_dir():
         raise ValueError("Input directory missing")
@@ -524,8 +550,12 @@ def generate(a):
             if not prov.get("patched_ab"):
                 issues.append("Unexpected non-comparison result: " + r["_source"])
                 continue
-            ftp = load(a.input.resolve() / Path(r["_source"]).parents[1] / "ftp.json")
-            if r["fault"] == "none" and not ftp.get("passed"):
+            probe_path = Path(r["_source"]).parent
+            if probe_path.name != "probe":
+                issues.append("Expected case/probe/result.json: " + r["_source"])
+                continue
+            ftp = load(a.input.resolve() / probe_path.parent / "ftp.json")
+            if r["fault"] == "none" and not valid_ftp_control(ftp):
                 issues.append("Control missing successful FTP evidence: " + r["_source"])
             formal.append(r)
         elif split or prov.get("ftp_control") or prov.get("diagnostic_no_ftp") or prov.get("patched_ab"):

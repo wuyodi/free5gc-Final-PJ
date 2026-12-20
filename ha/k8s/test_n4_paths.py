@@ -73,12 +73,23 @@ class PathsTest(unittest.TestCase):
         smf = (self.target / "files/smf").read_text()
         self.assertIn("sd: 010203", smf)
         cfg = yaml.safe_load(smf)["configuration"]
+        self.assertEqual(cfg["urrThreshold"], 500000)
+        self.assertEqual(cfg["urrPeriod"], 30)
         self.assertEqual(cfg["pfcp"]["pathPeers"], ["10.206.0.8"])
         self.assertEqual(cfg["pfcp"]["pathGracePeriod"], "2s")
         self.assertEqual(cfg["pfcp"]["listenAddr"], "10.206.0.2")
         upf = yaml.safe_load((self.target / "files/upf").read_text())
         self.assertEqual(upf["pfcp"]["addr"], "10.206.0.8")
+        self.assertEqual(upf["pfcp"]["usageReportWindow"], 8)
         self.assertEqual(upf["gtpu"]["ifList"][0]["addr"], "upf.free5gc.org")
+
+    def test_custom_usage_settings_survive_staging(self):
+        path = self.target / "files/smf"
+        original = path.read_text().replace("urrThreshold: 1000", "urrThreshold: 10000")
+        path.write_text(original.replace("urrPeriod: 10", "urrPeriod: 100"))
+        n4_paths.configure(self.values, self.target)
+        cfg = yaml.safe_load(path.read_text())["configuration"]
+        self.assertEqual((cfg["urrThreshold"], cfg["urrPeriod"]), (10000, 100))
 
     def test_staged_release_and_guards(self):
         n4_paths.configure(self.values, self.target)

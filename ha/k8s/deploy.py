@@ -58,6 +58,9 @@ def deploy(payload, result):
     subprocess.run(["docker", "exec", takeover.NODE, "test", "!", "-e", nodepath], check=True)
     subprocess.run(["docker", "exec", takeover.NODE, "mkdir", "-p", "/opt/cndifp/releases"], check=True)
     subprocess.run(["docker", "cp", str(payload), takeover.NODE + ":" + nodepath], check=True)
+    if values.get("n4PathHA", {}).get("enabled"):
+        import n4_paths
+        n4_paths.preserve_peer_ips(takeover.NODE, values["n4PathHA"])
     selected = set()
 
     def stage(names):

@@ -25,7 +25,7 @@ def configure_gnb(spec):
         container["livenessProbe"] = {"exec": {"command": command}, "periodSeconds": 5, "timeoutSeconds": 3, "failureThreshold": 12}
 
 
-def prepare(target):
+def prepare(target, n4_path_ha=False):
     target.mkdir(mode=0o700)  # Refuse to overwrite a payload that may already be mounted.
     command = ["docker", "compose"]
     for name in ("compose", "n2-relay", "amf-ha", "amf-release", "upf-restoration", "smf-ha", "db-replica", "integrated"):
@@ -110,6 +110,10 @@ def prepare(target):
     if "relay" in workloads:
         shutil.copy2(ROOT / "bin/n2relay", target / "n2relay")
         values = relay_with_backup(values, "/opt/cndifp/releases/" + target.name)
+    if n4_path_ha:
+        import n4_paths
+        n4_paths.configure(values, target)
+        n4_paths.build_agent(target)
     (target / "values.json").write_text(json.dumps(values, indent=2))
     if "seed" in services:
         seed = services["seed"]
@@ -130,4 +134,6 @@ def prepare(target):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    prepare(parser.parse_args().output.resolve())
+    parser.add_argument("--n4-path-ha", action="store_true", help="stage two dedicated N4 paths and route agents")
+    args = parser.parse_args()
+    prepare(args.output.resolve(), args.n4_path_ha)

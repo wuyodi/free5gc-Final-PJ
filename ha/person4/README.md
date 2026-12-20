@@ -2,6 +2,8 @@
 
 先看[期末驗收與版本對照](../final/README.md)。[初期報告](FINAL_REPORT.md)與[審查紀錄](REVIEW.md)保留開發歷程。下列範例取得交付分支，若已取得程式碼可跳過 clone。
 
+本分支另提供 [N4 雙路徑部署與切換驗證](../k8s/N4_PATH_HA.md)。請使用該分支的程式碼和 `fresh --variant ha --n4-path-ha`，以下歷史交付版本未包含此選項。
+
 ## 取得原始碼
 
 在獨立 Ubuntu x86_64 實驗 VM 上操作。先依下文準備工具與映像，再執行部署。部分測試需要 Helm。

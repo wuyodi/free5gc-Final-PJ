@@ -1,3 +1,7 @@
+# Opt in via prepare.py --n4-path-ha, which also stages matching PFCP configs.
+n4PathHA:
+  enabled: false
+
 networks:
   smf: 10.204.0.2
   db: 10.204.0.3

@@ -1,0 +1,50 @@
+{{- if .Values.n4PathHA.enabled }}
+{{- $ha := .Values.n4PathHA }}
+{{- if or (has (default "" .Values.splitTarget) (list "upf" "both")) (hasKey (default dict .Values.workloads) "upf-standby") }}
+{{- fail "N4 path HA requires the single-Pod UPF owner pair" }}
+{{- end }}
+{{- if not (semverCompare ">=1.29-0" .Capabilities.KubeVersion.Version) }}
+{{- fail "N4 path HA requires Kubernetes 1.29+ with native sidecars" }}
+{{- end }}
+{{- if not (and $ha.agentBinary $ha.image $ha.smf $ha.upf) }}
+{{- fail "missing N4 agent or addresses, stage the payload with prepare.py --n4-path-ha" }}
+{{- end }}
+{{- range $field, $net := dict "a" "202" "b" "203" "endpoint" "206" }}
+{{- range $nf := list "smf" "upf" }}
+{{- $ip := default "" (index $ha $nf $field) }}
+{{- if not (regexMatch (printf "^10[.]%s[.]0[.][0-9]{1,3}$" $net) $ip) }}
+{{- fail (printf "invalid N4 %s address for %s" $field $nf) }}
+{{- end }}
+{{- $host := int (last (splitList "." $ip)) }}
+{{- if or (lt $host 2) (gt $host 254) (eq (index $ha.smf $field) (index $ha.upf $field)) }}
+{{- fail (printf "invalid or duplicate N4 %s address" $field) }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- range $slot := list "a" "b" }}
+{{- range $name := list "smf" "upf" }}
+{{- $ip := index $ha $name $slot }}
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: {{ $name }}-n4-{{ $slot }}
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "cndifp-{{ $name }}-n4-{{ $slot }}",
+      "type": "bridge",
+      "bridge": "ha-n4-{{ $slot }}",
+      "isGateway": false,
+      "ipMasq": false,
+      "ipam": {
+        "type": "host-local",
+        "subnet": {{ printf "%s.0/24" (regexReplaceAll "[.][0-9]+$" $ip "") | quote }},
+        "rangeStart": {{ $ip | quote }},
+        "rangeEnd": {{ $ip | quote }}
+      }
+    }
+{{- end }}
+{{- end }}
+{{- end }}

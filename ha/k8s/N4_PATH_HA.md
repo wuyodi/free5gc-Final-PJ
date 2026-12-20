@@ -1,8 +1,8 @@
 # N4 path failover in the single-node Helm lab
 
 This opt-in experiment keeps the current SMF and UPF owners, their UDP
-sockets and the PFCP peer addresses across a path change. It uses the SMF
-and route agent from [wuyodi/smf#3](https://github.com/wuyodi/smf/pull/3).
+sockets and the PFCP peer addresses across a path change. Build the SMF, route agent and UPF from the pinned NF submodules.
+The SMF changes extend [wuyodi/smf#3](https://github.com/wuyodi/smf/pull/3).
 The regular deployment keeps its existing network layout.
 
 | Interface | Network | SMF | UPF | Purpose |
@@ -23,9 +23,29 @@ The two-second grace period includes the initial Heartbeat transaction and
 retries. The SMF probes the standby in parallel. If grace expires and the
 standby responds, the SMF changes the return route first, changes its own
 route, then checks a PFCP Heartbeat and the peer recovery timestamp. It stays
-on the working path when the former link returns. Failure of both paths or
-a changed recovery timestamp can still trigger association recovery and
-session restoration. No additional Pod or interface is created on failover.
+on the working path when the former link returns. When neither path
+works, the SMF retains the association and blocks new
+session work until a matching heartbeat returns. A newer peer recovery
+timestamp triggers restart handling. No additional Pod or interface is
+created on failover.
+
+The N4 lab replaces the fixture's 1,000-byte threshold and 10-second
+period with the core defaults of 500,000 bytes and 30 seconds. Other
+configured values are preserved. This reduces report generation
+at a given user traffic rate. It does not raise the processing capacity of
+the charging backend. Offline usage can stay unreported for longer.
+
+The UPF targets gtp5g 0.9.5. With volume thresholds or quotas, it uses
+one kernel counter bucket and keeps periodic reporting in the UPF timer.
+This prevents repeated volume reports while a previous bucket is reset.
+Using an older UPF binary with the higher threshold still risks a report
+storm once traffic reaches that threshold.
+
+For whole-second periods of at least five seconds, the UPF spreads
+periodic reports across one-second slots by SEID. All URRs for the same
+session and period stay together. The first interval can be shorter
+than a full period. Sessions that map to the same slot still report
+together, so this does not impose a hard rate limit.
 
 ## Fresh deployment
 

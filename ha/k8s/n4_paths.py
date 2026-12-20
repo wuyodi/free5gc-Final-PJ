@@ -28,6 +28,9 @@ def patch_config(nf, text, paths):
         text = _replace(text, key, "upf.free5gc.org", upf)
     if "    heartbeatInterval:" not in text:
         raise ValueError("N4 requires the HA lab heartbeat configuration")
+    # The charging fixture reports every 1 KB. Use the core defaults for sustained N4 traffic.
+    text = re.sub(r"(?m)^  urrThreshold: 1000(?=[ \t]*(?:#|$))", "  urrThreshold: 500000", text)
+    text = re.sub(r"(?m)^  urrPeriod: 10(?=[ \t]*(?:#|$))", "  urrPeriod: 30", text)
     settings = ("    pathGracePeriod: 2s\n    pathAgentDir: /run/n4\n"
                 f"    pathPeers:\n      - {upf}\n")
     return text.replace("    heartbeatInterval:", settings + "    heartbeatInterval:", 1)

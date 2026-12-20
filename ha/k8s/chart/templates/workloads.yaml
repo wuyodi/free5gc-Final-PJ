@@ -1,4 +1,9 @@
-{{- range $name, $spec := .Values.workloads }}
+{{- range $name, $original := .Values.workloads }}
+{{- $spec := deepCopy $original }}
+{{- $n4 := and $.Values.n4PathHA.enabled (has $name (list "smf" "upf")) }}
+{{- if $n4 }}
+{{- include "lab.n4.configure" (dict "root" $ "name" $name "spec" $spec) }}
+{{- end }}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -18,7 +23,11 @@ spec:
         app: {{ $name }}
       {{- if not $spec.hostNetwork }}
       annotations:
+        {{- if $n4 }}
+        k8s.v1.cni.cncf.io/networks: {{ printf "%s@net1,%s-n4-a@net2,%s-n4-b@net3" $name $name $name | quote }}
+        {{- else }}
         k8s.v1.cni.cncf.io/networks: {{ $name | quote }}
+        {{- end }}
       {{- end }}
     spec:
       {{- toYaml $spec | nindent 6 }}

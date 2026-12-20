@@ -306,6 +306,9 @@ def fresh(a):
     build = None
     state = {"passed": False, "variant": a.variant, "started": stamp()}
     try:
+        paths = getattr(a, "n4_path_ha", False)
+        if paths and (a.variant != "ha" or getattr(a, "split_target", None) in ("upf", "both")):
+            raise ValueError("N4 path HA requires --variant ha and colocated UPF slots")
         preflight()
         if a.images:
             imagefile = a.images.resolve()
@@ -393,7 +396,9 @@ def fresh(a):
         # Payload names are unique; no pre-existing release directory may be reused.
         payload = K8 / "runtime" / ("person4-" + str(time.time_ns()))
         if a.variant == "ha":
-            run("python3", K8 / "prepare.py", "--output", payload)
+            run("python3", K8 / "prepare.py", "--output", payload, *(["--n4-path-ha"] if paths else []))
+            if paths:
+                prov["n4_route_agent_sha256"] = sha(payload / "n4-route-agent")
             if split:
                 sys.path.insert(0, str(K8))
                 from split_slots import configure
@@ -594,6 +599,7 @@ def main():
     q.set_defaults(fn=export)
     q = s.add_parser("fresh")
     q.add_argument("--variant", choices=("ha", "baseline"), required=True)
+    q.add_argument("--n4-path-ha", action="store_true", help="enable N4 path failover on a fresh HA deployment")
     q.add_argument("--output", type=Path, required=True)
     q.add_argument("--images", type=Path)
     q.add_argument("--upstream", type=Path)

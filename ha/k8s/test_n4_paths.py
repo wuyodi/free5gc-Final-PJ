@@ -80,6 +80,7 @@ class PathsTest(unittest.TestCase):
         self.assertEqual(cfg["pfcp"]["listenAddr"], "10.206.0.2")
         upf = yaml.safe_load((self.target / "files/upf").read_text())
         self.assertEqual(upf["pfcp"]["addr"], "10.206.0.8")
+        self.assertEqual(upf["pfcp"]["usageReportWindow"], 8)
         self.assertEqual(upf["gtpu"]["ifList"][0]["addr"], "upf.free5gc.org")
 
     def test_custom_usage_settings_survive_staging(self):

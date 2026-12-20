@@ -19,6 +19,8 @@ def patch_config(nf, text, paths):
     if nf == "upf":
         for key in ("  addr", "  nodeID"):
             text = _replace(text, key, "upf.free5gc.org", upf)
+        if "usageReportWindow:" not in text:
+            text = text.replace("pfcp:\n", "pfcp:\n  usageReportWindow: 8\n", 1)
         return text
     if nf != "smf" or text.count("  pfcp:") != 1 or "pathGracePeriod:" in text:
         raise ValueError("unexpected SMF configuration")

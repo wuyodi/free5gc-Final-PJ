@@ -47,6 +47,17 @@ session and period stay together. The first interval can be shorter
 than a full period. Sessions that map to the same slot still report
 together, so this does not impose a hard rate limit.
 
+The N4 overlay also sets UPF `pfcp.usageReportWindow: 8` unless configured.
+Zero or omission in the UPF config disables pacing. When the UPF has at
+least this many outbound transactions, it queues new usage requests in
+memory. It starts their retransmission timers on send. The PFCP loop
+continues processing inbound messages and timeouts. At 128 waiting
+requests it stops draining the report input channel until space opens.
+This can delay paging and charging. Downlink data notifications themselves
+are not rate limited. The queue is volatile and drops stale reports for
+replaced sessions. Check the time from usage measurement to the last
+response as well as the per-request RTT.
+
 ## Fresh deployment
 
 Use a clean checkout of this branch and the [HA lab prerequisites](../person4/README.md).
